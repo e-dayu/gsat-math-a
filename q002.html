@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f6f7f9">
+<meta property="og:title" content="Q002｜疊合曲線與鉛直線 x=n 的交點">
+<meta property="og:description" content="y=sin x+√3cos x 與 y=√3sin x+cos x 和 x=n 的交點：疊合到底要用在哪裡？">
+<script src="assets/line.js"></script>
+<title>Q002 三角函數｜疊合與鉛直線交點</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css?v=2">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
+<script defer src="assets/site.js?v=2"></script>
+</head>
+<body>
+<main>
+<p class="nav"><a href="index.html?openExternalBrowser=1">← 錯題總表</a></p>
+<h1>Q002　兩條疊合曲線與鉛直線 \(x=n\) 的交點</h1>
+<div class="meta">
+  <span class="tag">模擬考 第 12 題</span>
+  <span class="tag">多選題</span>
+  <span class="tag">第三冊　三角函數（疊合）＋平面向量內積</span>
+  <span class="tag">卡點：所求沒翻成式子／漏用「n 為正整數」</span>
+  <span class="tag ans">答案 (3)(4)</span>
+  <span class="tag warn">答案待對照解答本</span>
+</div>
+
+<section class="problem">
+<h2>題目</h2>
+<p>在坐標平面上畫出 \(y=\sin x+\sqrt3\cos x\) 與 \(y=\sqrt3\sin x+\cos x\) 的圖形，兩圖形和鉛直線 \(x=n\) 的交點分別是 \(A_n\) 與 \(B_n\)，其中 \(n\) 為<b>正整數</b>，\(O\) 為坐標原點，試選出正確的選項。</p>
+<ol class="opts">
+  <li>(1) \(\overline{A_nB_n}\) 的最大值為 \(\sqrt6-\sqrt2\)</li>
+  <li>(2) \(\angle A_nOB_n=\dfrac{\pi}{6}\)</li>
+  <li>(3) \(\overrightarrow{OA_2}\cdot\overrightarrow{OB_2}&lt;4+\sqrt3\)</li>
+  <li>(4) \(\overline{A_1B_1}&lt;\overline{A_2B_2}\)</li>
+  <li>(5) 令 \(f(n)\) 是一個對應到 \(\overline{A_nB_n}\) 長度的函數，則 \(f(n)\) 為一週期函數。</li>
+</ol>
+<details class="orig"><summary>原題照片與你的筆跡</summary>
+<img src="../題目翻拍原檔/已收錄/S__78438406.jpg" alt="原題照片"></details>
+</section>
+
+<section class="stuck">
+<h2>你卡在哪</h2>
+<p>你寫了 \(y=2\left(\sin x\cdot\frac12+\cos x\cdot\frac{\sqrt3}{2}\right)\)，這是疊合的第一步，寫得沒錯，然後就停了。</p>
+<p>公式你會，卡住的是「疊合完要拿來做什麼」。原因是順序反了：還沒把題目裡的 \(A_n\)、\(B_n\) 和選項問的長度寫成式子，就先對函數套公式，所以套完不知道下一步。</p>
+<p>另外題目有一個條件很特別：\(n\) 是<b>正整數</b>。三角函數的題目裡角度是整數（弧度），這不是隨便寫的，(1)(4)(5) 三個選項都在考它。</p>
+</section>
+
+<section class="start">
+<h2>怎麼下手</h2>
+<ol>
+  <li><span class="cue">先把點寫成坐標。</span>圖形和鉛直線 \(x=n\) 的交點，就是把 \(x=n\) 代進去：
+    \[A_n=(n,\ \sin n+\sqrt3\cos n),\qquad B_n=(n,\ \sqrt3\sin n+\cos n)\]</li>
+  <li><span class="cue">再把所求寫成式子。</span>兩點 \(x\) 坐標相同，距離就是 \(y\) 坐標的差：
+    \(\overline{A_nB_n}=\left|\,(\sin n+\sqrt3\cos n)-(\sqrt3\sin n+\cos n)\,\right|\)。</li>
+  <li><span class="cue">這時才知道公式用在哪。</span>要疊合的是「相減之後」的式子，做一次就好，不必兩個函數各疊合一次。</li>
+  <li><span class="cue">檢查還沒用到的條件。</span>「\(n\) 為正整數」還沒用。\(\pi\) 是無理數，整數 \(n\) 永遠不會剛好等於 \(\frac{\pi}{4}\)、\(\frac{3\pi}{4}\)、\(\pi\) 這類角。</li>
+</ol>
+</section>
+
+<section class="solve">
+<h2>詳解</h2>
+<figure>
+<svg viewBox="0 0 520 240" width="520" role="img" aria-label="兩條曲線與 x=1、x=2 的交點">
+  <line x1="30" y1="120" x2="512" y2="120" stroke="#344054"/>
+  <line x1="40" y1="14" x2="40" y2="230" stroke="#344054"/>
+  <g stroke="#98a2b3" font-size="11">
+    <line x1="110" y1="117" x2="110" y2="123"/><line x1="180" y1="117" x2="180" y2="123"/>
+    <line x1="250" y1="117" x2="250" y2="123"/><line x1="320" y1="117" x2="320" y2="123"/>
+    <line x1="390" y1="117" x2="390" y2="123"/><line x1="460" y1="117" x2="460" y2="123"/>
+    <line x1="37" y1="30" x2="43" y2="30"/><line x1="37" y1="210" x2="43" y2="210"/>
+  </g>
+  <g font-size="11" fill="#667085" text-anchor="middle">
+    <text x="250" y="136">3</text><text x="320" y="136">4</text>
+    <text x="390" y="136">5</text><text x="460" y="136">6</text>
+    <text x="28" y="34">2</text><text x="26" y="214">−2</text>
+    <text x="506" y="113">x</text><text x="50" y="20">y</text>
+  </g>
+  <line x1="259.9" y1="114" x2="259.9" y2="126" stroke="#b42318"/>
+  <text x="268" y="111" font-size="11" fill="#b42318" text-anchor="middle">π</text>
+  <path d="M40 42.1 L47 38.0 L54 34.7 L61 32.2 L68 30.7 L75 30.0 L82 30.3 L89 31.4 L96 33.4 L103 36.3 L110 40.0 L117 44.5 L124 49.8 L131 55.8 L138 62.4 L145 69.6 L152 77.3 L159 85.4 L166 93.9 L173 102.6 L180 111.5 L187 120.5 L194 129.5 L201 138.4 L208 147.1 L215 155.5 L222 163.6 L229 171.2 L236 178.4 L243 184.9 L250 190.8 L257 196.0 L264 200.4 L271 204.1 L278 206.9 L285 208.8 L292 209.8 L299 209.9 L306 209.2 L313 207.5 L320 205.0 L327 201.6 L334 197.4 L341 192.5 L348 186.8 L355 180.4 L362 173.5 L369 166.0 L376 158.0 L383 149.7 L390 141.0 L397 132.2 L404 123.2 L411 114.2 L418 105.3 L425 96.5 L432 88.0 L439 79.7 L446 71.9 L453 64.5 L460 57.7 L467 51.6 L474 46.1 L481 41.3 L488 37.3 L495 34.2 L502 31.9" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+  <path d="M40 75.0 L47 67.4 L54 60.4 L61 54.0 L68 48.2 L75 43.1 L82 38.9 L89 35.4 L96 32.7 L103 31.0 L110 30.1 L117 30.1 L124 31.0 L131 32.9 L138 35.5 L145 39.1 L152 43.4 L159 48.5 L166 54.3 L173 60.8 L180 67.9 L187 75.4 L194 83.5 L201 91.9 L208 100.5 L215 109.4 L222 118.4 L229 127.4 L236 136.3 L243 145.0 L250 153.6 L257 161.7 L264 169.5 L271 176.7 L278 183.4 L285 189.5 L292 194.8 L299 199.5 L306 203.3 L313 206.3 L320 208.4 L327 209.6 L334 210.0 L341 209.4 L348 208.0 L355 205.7 L362 202.5 L369 198.5 L376 193.7 L383 188.2 L390 182.0 L397 175.2 L404 167.8 L411 159.9 L418 151.7 L425 143.1 L432 134.3 L439 125.4 L446 116.4 L453 107.4 L460 98.6 L467 90.0 L474 81.6 L481 73.7 L488 66.2 L495 59.3 L502 53.0" fill="none" stroke="#e8590c" stroke-width="2"/>
+  <line x1="110" y1="18" x2="110" y2="226" stroke="#344054" stroke-dasharray="5 4"/>
+  <line x1="180" y1="18" x2="180" y2="226" stroke="#344054" stroke-dasharray="5 4"/>
+  <text x="110" y="238" font-size="11" text-anchor="middle">x = 1</text>
+  <text x="180" y="238" font-size="11" text-anchor="middle">x = 2</text>
+  <circle cx="110" cy="40.0" r="3.5" fill="#1d4ed8"/><circle cx="110" cy="30.1" r="3.5" fill="#e8590c"/>
+  <circle cx="180" cy="111.5" r="3.5" fill="#1d4ed8"/><circle cx="180" cy="67.9" r="3.5" fill="#e8590c"/>
+  <text x="104" y="58" font-size="12" fill="#1d4ed8" text-anchor="end">A₁</text>
+  <text x="104" y="22" font-size="12" fill="#e8590c" text-anchor="end">B₁</text>
+  <text x="174" y="136" font-size="12" fill="#1d4ed8" text-anchor="end">A₂</text>
+  <text x="186" y="64" font-size="12" fill="#e8590c">B₂</text>
+  <line x1="296" y1="24" x2="320" y2="24" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="326" y="28" font-size="12" fill="#1d4ed8">y = sin x + √3 cos x</text>
+  <line x1="296" y1="44" x2="320" y2="44" stroke="#e8590c" stroke-width="2"/>
+  <text x="326" y="48" font-size="12" fill="#e8590c">y = √3 sin x + cos x</text>
+</svg>
+<figcaption>\(A_1,B_1\) 幾乎疊在一起，\(A_2,B_2\) 分得很開</figcaption>
+</figure>
+
+<h3>先求 \(\overline{A_nB_n}\)</h3>
+\[
+\begin{aligned}
+(\sin n+\sqrt3\cos n)-(\sqrt3\sin n+\cos n)
+&=(\sqrt3-1)\cos n-(\sqrt3-1)\sin n\\
+&=(\sqrt3-1)(\cos n-\sin n)
+\end{aligned}
+\]
+<p>把 \(\cos n-\sin n\) 疊合：提出 \(\sqrt{1^2+1^2}=\sqrt2\)，</p>
+\[
+\cos n-\sin n=\sqrt2\left(\cos n\cdot\tfrac{1}{\sqrt2}-\sin n\cdot\tfrac{1}{\sqrt2}\right)=\sqrt2\cos\!\left(n+\tfrac{\pi}{4}\right)
+\]
+<p>而 \((\sqrt3-1)\sqrt2=\sqrt6-\sqrt2\)，所以</p>
+\[
+\overline{A_nB_n}=(\sqrt6-\sqrt2)\left|\cos\!\left(n+\tfrac{\pi}{4}\right)\right|
+\]
+
+<h3>弧度估角（判斷象限用）</h3>
+<div class="tablewrap">
+<table>
+  <tr><th>弧度</th><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">4</td><td class="num">5</td><td class="num">6</td></tr>
+  <tr><th>約幾度</th><td class="num">57°</td><td class="num">115°</td><td class="num">172°</td><td class="num">229°</td><td class="num">286°</td><td class="num">344°</td></tr>
+  <tr><th>象限</th><td class="num">一</td><td class="num">二</td><td class="num">二</td><td class="num">三</td><td class="num">四</td><td class="num">四</td></tr>
+</table>
+</div>
+<p class="small">記法：\(\pi\approx3.14\)，所以 \(\frac{\pi}{2}\approx1.57\)、\(\frac{3\pi}{2}\approx4.71\)、\(2\pi\approx6.28\)。把整數和這幾個數比大小就知道象限。</p>
+
+<h3>逐選項</h3>
+<ol class="judge">
+  <li class="no"><b>(1) \(\overline{A_nB_n}\) 的最大值為 \(\sqrt6-\sqrt2\)</b><br>
+  要等於 \(\sqrt6-\sqrt2\)，必須 \(\left|\cos\left(n+\frac{\pi}{4}\right)\right|=1\)，也就是 \(n+\frac{\pi}{4}=k\pi\)，\(n=k\pi-\frac{\pi}{4}\)。這個數是無理數，不可能是正整數。<br>
+  所以長度永遠比 \(\sqrt6-\sqrt2\) 小，這個值取不到，不能叫最大值。</li>
+  <li class="no"><b>(2) \(\angle A_nOB_n=\frac{\pi}{6}\)</b><br>
+  代 \(n=1\) 檢查：\(A_1\approx(1,\ 1.78)\)、\(B_1\approx(1,\ 2.00)\)，兩點幾乎重疊，從原點看過去的夾角只有大約 \(3^\circ\)。<br>
+  這個選項的 \(\frac{\pi}{6}\) 來自兩個函數疊合後的相位差（\(2\sin(x+\frac{\pi}{3})\) 與 \(2\sin(x+\frac{\pi}{6})\)）。相位差是圖形左右平移的量，和原點看兩點的夾角無關。</li>
+  <li class="ok"><b>(3) \(\overrightarrow{OA_2}\cdot\overrightarrow{OB_2}&lt;4+\sqrt3\)</b><br>
+  給了坐標，內積就用坐標算：\(\overrightarrow{OA_2}=(2,\ \sin2+\sqrt3\cos2)\)，\(\overrightarrow{OB_2}=(2,\ \sqrt3\sin2+\cos2)\)。
+  \[
+  \begin{aligned}
+  \overrightarrow{OA_2}\cdot\overrightarrow{OB_2}
+  &=4+(\sin2+\sqrt3\cos2)(\sqrt3\sin2+\cos2)\\
+  &=4+\sqrt3(\sin^22+\cos^22)+4\sin2\cos2\\
+  &=4+\sqrt3+2\sin4
+  \end{aligned}
+  \]
+  4 弧度約 \(229^\circ\)，在第三象限，\(\sin4&lt;0\)，所以內積小於 \(4+\sqrt3\)。</li>
+  <li class="ok"><b>(4) \(\overline{A_1B_1}&lt;\overline{A_2B_2}\)</b><br>
+  用 \(\overline{A_nB_n}=(\sqrt3-1)\,|\cos n-\sin n|\) 比較就好。<br>
+  \(n=1\)：約 \(57^\circ\)，離 \(45^\circ\) 很近，\(\cos\) 和 \(\sin\) 差不多大，相減很小（約 0.30）。<br>
+  \(n=2\)：約 \(115^\circ\)，\(\cos\) 是負的、\(\sin\) 是正的，相減的絕對值很大（約 1.33）。<br>
+  所以 \(\overline{A_1B_1}&lt;\overline{A_2B_2}\)。</li>
+  <li class="no"><b>(5) \(f(n)\) 為週期函數</b><br>
+  \(f(n)=(\sqrt6-\sqrt2)\left|\cos\left(n+\frac{\pi}{4}\right)\right|\)，定義域只有正整數。要成為週期函數，必須有一個固定的正整數 \(p\)，讓每個 \(n\) 都有 \(f(n+p)=f(n)\)。<br>
+  \(\left|\cos\left(x+\frac{\pi}{4}\right)\right|\) 每隔 \(\pi\) 才重複一次，\(p\) 必須是 \(\pi\) 的整數倍，而 \(\pi\) 的整數倍不會是整數。所以不存在這樣的 \(p\)，\(f(n)\) 不是週期函數。</li>
+</ol>
+</section>
+
+<section class="concept">
+<h2>觀念補充</h2>
+<h3>1. 疊合是做什麼用的</h3>
+<p>\(a\sin x+b\cos x\) 裡有兩個會變的東西，看不出最大最小，也看不出圖形。疊合把它變成<b>一個</b>正弦或餘弦：</p>
+\[a\sin x+b\cos x=r\sin(x+\theta),\qquad r=\sqrt{a^2+b^2},\ \cos\theta=\frac{a}{r},\ \sin\theta=\frac{b}{r}\]
+<p>變成一個函數之後才讀得出：振幅 \(r\)（最大最小值）、週期、圖形是 \(\sin x\) 往左移 \(\theta\)。所以疊合的時機是「同一個角的 \(\sin\)、\(\cos\) 一次式相加，而且要問最大最小、範圍、圖形或解方程式」。</p>
+<h3>2. 疊合之後一定要看角度的範圍</h3>
+<p>\(r\sin(\text{角})\) 的最大值是 \(r\)，前提是那個角真的可以走到讓 \(\sin=1\) 的位置。</p>
+<ul>
+  <li>\(x\) 是任意實數：取得到，最大值就是 \(r\)。</li>
+  <li>\(x\) 限制在某個區間：先算出「角」的範圍，再看 \(\sin\) 在這段的最高、最低點。</li>
+  <li>\(x\) 只能是整數（本題）：特殊角都取不到，最大值不存在，也不會有週期。</li>
+</ul>
+<h3>3. 相位差不是夾角</h3>
+<p>\(\sin(x+\frac{\pi}{3})\) 裡的 \(\frac{\pi}{3}\) 是把圖形往左平移 \(\frac{\pi}{3}\)。它是 \(x\) 軸方向的位移量，不是平面上哪兩條線的夾角。要算 \(\angle A_nOB_n\) 就得用兩個向量的內積或斜率去算。</p>
+<h3>4. 週期函數的定義</h3>
+<p>存在一個固定的正數 \(p\)，使定義域裡每個 \(x\) 都有 \(f(x+p)=f(x)\)。定義域如果只有整數，\(p\) 也必須是整數。判斷週期要回到這個定義，不能只因為式子裡有 \(\sin\)、\(\cos\) 就說是週期函數。</p>
+<h3>5. 內積有兩個算法，看題目給什麼</h3>
+<p>給長度和夾角用 \(|\vec a||\vec b|\cos\theta\)；給坐標用 \(a_1b_1+a_2b_2\)。本題兩點坐標都寫得出來，用坐標式直接乘。</p>
+</section>
+
+<section class="trap">
+<h2>容易錯的地方</h2>
+<ul>
+  <li>(1)：算出振幅 \(\sqrt6-\sqrt2\) 就直接勾，沒有檢查取不取得到。</li>
+  <li>(2)：兩個函數各自疊合，看到相位差 \(\frac{\pi}{6}\) 就以為是夾角。</li>
+  <li>(5)：看到三角函數就認定有週期，沒有注意定義域是正整數。</li>
+  <li>把 \(n=1,2\) 當成 \(1^\circ,2^\circ\)。題目沒寫「度」就是弧度。</li>
+</ul>
+</section>
+
+<section class="drill">
+<h2>換個問法練一次</h2>
+<ol>
+  <li>如果把題目改成「鉛直線 \(x=t\)，\(t\) 為任意實數」，選項 (1) 和 (5) 的對錯會不會改變？為什麼？</li>
+  <li>求 \(y=\sin x-\sqrt3\cos x\) 在 \(0\le x\le\pi\) 的最大值與最小值。</li>
+</ol>
+<details><summary>答案</summary>
+<p>1. 兩個都變成正確。\(t=\frac{3\pi}{4}\) 時 \(\left|\cos\left(t+\frac{\pi}{4}\right)\right|=1\)，最大值 \(\sqrt6-\sqrt2\) 取得到；長度函數每隔 \(\pi\) 重複，是週期函數。</p>
+<p>2. \(y=2\sin\left(x-\frac{\pi}{3}\right)\)。\(0\le x\le\pi\) 時 \(-\frac{\pi}{3}\le x-\frac{\pi}{3}\le\frac{2\pi}{3}\)。<br>
+最大值 2（\(x=\frac{5\pi}{6}\)），最小值 \(2\sin\left(-\frac{\pi}{3}\right)=-\sqrt3\)（\(x=0\)）。</p>
+</details>
+</section>
+
+<section class="take">
+先把題目的點和所求寫成式子，再決定公式用在哪裡；三角函數配上「n 為整數」，要想到特殊角取不到。
+</section>
+<nav class="pager"><a href="q001.html?openExternalBrowser=1">← 上一題</a><a href="index.html?openExternalBrowser=1">總表</a><a href="q003.html?openExternalBrowser=1">下一題 →</a></nav>
+</main>
+</body>
+</html>

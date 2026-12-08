@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f6f7f9">
+<meta property="og:title" content="數A 錯題本">
+<meta property="og:description" content="學測數A 錯題解析：每一題都有「你卡在哪、怎麼下手、詳解、觀念補充、換個問法」。">
+<script src="assets/line.js"></script>
+<title>數A 錯題本｜總表與下手線索</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css?v=2">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
+<script defer src="assets/site.js?v=2"></script>
+</head>
+<body>
+<main>
+<h1>數A 錯題本</h1>
+<p class="small">116 學測數學 A：2027 年 1 月 22 日（五）。每一題的解析都分成「你卡在哪、怎麼下手、詳解、觀念補充、換個問法」。</p>
+
+<section class="start">
+<h2>拿到題目不知道怎麼開始時，照這四步</h2>
+<ol>
+  <li><span class="cue">翻譯條件。</span>題目每一句話都寫成式子或畫成圖。還不用想公式。</li>
+  <li><span class="cue">翻譯所求。</span>題目問的東西（長度、人數、面積、最大值）也寫成式子。</li>
+  <li><span class="cue">找還沒用到的條件。</span>「必定」「正整數」「相異」「至少」這類字眼通常就是這題的考點。</li>
+  <li><span class="cue">代小數字或極端情況。</span>\(n=1,2\) 代進去看看，或把人全部塞到某一邊，題目的樣子就會出來。</li>
+</ol>
+<p>公式是在第 2 步之後才選的。先套公式再回頭找用途，就會發生「公式都會但不知道怎麼下手」。</p>
+</section>
+
+<section class="concept">
+<h2>下手線索表（每收一題就補一列）</h2>
+<div class="tablewrap">
+<table>
+  <tr><th>題目出現</th><th>第一步做什麼</th><th>出處</th></tr>
+  <tr><td>「A 的人必定也是 B」「都是」</td><td>子集，畫圈中圈，先算出每一區固定的人數</td><td><a href="q001.html?openExternalBrowser=1">Q001</a></td></tr>
+  <tr><td>人數問「最多、最少、有可能」</td><td>找出會動的那群人，設未知數，寫出每一區的容量上限</td><td><a href="q001.html?openExternalBrowser=1">Q001</a></td></tr>
+  <tr><td>「至少有一項不…」</td><td>算反面「全部都有」，用全體去減</td><td><a href="q001.html?openExternalBrowser=1">Q001</a></td></tr>
+  <tr><td>圖形與鉛直線 \(x=n\) 的交點</td><td>點寫成 \((n,\ f(n))\)；同一鉛直線上兩點的距離是 \(y\) 坐標差的絕對值</td><td><a href="q002.html?openExternalBrowser=1">Q002</a></td></tr>
+  <tr><td>\(a\sin x+b\cos x\) 問最大最小或圖形</td><td>疊合成一個函數，接著檢查角度的範圍取不取得到</td><td><a href="q002.html?openExternalBrowser=1">Q002</a></td></tr>
+  <tr><td>三角函數的角度是整數 \(n\)</td><td>弧度；\(\pi\) 是無理數，特殊角取不到；用 1 弧度約 57° 估象限</td><td><a href="q002.html?openExternalBrowser=1">Q002</a></td></tr>
+  <tr><td>內積，而且點的坐標寫得出來</td><td>用坐標式 \(a_1b_1+a_2b_2\)，不要去找夾角</td><td><a href="q002.html?openExternalBrowser=1">Q002</a></td></tr>
+  <tr><td>聯立不等式問區域、面積</td><td>畫邊界線、代原點選側、求頂點、算面積</td><td><a href="q003.html?openExternalBrowser=1">Q003</a></td></tr>
+  <tr><td>直線係數有 \(\sqrt3\) 或 \(\frac{1}{\sqrt3}\)</td><td>想 60°、30°，圖形可能是正三角形或 30-60-90</td><td><a href="q003.html?openExternalBrowser=1">Q003</a></td></tr>
+  <tr><td>多選題寫「最大值為…」</td><td>除了算出上界，還要確認取得到</td><td><a href="q001.html?openExternalBrowser=1">Q001</a>、<a href="q002.html?openExternalBrowser=1">Q002</a></td></tr>
+</table>
+</div>
+</section>
+
+<section class="solve">
+<h2>錯題總表</h2>
+<div class="tablewrap">
+<table>
+  <tr><th>編號</th><th>來源</th><th>單元</th><th>題型</th><th>卡點</th><th>答案</th></tr>
+  <tr><td><a href="q001.html?openExternalBrowser=1">Q001</a></td><td>模擬考 10</td><td>第二冊 集合與計數</td><td>多選</td><td>條件沒畫進圖；範圍題不知怎麼設</td><td>(1)(3)(4)</td></tr>
+  <tr><td><a href="q002.html?openExternalBrowser=1">Q002</a></td><td>模擬考 12</td><td>第三冊 三角函數疊合、向量內積</td><td>多選</td><td>所求沒寫成式子就套公式；漏用「正整數」</td><td>(3)(4)</td></tr>
+  <tr><td><a href="q003.html?openExternalBrowser=1">Q003</a></td><td>模擬考 15</td><td>第一冊 二元一次不等式區域</td><td>選填</td><td>作答正確；整理成固定流程</td><td>\(3\sqrt3\)</td></tr>
+</table>
+</div>
+</section>
+
+<section class="drill">
+<h2>這份錯題本怎麼用</h2>
+<ol>
+  <li>先只看「題目」，把其他部分遮住，在紙上寫出<b>前兩步</b>（條件和所求各翻成什麼式子）。寫不出來再看「怎麼下手」。</li>
+  <li>看完詳解後把頁面關掉，自己從頭寫一遍。</li>
+  <li>隔兩天做「換個問法」的兩題，不看答案。</li>
+  <li>考前最後幾天只看這一頁的線索表，每一列回想對應的題目長什麼樣子。</li>
+</ol>
+</section>
+</main>
+</body>
+</html>

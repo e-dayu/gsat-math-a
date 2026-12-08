@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f6f7f9">
+<meta property="og:title" content="Q001｜三種投資的人數範圍">
+<meta property="og:description" content="外幣的人一定有基金、股票 36 人：人數的最多、最少要怎麼想？">
+<script src="assets/line.js"></script>
+<title>Q001 集合計數｜三種投資的人數範圍</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css?v=2">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
+<script defer src="assets/site.js?v=2"></script>
+</head>
+<body>
+<main>
+<p class="nav"><a href="index.html?openExternalBrowser=1">← 錯題總表</a></p>
+<h1>Q001　三種投資的人數範圍</h1>
+<div class="meta">
+  <span class="tag">模擬考 第 10 題</span>
+  <span class="tag">多選題</span>
+  <span class="tag">第二冊　集合與計數原理</span>
+  <span class="tag">卡點：條件沒畫進圖／範圍題</span>
+  <span class="tag ans">答案 (1)(3)(4)</span>
+</div>
+
+<section class="problem">
+<h2>題目</h2>
+<p>某科技公司有工程師 60 人，其中理財方式為投資基金的人數有 54 人，投資外幣的人數有 43 人，投資股票的人數有 36 人，且<b>投資外幣的人必定也有投資基金</b>。現在假設外幣與股票都有投資的有 \(x\) 人，投資股票但沒有投資外幣的有 \(y\) 人。試選出正確的選項。</p>
+<ol class="opts">
+  <li>(1) \(x\) 的最大值為 36</li>
+  <li>(2) \(y\) 有可能為 18</li>
+  <li>(3) 同時投資基金與股票，但沒有投資外幣的人數最多為 11 人</li>
+  <li>(4) 三項理財工具中至少有一項不投資的人數最多是 41 人</li>
+  <li>(5) 三項理財工具中至少有一項不投資的人數最少是 14 人</li>
+</ol>
+<details class="orig"><summary>原題照片與你的筆跡</summary>
+<img src="../題目翻拍原檔/已收錄/S__78438405.jpg" alt="原題照片"></details>
+</section>
+
+<section class="stuck">
+<h2>你卡在哪</h2>
+<p>你把三個數字抄下來（基金 54、外幣 43、股票 36），開始畫「三個圈互相交疊」的文氏圖，然後就停了。</p>
+<p>這題沒有公式可以套，所以不是公式的問題。停下來的原因有兩個：</p>
+<ul>
+  <li><b>最重要的一句話沒有畫進圖裡。</b>「投資外幣的人必定也有投資基金」代表外幣的圈整個在基金的圈裡面。畫成三圈互相交疊，圖就錯了。</li>
+  <li><b>這題問的是範圍，人數沒有固定。</b>一般的文氏圖是每一格填一個數字，這題填不出來，因為股票那 36 人怎麼分布是可以變動的。</li>
+</ul>
+</section>
+
+<section class="start">
+<h2>怎麼下手</h2>
+<ol>
+  <li><span class="cue">一句一句翻譯成集合關係。</span>「A 的人必定也是 B」就是 \(A\subset B\)，圖要畫成<b>圈中圈</b>。</li>
+  <li><span class="cue">先找固定不動的格子。</span>圈中圈把 60 人切成三區，每區人數都算得出來：
+    外幣區 43 人、只有基金沒外幣 \(54-43=11\) 人、沒有基金 \(60-54=6\) 人。</li>
+  <li><span class="cue">再找會動的那群人。</span>只有股票的 36 人不知道落在哪幾區。設落在三區的人數分別是 \(x,\ a,\ b\)。</li>
+  <li><span class="cue">「最多／最少」就是把人往某一區塞滿或抽光，</span>每一區有容量上限（43、11、6）。</li>
+</ol>
+<p class="small">考場上想不出來時問自己：哪些數字是固定的？哪一群人的位置可以調？</p>
+</section>
+
+<section class="solve">
+<h2>詳解</h2>
+<figure>
+<svg viewBox="0 0 520 232" width="520" role="img" aria-label="60 人分成三區，股票 36 人在三區間滑動">
+  <line x1="20" y1="22" x2="452" y2="22" stroke="#1d4ed8" stroke-width="2"/>
+  <line x1="20" y1="16" x2="20" y2="28" stroke="#1d4ed8" stroke-width="2"/>
+  <line x1="452" y1="16" x2="452" y2="28" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="236" y="15" font-size="13" text-anchor="middle" fill="#1d4ed8">基金 54 人</text>
+  <rect x="20" y="36" width="344" height="36" fill="#dbe7ff" stroke="#344054"/>
+  <rect x="364" y="36" width="88" height="36" fill="#eef4ff" stroke="#344054"/>
+  <rect x="452" y="36" width="48" height="36" fill="#f0f1f4" stroke="#344054"/>
+  <text x="192" y="59" font-size="14" text-anchor="middle">外幣（一定也有基金）43</text>
+  <text x="408" y="59" font-size="13" text-anchor="middle">只基金 11</text>
+  <text x="476" y="52" font-size="11" text-anchor="middle">無基金</text>
+  <text x="476" y="67" font-size="12" text-anchor="middle">6</text>
+  <line x1="364" y1="72" x2="364" y2="204" stroke="#98a2b3" stroke-dasharray="4 3"/>
+  <line x1="452" y1="72" x2="452" y2="204" stroke="#98a2b3" stroke-dasharray="4 3"/>
+  <text x="20" y="104" font-size="13" fill="#344054">x 最大：股票 36 人全部放進外幣區</text>
+  <rect x="20" y="110" width="288" height="28" fill="#ffd8a8" stroke="#b54708"/>
+  <text x="164" y="129" font-size="13" text-anchor="middle">x = 36（y = 0）</text>
+  <text x="20" y="170" font-size="13" fill="#344054">x 最小：先塞滿右邊兩區（11 + 6 = 17）</text>
+  <rect x="212" y="176" width="152" height="28" fill="#ffd8a8" stroke="#b54708"/>
+  <rect x="364" y="176" width="88" height="28" fill="#ffe8cc" stroke="#b54708"/>
+  <rect x="452" y="176" width="48" height="28" fill="#ffe8cc" stroke="#b54708"/>
+  <text x="288" y="195" font-size="13" text-anchor="middle">x = 19</text>
+  <text x="408" y="195" font-size="13" text-anchor="middle">a = 11</text>
+  <text x="476" y="195" font-size="13" text-anchor="middle">b = 6</text>
+  <text x="432" y="224" font-size="12" text-anchor="middle" fill="#b54708">y = a + b = 17</text>
+</svg>
+<figcaption>上排是固定的三區，橘色是會動的股票 36 人</figcaption>
+</figure>
+
+<div class="tablewrap">
+<table>
+  <tr><th>區域</th><th class="num">這區總人數（固定）</th><th class="num">其中有買股票的</th></tr>
+  <tr><td>外幣（一定也有基金）</td><td class="num">43</td><td class="num">\(x\)</td></tr>
+  <tr><td>有基金、沒外幣</td><td class="num">11</td><td class="num">\(a\)</td></tr>
+  <tr><td>沒基金（也就沒外幣）</td><td class="num">6</td><td class="num">\(b\)</td></tr>
+</table>
+</div>
+<p>股票共 36 人，所以</p>
+\[x+a+b=36,\qquad 0\le x\le 43,\quad 0\le a\le 11,\quad 0\le b\le 6\]
+<p>題目的 \(y\) 是「有股票、沒外幣」，就是 \(y=a+b=36-x\)。</p>
+<ul>
+  <li>\(a+b\) 最多 \(11+6=17\)，所以 \(x\) 最少 \(36-17=19\)。</li>
+  <li>\(a+b\) 最少 0，所以 \(x\) 最多 36（外幣區有 43 個位子，放得下）。</li>
+</ul>
+\[19\le x\le 36,\qquad 0\le y\le 17\]
+
+<h3>逐選項</h3>
+<ol class="judge">
+  <li class="ok"><b>(1) \(x\) 的最大值為 36</b><br>股票 36 人全部落在外幣區，\(x=36\)。</li>
+  <li class="no"><b>(2) \(y\) 有可能為 18</b><br>\(y\) 算的是「沒外幣」的人，而沒外幣的人全公司只有 \(60-43=17\) 個，\(y\) 最多 17。</li>
+  <li class="ok"><b>(3) 有基金、有股票、沒外幣的人數最多 11</b><br>這就是 \(a\)，那一區總共只有 11 人，而且取得到（例如 \(x=25,\ a=11,\ b=0\)）。</li>
+  <li class="ok"><b>(4) 至少有一項不投資的人數最多 41</b><br>「至少一項不投資」的反面是「三項都投資」。外幣的人一定有基金，所以三項都投資的人就是「外幣且股票」，共 \(x\) 人。<br>
+  至少一項不投資 \(=60-x\)，最多是 \(60-19=41\)。</li>
+  <li class="no"><b>(5) 至少有一項不投資的人數最少 14</b><br>最少是 \(60-36=24\)。</li>
+</ol>
+</section>
+
+<section class="concept">
+<h2>觀念補充</h2>
+<h3>1. 「必定也」「都是」就是子集，圖要照關係畫</h3>
+<p>文氏圖不是每次都畫三圈交疊。題目給了集合之間的關係，就照關係畫：\(A\subset B\) 畫圈中圈，「沒有人同時…」畫兩個分開的圈。圖畫對了，區域自然變少，題目就變簡單。</p>
+<h3>2. 兩個集合交集的範圍</h3>
+<p>全體 \(n\) 人，\(A\) 有 \(p\) 人，\(B\) 有 \(q\) 人，交集人數 \(k\) 的範圍是</p>
+\[\max(0,\ p+q-n)\ \le\ k\ \le\ \min(p,\ q)\]
+<p>下界的道理：\(A\) 和 \(B\) 加起來 \(p+q\) 人次，全體只有 \(n\) 個位子，多出來的 \(p+q-n\) 一定是重複算的。<br>
+用在這題：外幣 43、股票 36、全體 60，交集至少 \(43+36-60=19\)，最多 \(\min(43,36)=36\)，一行就得到 \(x\) 的範圍。</p>
+<h3>3. 「至少一項不…」要從反面算</h3>
+<p>「至少有一個不」的反面是「全部都有」；「至少有一個有」的反面是「全部都沒有」。看到「至少」，先想反面是不是比較好算，再用全體去減。</p>
+<h3>4. 最大、最小要取得到</h3>
+<p>說「最多是 11」要有兩件事：不可能超過 11，以及真的有一種分法剛好是 11。多選題常在第二件事設陷阱，所以要養成舉一組例子確認的習慣。</p>
+</section>
+
+<section class="trap">
+<h2>容易錯的地方</h2>
+<ul>
+  <li>把外幣和基金畫成普通交疊的兩圈，多出一塊實際上沒有人的區域（有外幣、沒基金）。</li>
+  <li>選項 (2)：只想到 \(x+y=36\)，覺得 \(y=18\) 沒什麼不行，沒有檢查 \(x\)、\(y\) 各自的容量上限。</li>
+  <li>選項 (4)(5)：把「至少一項不投資」直接去數，而不是用 \(60-\)（三項都投資）。</li>
+</ul>
+</section>
+
+<section class="drill">
+<h2>換個問法練一次</h2>
+<ol>
+  <li>一班 40 人，會游泳的 28 人，會騎腳踏車的 25 人。兩樣都會的人數最少、最多各是幾人？</li>
+  <li>同本題條件，三項都<b>不</b>投資的人數最多、最少各是幾人？</li>
+</ol>
+<details><summary>答案</summary>
+<p>1. 最少 \(28+25-40=13\)，最多 \(\min(28,25)=25\)。</p>
+<p>2. 三項都不投資的人在「沒基金」那一區且沒買股票，人數是 \(6-b\)。\(b=0\) 時最多 6 人，\(b=6\) 時最少 0 人。</p>
+</details>
+</section>
+
+<section class="take">
+範圍題沒有公式：先畫出人數固定的格子，再看會動的那群人在每一格最多、最少能放幾個。
+</section>
+<nav class="pager"><span></span><a href="index.html?openExternalBrowser=1">總表</a><a href="q002.html?openExternalBrowser=1">下一題 →</a></nav>
+</main>
+</body>
+</html>
