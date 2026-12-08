@@ -1,4 +1,4 @@
-// 數學式渲染；網站版不顯示原題照片（照片只留在本機）
+// 數學式渲染
 (function () {
   var BS = String.fromCharCode(92); // 反斜線，避免跳脫字元在搬運時被吃掉
   function ready() {
@@ -10,9 +10,6 @@
         ],
         throwOnError: false
       });
-    }
-    if (location.protocol !== 'file:') {
-      document.querySelectorAll('details.orig').forEach(function (d) { d.remove(); });
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
