@@ -122,7 +122,8 @@ details.orig img { max-width: 100%; border: 1px solid var(--line); border-radius
 .qlist .qu { font-size: .85rem; color: var(--muted); }
 .steps { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 2px 16px; }
 /* 看不懂回報（assets/report.js） */
-.rp-on { background: #fff3bf !important; outline: 2px solid #f59f00; outline-offset: 2px; border-radius: 4px; }
+.rp-on { position: relative; background: #fff3bf !important; outline: 2px solid #f59f00; outline-offset: 2px; border-radius: 4px; }
+.rp-on[data-rp-n]::after { content: attr(data-rp-n); position: absolute; top: -11px; right: -6px; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 11px; background: #f59f00; color: #fff; font: 700 13px/22px sans-serif; text-align: center; text-indent: 0; z-index: 2; }
 .rp-hint { margin: 0 0 4px; }
 .rp { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: #fff; border-top: 2px solid #f59f00; box-shadow: 0 -4px 16px rgba(0,0,0,.12); padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); font-size: 16px; line-height: 1.5; }
 .rp[hidden] { display: none; }
@@ -130,7 +131,7 @@ details.orig img { max-width: 100%; border: 1px solid var(--line); border-radius
 .rp-head { display: flex; align-items: center; gap: 10px; }
 .rp-where { flex: 1; color: var(--muted); font-size: 14px; }
 .rp-x { border: 0; background: none; font-size: 20px; min-width: 44px; min-height: 44px; color: var(--muted); }
-.rp-q { display: block; width: 100%; font-size: 16px; padding: 10px; margin: 6px auto; border: 1px solid var(--line); border-radius: 8px; }
+.rp-q { display: block; resize: none; font-family: inherit; line-height: 1.4; width: 100%; font-size: 16px; padding: 10px; margin: 6px auto; border: 1px solid var(--line); border-radius: 8px; }
 .rp-btns { display: flex; gap: 8px; }
 .rp-btns button { flex: 1; min-height: 46px; font-size: 16px; font-weight: 700; border-radius: 10px; border: 1.5px solid var(--blue); background: var(--blue); color: #fff; }
 .rp-btns .rp-share { background: #fff; color: var(--blue); }
