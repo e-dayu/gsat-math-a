@@ -11,7 +11,7 @@
 <title>Q001 集合計數｜三種投資的人數範圍</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="stylesheet" href="assets/style.css?v=3">
 <script defer src="assets/katex/katex.min.js"></script>
 <script defer src="assets/katex/auto-render.min.js"></script>
 <script defer src="assets/site.js?v=3"></script>
@@ -71,10 +71,10 @@
 <svg viewBox="0 0 520 330" width="520" role="img" aria-label="文氏圖：基金圈包住外幣圈，股票圈橫跨外幣、只有基金、沒有基金三處">
   <rect x="10" y="10" width="500" height="310" fill="#f8f9fb" stroke="#344054"/>
   <circle cx="210" cy="170" r="140" fill="#dbe7ff" stroke="#1d4ed8" stroke-width="2"/>
-  <circle cx="180" cy="170" r="85" fill="#b9cdfb" stroke="#1d4ed8" stroke-width="2"/>
+  <circle cx="180" cy="170" r="85" fill="#c8ecd2" stroke="#15803d" stroke-width="2"/>
   <circle cx="310" cy="170" r="110" fill="#ff9f43" fill-opacity="0.28" stroke="#b54708" stroke-width="2.5"/>
   <text x="70" y="40" font-size="15" text-anchor="middle" fill="#1d4ed8" font-weight="bold">基金 54</text>
-  <text x="150" y="135" font-size="14" text-anchor="middle" fill="#1d4ed8" font-weight="bold">外幣 43</text>
+  <text x="150" y="135" font-size="14" text-anchor="middle" fill="#15803d" font-weight="bold">外幣 43</text>
   <text x="410" y="50" font-size="15" text-anchor="middle" fill="#b54708" font-weight="bold">股票 36</text>
   <text x="20" y="310" font-size="13" fill="#344054">全體 60</text>
   <text x="140" y="182" font-size="16" text-anchor="middle">43−x</text>
@@ -96,7 +96,21 @@
 </table>
 </div>
 <p>股票共 36 人，所以</p>
-\[x+a+b=36,\qquad 0\le x\le 43,\quad 0\le a\le 11,\quad 0\le b\le 6\]
+\[x+a+b=36\]
+\[0\le x\le 43,\quad 0\le a\le 11,\quad 0\le b\le 6\]
+<div class="note">
+<p><b>為什麼是 \(\le\)（有等號）？</b>因為兩端都真的可能發生：</p>
+<ul>
+  <li><b>\(0\le\)</b>：某一格可以一個人都沒有。例如股票的人全部都有外幣，那 \(a=0\)、\(b=0\)。人數不能是負的，但可以是 0。</li>
+  <li><b>\(\le 43\)</b>：外幣區的 43 人可以全部都有買股票，\(x=43\) 不違反任何條件（只是這題的股票只有 36 人，所以 \(x\) 實際上到不了 43）。</li>
+</ul>
+<p><b>有沒有等號會影響答案嗎？會，而且剛好就是這題的考點。</b>選項問的是「最大值」「最多為」：</p>
+<ul>
+  <li>如果寫成 \(a&lt;11\)，\(a\) 就永遠等不到 11，那 (3)「最多為 11 人」就變成錯的。</li>
+  <li>如果寫成 \(0&lt;a\)、\(0&lt;b\)，\(x\) 就到不了 36，(1)「最大值為 36」也會判錯。</li>
+</ul>
+<p>所以人數題一律寫 \(\le\)，然後像下面那兩張圖一樣，<b>真的舉出一組人數</b>，確認那個端點取得到。</p>
+</div>
 <p>題目的 \(y\) 是「有股票、沒外幣」，就是 \(y=a+b=36-x\)。</p>
 <ul>
   <li>\(a+b\) 最多 \(11+6=17\)，所以 \(x\) 最少 \(36-17=19\)。</li>
@@ -111,7 +125,7 @@
   <g transform="translate(0,30) scale(0.5)">
     <rect x="10" y="10" width="500" height="310" fill="#f8f9fb" stroke="#344054" stroke-width="2"/>
     <circle cx="210" cy="170" r="140" fill="#dbe7ff" stroke="#1d4ed8" stroke-width="3"/>
-    <circle cx="180" cy="170" r="85" fill="#b9cdfb" stroke="#1d4ed8" stroke-width="3"/>
+    <circle cx="180" cy="170" r="85" fill="#c8ecd2" stroke="#15803d" stroke-width="3"/>
     <circle cx="310" cy="170" r="110" fill="#ff9f43" fill-opacity="0.28" stroke="#b54708" stroke-width="4"/>
     <text x="140" y="182" font-size="30" text-anchor="middle">7</text>
     <text x="232" y="182" font-size="30" text-anchor="middle" font-weight="bold" fill="#b54708">36</text>
@@ -123,7 +137,7 @@
   <g transform="translate(260,30) scale(0.5)">
     <rect x="10" y="10" width="500" height="310" fill="#f8f9fb" stroke="#344054" stroke-width="2"/>
     <circle cx="210" cy="170" r="140" fill="#dbe7ff" stroke="#1d4ed8" stroke-width="3"/>
-    <circle cx="180" cy="170" r="85" fill="#b9cdfb" stroke="#1d4ed8" stroke-width="3"/>
+    <circle cx="180" cy="170" r="85" fill="#c8ecd2" stroke="#15803d" stroke-width="3"/>
     <circle cx="310" cy="170" r="110" fill="#ff9f43" fill-opacity="0.28" stroke="#b54708" stroke-width="4"/>
     <text x="140" y="182" font-size="30" text-anchor="middle">24</text>
     <text x="232" y="182" font-size="30" text-anchor="middle" font-weight="bold" fill="#b54708">19</text>
