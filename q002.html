@@ -54,7 +54,8 @@
 <h2>怎麼下手</h2>
 <ol>
   <li><span class="cue">先把點寫成坐標。</span>圖形和鉛直線 \(x=n\) 的交點，就是把 \(x=n\) 代進去：
-    \[A_n=(n,\ \sin n+\sqrt3\cos n),\qquad B_n=(n,\ \sqrt3\sin n+\cos n)\]</li>
+    \[A_n=(n,\ \sin n+\sqrt3\cos n)\]
+    \[B_n=(n,\ \sqrt3\sin n+\cos n)\]</li>
   <li><span class="cue">再把所求寫成式子。</span>兩點 \(x\) 坐標相同，距離就是 \(y\) 坐標的差：
     \(\overline{A_nB_n}=\left|\,(\sin n+\sqrt3\cos n)-(\sqrt3\sin n+\cos n)\,\right|\)。</li>
   <li><span class="cue">這時才知道公式用在哪。</span>要疊合的是「相減之後」的式子，做一次就好，不必兩個函數各疊合一次。</li>
@@ -105,15 +106,21 @@
 <h3>先求 \(\overline{A_nB_n}\)</h3>
 \[
 \begin{aligned}
-(\sin n+\sqrt3\cos n)-(\sqrt3\sin n+\cos n)
+&(\sin n+\sqrt3\cos n)-(\sqrt3\sin n+\cos n)\\
 &=(\sqrt3-1)\cos n-(\sqrt3-1)\sin n\\
 &=(\sqrt3-1)(\cos n-\sin n)
 \end{aligned}
 \]
-<p>把 \(\cos n-\sin n\) 疊合：提出 \(\sqrt{1^2+1^2}=\sqrt2\)，</p>
-\[
-\cos n-\sin n=\sqrt2\left(\cos n\cdot\tfrac{1}{\sqrt2}-\sin n\cdot\tfrac{1}{\sqrt2}\right)=\sqrt2\cos\!\left(n+\tfrac{\pi}{4}\right)
-\]
+<p>接著把 \(\cos n-\sin n\) 變成「一個」三角函數（這就是疊合），分三步：</p>
+<p><b>① 算要提出的數。</b>\(\cos n\) 前面的係數是 \(1\)，\(\sin n\) 前面的係數是 \(-1\)。提出的數是係數平方和開根號：</p>
+\[\sqrt{1^2+(-1)^2}=\sqrt2\]
+<p><b>② 把 \(\sqrt2\) 提到括號外面。</b>括號裡每一項都要除以 \(\sqrt2\)：</p>
+\[\cos n-\sin n=\sqrt2\left(\tfrac{1}{\sqrt2}\cos n-\tfrac{1}{\sqrt2}\sin n\right)\]
+<p><b>③ 把 \(\tfrac{1}{\sqrt2}\) 換成特殊角。</b>\(\tfrac{1}{\sqrt2}=\tfrac{\sqrt2}{2}\)，剛好是 \(\cos\tfrac{\pi}{4}\)，也是 \(\sin\tfrac{\pi}{4}\)：</p>
+\[\cos n-\sin n=\sqrt2\left(\cos n\cos\tfrac{\pi}{4}-\sin n\sin\tfrac{\pi}{4}\right)\]
+<p>括號裡的樣子就是和角公式 \(\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta\)（\(\alpha=n,\ \beta=\tfrac{\pi}{4}\)），所以</p>
+\[\cos n-\sin n=\sqrt2\cos\!\left(n+\tfrac{\pi}{4}\right)\]
+<p class="small">為什麼要提出 \(\sqrt2\)？提出之後，括號裡兩個係數的平方和剛好是 1（\(\tfrac12+\tfrac12=1\)），才能找到一個角，讓它們分別是這個角的 cos 和 sin。這一步就是為了湊出和角公式。</p>
 <p>而 \((\sqrt3-1)\sqrt2=\sqrt6-\sqrt2\)，所以</p>
 \[
 \overline{A_nB_n}=(\sqrt6-\sqrt2)\left|\cos\!\left(n+\tfrac{\pi}{4}\right)\right|
