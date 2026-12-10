@@ -32,17 +32,7 @@
 
 <section class="guide">
 <h2>這題怎麼練 <span class="prio must">必練</span><span class="small">第一次約 40 分鐘，之後重寫 10 分鐘</span></h2>
-<ul>
-  <li><b>要練到自己寫得出來。</b>三角函數和向量是學測數A 每年必出、佔分最高的單元（115 年第 11 題就是三角函數圖形與直線的交點）。這題又同時考到你最常卡的兩件事。</li>
-  <li><b>要帶走三個習慣：</b>
-    <ul>
-      <li>先把題目的點（\(A_n\)、\(B_n\)）和選項問的量寫成式子，再決定公式用在哪。</li>
-      <li>看到「\(n\) 為正整數」這種特殊條件，圈起來，想它會讓什麼事做不到。</li>
-      <li>「最大值」要確認取得到；「週期」要確認真的會重複。</li>
-    </ul></li>
-  <li><b>怎麼練：</b>看完解析後把它遮住，自己重寫「怎麼下手」的前兩步（寫出 \(A_n\)、\(B_n\) 的坐標和 \(\overline{A_nB_n}\) 的式子）。隔 3 天再寫一次，寫得出來才算會。兩題類題都要做。</li>
-  <li><b>考場上遇到同類題：</b>五個選項各自獨立，先做你寫得出式子的選項，不必照 (1) 到 (5) 的順序。</li>
-</ul>
+<p><b>為什麼必練：</b>三角函數和向量是學測數A 每年必出、佔分最高的單元（115 年第 11 題就是三角函數圖形與直線的交點）。這題又同時考到你最常卡的兩件事：所求沒寫成式子、特殊條件沒用上。</p>
 </section>
 
 <section class="problem">
@@ -61,21 +51,20 @@
 
 <section class="stuck">
 <h2>你卡在哪</h2>
-<p>你寫了 \(y=2\left(\sin x\cdot\frac12+\cos x\cdot\frac{\sqrt3}{2}\right)\)，這是疊合的第一步，寫得沒錯，然後就停了。</p>
-<p>公式你會，卡住的是「疊合完要拿來做什麼」。原因是順序反了：還沒把題目裡的 \(A_n\)、\(B_n\) 和選項問的長度寫成式子，就先對函數套公式，所以套完不知道下一步。</p>
-<p>另外題目有一個條件很特別：\(n\) 是<b>正整數</b>。三角函數的題目裡角度是整數（弧度），這不是隨便寫的，(1)(4)(5) 三個選項都在考它。</p>
+<p>你寫了 \(y=2\left(\sin x\cdot\frac12+\cos x\cdot\frac{\sqrt3}{2}\right)\)，疊合第一步沒錯，然後停了。</p>
+<ul>
+  <li><b>順序反了：</b>還沒把 \(A_n\)、\(B_n\) 和所求長度寫成式子，就先套公式。</li>
+  <li><b>漏條件：</b>「\(n\) 為正整數」沒用上，(1)(4)(5) 都在考它。</li>
+</ul>
 </section>
 
 <section class="start">
 <h2>怎麼下手</h2>
 <ol>
-  <li><span class="cue">先把點寫成坐標。</span>圖形和鉛直線 \(x=n\) 的交點，就是把 \(x=n\) 代進去：
-    \[A_n=(n,\ \sin n+\sqrt3\cos n)\]
-    \[B_n=(n,\ \sqrt3\sin n+\cos n)\]</li>
-  <li><span class="cue">再把所求寫成式子。</span>兩點 \(x\) 坐標相同，距離就是 \(y\) 坐標的差：
-    \(\overline{A_nB_n}=\left|\,(\sin n+\sqrt3\cos n)-(\sqrt3\sin n+\cos n)\,\right|\)。</li>
-  <li><span class="cue">這時才知道公式用在哪。</span>要疊合的是「相減之後」的式子，做一次就好，不必兩個函數各疊合一次。</li>
-  <li><span class="cue">檢查還沒用到的條件。</span>「\(n\) 為正整數」還沒用。\(\pi\) 是無理數，整數 \(n\) 永遠不會剛好等於 \(\frac{\pi}{4}\)、\(\frac{3\pi}{4}\)、\(\pi\) 這類角。</li>
+  <li><span class="cue">先把點寫成坐標。</span>代 \(x=n\)：\(A_n=(n,\ \sin n+\sqrt3\cos n)\)，\(B_n=(n,\ \sqrt3\sin n+\cos n)\)。</li>
+  <li><span class="cue">再把所求寫成式子。</span>\(x\) 坐標相同，\(\overline{A_nB_n}\) 就是 \(y\) 坐標差的絕對值。</li>
+  <li><span class="cue">這時才知道公式用在哪。</span>疊合「相減之後」的式子，做一次就好。</li>
+  <li><span class="cue">檢查還沒用到的條件。</span>\(n\) 是整數，永遠碰不到 \(\frac{\pi}{4}\)、\(\pi\) 這類角。</li>
 </ol>
 </section>
 
@@ -136,8 +125,8 @@
 \[\cos n-\sin n=\sqrt2\left(\cos n\cos\tfrac{\pi}{4}-\sin n\sin\tfrac{\pi}{4}\right)\]
 <p>括號裡的樣子就是和角公式 \(\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta\)（\(\alpha=n,\ \beta=\tfrac{\pi}{4}\)），所以</p>
 \[\cos n-\sin n=\sqrt2\cos\!\left(n+\tfrac{\pi}{4}\right)\]
-<p class="small">為什麼要提出 \(\sqrt2\)？提出之後，括號裡兩個係數的平方和剛好是 1（\(\tfrac12+\tfrac12=1\)），才能找到一個角，讓它們分別是這個角的 cos 和 sin。這一步就是為了湊出和角公式。</p>
-<p>而 \((\sqrt3-1)\sqrt2=\sqrt6-\sqrt2\)，所以</p>
+<p class="small">提出 \(\sqrt2\) 是為了讓括號裡兩係數平方和為 1，才能寫成某個角的 cos、sin。</p>
+<p>\((\sqrt3-1)\sqrt2=\sqrt6-\sqrt2\)，所以</p>
 \[
 \overline{A_nB_n}=(\sqrt6-\sqrt2)\left|\cos\!\left(n+\tfrac{\pi}{4}\right)\right|
 \]
@@ -150,18 +139,16 @@
   <tr><th>象限</th><td class="num">一</td><td class="num">二</td><td class="num">二</td><td class="num">三</td><td class="num">四</td><td class="num">四</td></tr>
 </table>
 </div>
-<p class="small">記法：\(\pi\approx3.14\)，所以 \(\frac{\pi}{2}\approx1.57\)、\(\frac{3\pi}{2}\approx4.71\)、\(2\pi\approx6.28\)。把整數和這幾個數比大小就知道象限。</p>
+<p class="small">\(\frac{\pi}{2}\approx1.57\)、\(\pi\approx3.14\)、\(\frac{3\pi}{2}\approx4.71\)、\(2\pi\approx6.28\)，拿整數來比就知道象限。</p>
 
 <h3>逐選項</h3>
 <ol class="judge">
   <li class="no"><b>(1) \(\overline{A_nB_n}\) 的最大值為 \(\sqrt6-\sqrt2\)</b><br>
-  要等於 \(\sqrt6-\sqrt2\)，必須 \(\left|\cos\left(n+\frac{\pi}{4}\right)\right|=1\)，也就是 \(n+\frac{\pi}{4}=k\pi\)，\(n=k\pi-\frac{\pi}{4}\)。這個數是無理數，不可能是正整數。<br>
-  所以長度永遠比 \(\sqrt6-\sqrt2\) 小，這個值取不到，不能叫最大值。</li>
+  要 \(\left|\cos\left(n+\frac{\pi}{4}\right)\right|=1\)，需 \(n=k\pi-\frac{\pi}{4}\)，是無理數，不是正整數。取不到，不是最大值。</li>
   <li class="no"><b>(2) \(\angle A_nOB_n=\frac{\pi}{6}\)</b><br>
-  代 \(n=1\) 檢查：\(A_1\approx(1,\ 1.78)\)、\(B_1\approx(1,\ 2.00)\)，兩點幾乎重疊，從原點看過去的夾角只有大約 \(3^\circ\)。<br>
-  這個選項的 \(\frac{\pi}{6}\) 來自兩個函數疊合後的相位差（\(2\sin(x+\frac{\pi}{3})\) 與 \(2\sin(x+\frac{\pi}{6})\)）。相位差是圖形左右平移的量，和原點看兩點的夾角無關。</li>
+  \(n=1\)：\(A_1\approx(1,\ 1.78)\)、\(B_1\approx(1,\ 2.00)\)，夾角約 \(3^\circ\)。\(\frac{\pi}{6}\) 是兩曲線的相位差（左右平移量），不是夾角。</li>
   <li class="ok"><b>(3) \(\overrightarrow{OA_2}\cdot\overrightarrow{OB_2}&lt;4+\sqrt3\)</b><br>
-  給了坐標，內積就用坐標算：\(\overrightarrow{OA_2}=(2,\ \sin2+\sqrt3\cos2)\)，\(\overrightarrow{OB_2}=(2,\ \sqrt3\sin2+\cos2)\)。
+  用坐標算：\(\overrightarrow{OA_2}=(2,\ \sin2+\sqrt3\cos2)\)，\(\overrightarrow{OB_2}=(2,\ \sqrt3\sin2+\cos2)\)。
   \[
   \begin{aligned}
   \overrightarrow{OA_2}\cdot\overrightarrow{OB_2}
@@ -172,43 +159,24 @@
   \]
   4 弧度約 \(229^\circ\)，在第三象限，\(\sin4&lt;0\)，所以內積小於 \(4+\sqrt3\)。</li>
   <li class="ok"><b>(4) \(\overline{A_1B_1}&lt;\overline{A_2B_2}\)</b><br>
-  用 \(\overline{A_nB_n}=(\sqrt3-1)\,|\cos n-\sin n|\) 比較就好。<br>
-  \(n=1\)：約 \(57^\circ\)，離 \(45^\circ\) 很近，\(\cos\) 和 \(\sin\) 差不多大，相減很小（約 0.30）。<br>
-  \(n=2\)：約 \(115^\circ\)，\(\cos\) 是負的、\(\sin\) 是正的，相減的絕對值很大（約 1.33）。<br>
-  所以 \(\overline{A_1B_1}&lt;\overline{A_2B_2}\)。</li>
+  比 \(|\cos n-\sin n|\)：\(n=1\)（約 \(57^\circ\)）兩者接近，約 0.30；\(n=2\)（約 \(115^\circ\)）一負一正，約 1.33。所以成立。</li>
   <li class="no"><b>(5) \(f(n)\) 為週期函數</b><br>
-  \(f(n)=(\sqrt6-\sqrt2)\left|\cos\left(n+\frac{\pi}{4}\right)\right|\)，定義域只有正整數。要成為週期函數，必須有一個固定的正整數 \(p\)，讓每個 \(n\) 都有 \(f(n+p)=f(n)\)。<br>
-  \(\left|\cos\left(x+\frac{\pi}{4}\right)\right|\) 每隔 \(\pi\) 才重複一次，\(p\) 必須是 \(\pi\) 的整數倍，而 \(\pi\) 的整數倍不會是整數。所以不存在這樣的 \(p\)，\(f(n)\) 不是週期函數。</li>
+  定義域是正整數，週期 \(p\) 必須是正整數；但 \(\left|\cos\left(x+\frac{\pi}{4}\right)\right|\) 要隔 \(\pi\) 的整數倍才重複，不會是整數。所以不是週期函數。</li>
 </ol>
 </section>
 
 <section class="concept">
 <h2>觀念補充</h2>
-<h3>1. 疊合是做什麼用的</h3>
-<p>\(a\sin x+b\cos x\) 裡有兩個會變的東西，看不出最大最小，也看不出圖形。疊合把它變成<b>一個</b>正弦或餘弦：</p>
-\[a\sin x+b\cos x=r\sin(x+\theta),\qquad r=\sqrt{a^2+b^2},\ \cos\theta=\frac{a}{r},\ \sin\theta=\frac{b}{r}\]
-<p>變成一個函數之後才讀得出：振幅 \(r\)（最大最小值）、週期、圖形是 \(\sin x\) 往左移 \(\theta\)。所以疊合的時機是「同一個角的 \(\sin\)、\(\cos\) 一次式相加，而且要問最大最小、範圍、圖形或解方程式」。</p>
-<h3>2. 疊合之後一定要看角度的範圍</h3>
-<p>\(r\sin(\text{角})\) 的最大值是 \(r\)，前提是那個角真的可以走到讓 \(\sin=1\) 的位置。</p>
 <ul>
-  <li>\(x\) 是任意實數：取得到，最大值就是 \(r\)。</li>
-  <li>\(x\) 限制在某個區間：先算出「角」的範圍，再看 \(\sin\) 在這段的最高、最低點。</li>
-  <li>\(x\) 只能是整數（本題）：特殊角都取不到，最大值不存在，也不會有週期。</li>
+  <li><b>疊合做什麼用：</b>把同角的 \(a\sin x+b\cos x\) 變成一個 \(r\sin(x+\theta)\)，才讀得出最大最小、範圍、圖形。</li>
+  <li><b>最大值 \(r\) 要角度走得到：</b>\(x\) 是任意實數才取得到；有區間先算角的範圍；只能是整數時特殊角都取不到。</li>
+  <li><b>週期看定義：</b>有固定 \(p\) 讓 \(f(x+p)=f(x)\)，定義域是整數則 \(p\) 也要是整數。有 sin、cos 不等於有週期。</li>
 </ul>
-<h3>3. 相位差不是夾角</h3>
-<p>\(\sin(x+\frac{\pi}{3})\) 裡的 \(\frac{\pi}{3}\) 是把圖形往左平移 \(\frac{\pi}{3}\)。它是 \(x\) 軸方向的位移量，不是平面上哪兩條線的夾角。要算 \(\angle A_nOB_n\) 就得用兩個向量的內積或斜率去算。</p>
-<h3>4. 週期函數的定義</h3>
-<p>存在一個固定的正數 \(p\)，使定義域裡每個 \(x\) 都有 \(f(x+p)=f(x)\)。定義域如果只有整數，\(p\) 也必須是整數。判斷週期要回到這個定義，不能只因為式子裡有 \(\sin\)、\(\cos\) 就說是週期函數。</p>
-<h3>5. 內積有兩個算法，看題目給什麼</h3>
-<p>給長度和夾角用 \(|\vec a||\vec b|\cos\theta\)；給坐標用 \(a_1b_1+a_2b_2\)。本題兩點坐標都寫得出來，用坐標式直接乘。</p>
 </section>
 
 <section class="trap">
 <h2>容易錯的地方</h2>
 <ul>
-  <li>(1)：算出振幅 \(\sqrt6-\sqrt2\) 就直接勾，沒有檢查取不取得到。</li>
-  <li>(2)：兩個函數各自疊合，看到相位差 \(\frac{\pi}{6}\) 就以為是夾角。</li>
-  <li>(5)：看到三角函數就認定有週期，沒有注意定義域是正整數。</li>
   <li>把 \(n=1,2\) 當成 \(1^\circ,2^\circ\)。題目沒寫「度」就是弧度。</li>
 </ul>
 </section>
@@ -220,9 +188,8 @@
   <li>求 \(y=\sin x-\sqrt3\cos x\) 在 \(0\le x\le\pi\) 的最大值與最小值。</li>
 </ol>
 <details><summary>答案</summary>
-<p>1. 兩個都變成正確。\(t=\frac{3\pi}{4}\) 時 \(\left|\cos\left(t+\frac{\pi}{4}\right)\right|=1\)，最大值 \(\sqrt6-\sqrt2\) 取得到；長度函數每隔 \(\pi\) 重複，是週期函數。</p>
-<p>2. \(y=2\sin\left(x-\frac{\pi}{3}\right)\)。\(0\le x\le\pi\) 時 \(-\frac{\pi}{3}\le x-\frac{\pi}{3}\le\frac{2\pi}{3}\)。<br>
-最大值 2（\(x=\frac{5\pi}{6}\)），最小值 \(2\sin\left(-\frac{\pi}{3}\right)=-\sqrt3\)（\(x=0\)）。</p>
+<p>1. 都變正確。\(t=\frac{3\pi}{4}\) 時取得到 \(\sqrt6-\sqrt2\)；每隔 \(\pi\) 重複，是週期函數。</p>
+<p>2. \(y=2\sin\left(x-\frac{\pi}{3}\right)\)，角在 \(-\frac{\pi}{3}\) 到 \(\frac{2\pi}{3}\)。最大值 2（\(x=\frac{5\pi}{6}\)），最小值 \(-\sqrt3\)（\(x=0\)）。</p>
 </details>
 </section>
 
