@@ -49,25 +49,67 @@
 <p>這題沒有公式可以套，所以不是公式的問題。停下來的原因有兩個：</p>
 <ul>
   <li><b>最重要的一句話沒有畫進圖裡。</b>「投資外幣的人必定也有投資基金」代表外幣的圈整個在基金的圈裡面。畫成三圈互相交疊，圖就錯了。</li>
-  <li><b>這題問的是範圍，人數沒有固定。</b>一般的文氏圖是每一格填一個數字，這題填不出來，因為股票那 36 人怎麼分布是可以變動的。</li>
+  <li><b>這題問的是範圍，人數沒有固定。</b>一般的文氏圖是每一格填一個數字，這題填不出來，因為股票那 36 人怎麼分布是可以變動的。填不出數字的格子，就填未知數（題目已經給你 \(x\)、\(y\) 了）。</li>
 </ul>
 </section>
 
 <section class="start">
 <h2>怎麼下手</h2>
 <ol>
-  <li><span class="cue">一句一句翻譯成集合關係。</span>「A 的人必定也是 B」就是 \(A\subset B\)，圖要畫成<b>圈中圈</b>。</li>
-  <li><span class="cue">先找固定不動的格子。</span>圈中圈把 60 人切成三區，每區人數都算得出來：
-    外幣區 43 人、只有基金沒外幣 \(54-43=11\) 人、沒有基金 \(60-54=6\) 人。</li>
-  <li><span class="cue">再找會動的那群人。</span>只有股票的 36 人不知道落在哪幾區。在文氏圖上把股票圈切過的三格分別寫 \(x,\ a,\ b\)，其他格用減法寫出來。</li>
-  <li><span class="cue">「最多／最少」就是把人往某一區塞滿或抽光，</span>每一區有容量上限（43、11、6）。</li>
+  <li><span class="cue">看題目的未知數跟哪幾群人有關，只畫那幾個圈。</span>\(x\) 是「外幣和股票都有」，\(y\) 是「有股票沒外幣」，都只跟外幣、股票有關。所以先畫<b>兩個圈</b>，基金先放著。</li>
+  <li><span class="cue">每一格都寫上人數。</span>題目給的未知數直接填進去（\(x\)、\(y\)），其他格用減法寫出來。</li>
+  <li><span class="cue">看到「最大、最小、最多、有可能」，就寫每一格 \(\ge 0\)。</span>人數不能是負的，範圍就是從這幾條不等式來的。這是固定動作，不用想。</li>
+  <li><span class="cue">特殊條件最後用。</span>「外幣的人必定也有基金」（\(A\subset B\)，圈中圈）留到判斷跟基金有關的選項時再用。</li>
 </ol>
-<p class="small">考場上想不出來時問自己：哪些數字是固定的？哪一群人的位置可以調？</p>
+<p class="small">這四步每一題人數範圍題都一樣，不需要靈感。照做大約 3 分鐘。</p>
 </section>
 
 <section class="solve">
 <h2>詳解</h2>
-<p>先把題目畫成文氏圖：外幣圈整個在基金圈裡面（圈中圈），股票圈橫跨三個地方。每一格寫上人數，不知道的就設未知數。</p>
+<p>題目的 \(x\)、\(y\) 只跟<b>外幣</b>和<b>股票</b>有關，所以先只畫這兩個圈，基金最後再用。</p>
+<h3>第 1 步　畫兩個圈，四格由內往外填</h3>
+<figure>
+<svg viewBox="0 0 520 270" width="520" role="img" aria-label="兩個圈的文氏圖：外幣 43 與股票 36 交疊，四格分別是 43−x、x、y、17−y">
+  <rect x="10" y="10" width="500" height="250" fill="#f8f9fb" stroke="#344054"/>
+  <circle cx="195" cy="140" r="100" fill="#c8ecd2" stroke="#15803d" stroke-width="2"/>
+  <circle cx="325" cy="140" r="100" fill="#ff9f43" fill-opacity="0.28" stroke="#b54708" stroke-width="2.5"/>
+  <text x="95" y="36" font-size="15" text-anchor="middle" fill="#15803d" font-weight="bold">外幣 43</text>
+  <text x="400" y="36" font-size="15" text-anchor="middle" fill="#b54708" font-weight="bold">股票 36</text>
+  <text x="145" y="146" font-size="17" text-anchor="middle">43−x</text>
+  <text x="260" y="146" font-size="19" text-anchor="middle" font-weight="bold">x</text>
+  <text x="375" y="146" font-size="19" text-anchor="middle" font-weight="bold">y</text>
+  <text x="462" y="226" font-size="12" text-anchor="middle" fill="#475467">兩圈外面</text>
+  <text x="462" y="248" font-size="17" text-anchor="middle">17−y</text>
+</svg>
+<figcaption>四格加起來就是全體 60 人。兩圈外面那格：\(60-43-y=17-y\)</figcaption>
+</figure>
+<ul>
+  <li>兩圈重疊（外幣、股票都有）：題目說是 \(x\)</li>
+  <li>只有股票、沒外幣：題目說是 \(y\)</li>
+  <li>只有外幣：\(43-x\)</li>
+  <li>兩圈外面：全體扣掉另外三格，\(60-(43-x)-x-y=17-y\)</li>
+</ul>
+<h3>第 2 步　寫一條等式</h3>
+<p>股票圈裡兩格加起來是 36 人：</p>
+\[x+y=36\]
+<h3>第 3 步　每一格 \(\ge 0\)</h3>
+<p>人數不能是負的。四格各寫一次：</p>
+<ul>
+  <li>\(17-y\ge 0\)，所以 \(y\le 17\)。代回 \(x=36-y\)，得到 \(x\ge 19\)。</li>
+  <li>\(y\ge 0\)，所以 \(x=36-y\le 36\)。</li>
+  <li>\(43-x\ge 0\)、\(x\ge 0\)：\(x\) 在 19 到 36 之間，自動成立。</li>
+</ul>
+\[19\le x\le 36,\qquad 0\le y\le 17\]
+<p>兩端都取得到（\(x=36,\ y=0\) 和 \(x=19,\ y=17\) 四格都不是負數），所以可以說「最大值 36」「最多 17」。選項 (1)(2) 到這裡就能判斷。</p>
+<h3>第 4 步　基金最後才用</h3>
+<p>「外幣的人必定也有基金」只用在兩個地方：</p>
+<ul>
+  <li><b>有基金、沒外幣的人只有 \(54-43=11\) 個。</b>（基金 54 人裡面，43 個是外幣的人。）選項 (3) 用這個。</li>
+  <li><b>三項都投資的人就是 \(x\)。</b>外幣、股票都有的人，基金一定也有。所以「至少一項不投資」\(=60-x\)，範圍是 \(60-36=24\) 到 \(60-19=41\)。選項 (4)(5) 用這個。</li>
+</ul>
+
+<details class="more"><summary>想看三個圈的完整圖（含可以拉動的圖）</summary>
+<p>把基金也畫進去：外幣圈整個在基金圈裡面（圈中圈），股票圈橫跨三個地方。每一格寫上人數，不知道的就設未知數。這裡的 \(a+b\) 就是上面的 \(y\)。</p>
 <figure>
 <svg viewBox="0 0 520 330" width="520" role="img" aria-label="文氏圖：基金圈包住外幣圈，股票圈橫跨外幣、只有基金、沒有基金三處">
   <rect x="10" y="10" width="500" height="310" fill="#f8f9fb" stroke="#344054"/>
@@ -189,6 +231,8 @@
 <figcaption>桿子拉到底就拉不動了：那一區的人已經全部買了股票。這就是 x 不能再小的原因</figcaption>
 </figure>
 <style>
+details.more { border: 1px dashed #98a2b3; border-radius: 8px; padding: 8px 12px; margin: 16px 0; }
+details.more > summary { font-weight: bold; color: #1d4ed8; cursor: pointer; }
 .vplay .vp-ctl { text-align: left; max-width: 520px; margin: 8px auto 0; }
 .vplay label { display: block; margin: 10px 0; font-size: 15px; }
 .vplay input[type=range] { display: block; width: 100%; margin-top: 6px; accent-color: #b54708; height: 28px; }
@@ -232,16 +276,30 @@
   draw();
 })();
 </script>
+</details>
 
 <h3>逐選項</h3>
 <ol class="judge">
   <li class="ok"><b>(1) \(x\) 的最大值為 36</b><br>股票 36 人全部落在外幣區，\(x=36\)。</li>
   <li class="no"><b>(2) \(y\) 有可能為 18</b><br>\(y\) 算的是「沒外幣」的人，而沒外幣的人全公司只有 \(60-43=17\) 個，\(y\) 最多 17。</li>
-  <li class="ok"><b>(3) 有基金、有股票、沒外幣的人數最多 11</b><br>這就是 \(a\)，那一區總共只有 11 人，而且取得到（例如 \(x=25,\ a=11,\ b=0\)）。</li>
+  <li class="ok"><b>(3) 有基金、有股票、沒外幣的人數最多 11</b><br>有基金、沒外幣的人全公司只有 \(54-43=11\) 個，所以不會超過 11。這 11 人全部買股票就剛好 11（例如 \(x=25,\ y=11\)，在範圍內），取得到。</li>
   <li class="ok"><b>(4) 至少有一項不投資的人數最多 41</b><br>「至少一項不投資」的反面是「三項都投資」。外幣的人一定有基金，所以三項都投資的人就是「外幣且股票」，共 \(x\) 人。<br>
   至少一項不投資 \(=60-x\)，最多是 \(60-19=41\)。</li>
   <li class="no"><b>(5) 至少有一項不投資的人數最少 14</b><br>最少是 \(60-36=24\)。</li>
 </ol>
+
+<h3>考場上 5～7 分鐘怎麼分配</h3>
+<div class="tablewrap">
+<table>
+  <tr><th>時間</th><th>做什麼</th></tr>
+  <tr><td>第 1 分鐘</td><td>讀題，圈出「必定也有」。畫外幣、股票兩個圈，填四格</td></tr>
+  <tr><td>第 2～3 分鐘</td><td>寫 \(x+y=36\) 和每格 \(\ge 0\)，得到範圍，判斷 (1)(2)</td></tr>
+  <tr><td>第 4～5 分鐘</td><td>用基金判斷 (3)(4)(5)</td></tr>
+  <tr><td>超過 6 分鐘</td><td>停。已經判斷的照填，沒把握的選項不要亂選，跳下一題</td></tr>
+</table>
+</div>
+<p>多選題錯 1 個選項還有 3 分、錯 2 個有 1 分。只做出 \(x\)、\(y\) 的範圍也拿得到部分分數，不必五個選項都有把握才作答。</p>
+<p class="small">檢查用的捷徑：兩群人重疊的人數，最少是「兩群相加 − 全體」，最多是「比較小的那群」。這題 \(43+36-60=19\) 到 36，和上面算的一樣（道理在觀念補充第 2 點）。</p>
 </section>
 
 <section class="concept">
@@ -289,12 +347,12 @@
 </ol>
 <details><summary>答案</summary>
 <p>1. 最少 \(28+25-40=13\)，最多 \(\min(28,25)=25\)。</p>
-<p>2. 三項都不投資的人在「沒基金」那一區且沒買股票，人數是 \(6-b\)。\(b=0\) 時最多 6 人，\(b=6\) 時最少 0 人。</p>
+<p>2. 沒基金的人有 \(60-54=6\) 個，他們也一定沒外幣。三項都不投資，就是這 6 人裡沒買股票的。6 人都沒買股票時最多 6 人；6 人都買股票時最少 0 人（這時 \(y\ge 6\)，在 \(0\le y\le 17\) 內，做得到）。</p>
 </details>
 </section>
 
 <section class="take">
-範圍題沒有公式：先畫出人數固定的格子，再看會動的那群人在每一格最多、最少能放幾個。
+人數範圍題的固定動作：只畫用得到的圈，每一格寫上人數或未知數，然後每一格 ≥ 0。
 </section>
 <nav class="pager"><span></span><a href="index.html?openExternalBrowser=1">總表</a><a href="q002.html?openExternalBrowser=1">下一題 →</a></nav>
 </main>
