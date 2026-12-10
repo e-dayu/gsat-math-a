@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f6f7f9">
+<meta property="og:title" content="Q005｜抽籤順序與條件機率：誰說錯了">
+<meta property="og:description" content="每句話先翻成「P(誰抽中｜已知什麼)」；沒看到結果前人人一樣，看到結果就重算。">
+<script src="assets/line.js"></script>
+<title>Q005 條件機率｜抽籤誰說錯了</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css?v=8">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
+<script defer src="assets/site.js?v=3"></script>
+<script defer src="assets/report.js?v=3"></script>
+</head>
+<body>
+<main>
+<p class="nav"><a href="index.html?openExternalBrowser=1">← 錯題總表</a></p>
+<h1>Q005　抽籤順序與條件機率：誰說錯了</h1>
+<div class="meta">
+  <span class="tag">模擬考第 2 回 第 9 題</span>
+  <span class="tag">多選題</span>
+  <span class="tag">第二冊　機率（條件機率）</span>
+  <span class="tag">卡點：每句話沒翻成機率式／選項沒逐一算</span>
+  <span class="tag ans">答案 (1)(2)(4)</span>
+</div>
+
+<section class="guide">
+<h2>這題怎麼練 <span class="prio must">必練</span><span class="small">約 25 分鐘</span></h2>
+<ul>
+  <li><b>為什麼必練：</b>機率是學測每年必考的單元，115 年第 13 題就是條件機率。這題是多選，五句話要各自翻成一個機率再比，漏算一句就扣分，正好對到你「選項沒逐一檢查」的習慣。</li>
+  <li><b>要帶走兩個習慣：</b>
+    <ul>
+      <li>每一句話先翻成「\(P(\)誰抽中\(\mid\)已知什麼\()\)」，寫出數字再判斷。</li>
+      <li>看到「變小了」「比較容易」「比……高」，先問「跟誰比」，兩邊都算出來。</li>
+    </ul></li>
+  <li><b>怎麼練：</b>遮住解析，在五個人的話旁邊各寫一行機率式和數字，再判斷對錯。兩題類題都要做。</li>
+  <li><b>考場上遇到同類題：</b>題目情境很長的多選，直接在每句話旁邊寫機率式。出現「抽籤」，先想「還沒看到任何結果前，每個人的機率都一樣」。</li>
+</ul>
+</section>
+
+<section class="problem">
+<h2>題目</h2>
+<p>衛生股長要從班上 35 人當中用抽籤的方式選出 3 人去倒垃圾。大家都很不喜歡這項工作，所以衛生股長要每人按照座號依序抽籤。在還沒抽籤之前，【老師】在旁看了說：「每位同學抽中的機率都是 \(\frac{1}{35}\)。」但是</p>
+<p>【1 號甲同學】卻說：「明明就是我抽中的機率最大。」當 1 號同學抽完之後，神情沮喪地亮出抽中的籤，</p>
+<p>【2 號乙同學】看了說：「耶！我抽中的機率變小了！」接著換 2 號同學抽，很不幸地，2 號同學也亮出抽中的籤。此時</p>
+<p>【3 號丙同學】對 4 號同學說：「連續三個人抽中的機率太低了，所以你比我更容易抽中。」而</p>
+<p>【4 號丁同學】不理會 3 號同學，只喃喃地說：「實際上，你現在抽中的機率會比在大家還沒開始抽之前預測你們三個都抽中的機率還高。」</p>
+<p>試問哪些人說的話是<b>錯誤</b>的？</p>
+<ol class="opts">
+  <li>(1) 老師</li>
+  <li>(2) 1 號甲同學</li>
+  <li>(3) 2 號乙同學</li>
+  <li>(4) 3 號丙同學</li>
+  <li>(5) 4 號丁同學</li>
+</ol>
+<details class="orig"><summary>原題照片與你的筆跡</summary>
+<img src="img/q005.jpg" loading="lazy" alt="原題照片"></details>
+</section>
+
+<section class="stuck">
+<h2>你卡在哪</h2>
+<p>你在老師旁邊寫了 \(\frac{3}{35}\)，(1)(2) 打勾，算出 \(\frac{2}{34}=\frac{1}{17}\)，(4) 下面寫了 \(\frac{1}{33}\)。<b>算出來的數字都對。</b>問題在算完之後沒有拿去比，或只算了一半：</p>
+<ul>
+  <li><b>(3) 乙：</b>\(\frac{1}{17}\) 要跟「1 號抽之前」的 \(\frac{3}{35}\) 比，才知道是不是變小。(3) 的記號像是打勾後又劃掉，你在這裡猶豫了。如果拿去跟老師說的 \(\frac{1}{35}\) 比，就會以為變大了。</li>
+  <li><b>(4) 丙：</b>你只寫了一個 \(\frac{1}{33}\)。丙在比的是 3 號和 4 號<b>兩個人</b>，兩個都要算。算出來一樣大，丙說「你比我更容易」就是錯的。</li>
+  <li><b>(5) 丁：</b>旁邊沒有計算。丁在比兩個數，沒算出「三個都抽中」的機率就沒辦法判斷。</li>
+</ul>
+<p class="small">左邊空白的「1、2、4」看起來是對完答案後補的。考試時你選了哪幾個，待確認。</p>
+</section>
+
+<section class="start">
+<h2>怎麼下手</h2>
+<ol>
+  <li><span class="cue">每句話翻成一個機率式。</span>寫成「\(P(\)某人抽中\(\mid\)已知的事\()\)」。先看說話的時候已經知道什麼：老師、甲說話時還沒人抽；乙說話時已知 1 號抽中；丙、丁說話時已知 1、2 號都抽中。</li>
+  <li><span class="cue">還沒看到結果：每個人都一樣。</span>不管第幾個抽，只要還沒看到任何人的結果，每個人抽中的機率都是 \(\frac{3}{35}\)（抽籤原理）。</li>
+  <li><span class="cue">看到結果：把已知的人拿掉，重算剩下的。</span>1 號抽中後，剩 34 支籤、其中 2 支是中籤；1、2 號都抽中後，剩 33 支、其中 1 支。</li>
+  <li><span class="cue">「變小」「比較容易」「比……高」：找出比較的對象。</span>兩邊的數字都寫出來，再比大小。</li>
+</ol>
+</section>
+
+<section class="solve">
+<h2>詳解</h2>
+<h3>五句話翻成機率</h3>
+<div class="tablewrap">
+<table>
+  <tr><th>誰</th><th>說話時已知</th><th>在比什麼</th><th>算出來</th></tr>
+  <tr><td>老師</td><td>還沒人抽</td><td>\(P(\)某人中\()\) 是不是 \(\frac1{35}\)</td><td>\(\frac{3}{35}\)</td></tr>
+  <tr><td>甲</td><td>還沒人抽</td><td>\(P(1\)號中\()\) 是不是最大</td><td>人人 \(\frac{3}{35}\)</td></tr>
+  <tr><td>乙</td><td>1 號中</td><td>\(P(2\)號中\(\mid1\)號中\()\) vs. 原本的 \(\frac{3}{35}\)</td><td>\(\frac{2}{34}=\frac1{17}\)</td></tr>
+  <tr><td>丙</td><td>1、2 號中</td><td>3 號 vs. 4 號</td><td>都是 \(\frac{1}{33}\)</td></tr>
+  <tr><td>丁</td><td>1、2 號中</td><td>3 號現在 vs. 一開始預測 1、2、3 號都中</td><td>\(\frac1{33}\) vs. \(\frac1{6545}\)</td></tr>
+</table>
+</div>
+
+<h3>逐選項</h3>
+<p class="small">這題問「誰說錯了」：○ 表示要選（這個人說錯了），✕ 表示不選（這個人說對了）。</p>
+<ol class="judge">
+  <li class="ok"><b>(1) 老師說錯</b><br>
+  35 人裡選 3 人，某一位被選中：另外 2 個名額從其餘 34 人裡選。
+  \[P=\frac{C^{34}_2}{C^{35}_3}=\frac{561}{6545}=\frac{3}{35}\]
+  直覺：3 支中籤分給 35 個人，每人平均分到 \(\frac{3}{35}\)。老師說 \(\frac1{35}\) 是把「3 支」看成「1 支」了。</li>
+  <li class="ok"><b>(2) 甲說錯</b><br>
+  第一個抽的人是 \(\frac{3}{35}\)。第二個抽的人要分兩種情況（1 號中、1 號沒中）：
+  \[P(2\text{號中})=\frac{3}{35}\cdot\frac{2}{34}+\frac{32}{35}\cdot\frac{3}{34}=\frac{6+96}{35\cdot34}=\frac{102}{1190}=\frac{3}{35}\]
+  和 1 號一樣。依序抽下去每個人都是 \(\frac{3}{35}\)，沒有誰最大。</li>
+  <li class="no"><b>(3) 乙說對</b><br>
+  已知 1 號抽中，剩 34 支籤、2 支中籤：\(P(2\text{號中}\mid1\text{號中})=\frac{2}{34}=\frac{1}{17}\)。<br>
+  跟 1 號抽之前的 \(\frac{3}{35}\) 比：交叉相乘 \(1\times35=35\)，\(3\times17=51\)，所以 \(\frac1{17}&lt;\frac3{35}\)，真的變小了。</li>
+  <li class="ok"><b>(4) 丙說錯</b><br>
+  已知 1、2 號都抽中，剩 33 支、1 支中籤。3 號和 4 號都還沒看到結果，兩人一樣：
+  \[P(3\text{號中}\mid1,2\text{號中})=P(4\text{號中}\mid1,2\text{號中})=\frac{1}{33}\]
+  「連續三個人抽中機率很低」說的是還沒抽之前的預測；現在 1、2 號已經抽中了，那件事已經不是「預測」。</li>
+  <li class="no"><b>(5) 丁說對</b><br>
+  一開始預測 1、2、3 號都抽中：3 個名額剛好是這 3 人，只有 1 種，
+  \[P(1,2,3\text{號都中})=\frac{1}{C^{35}_3}=\frac{1}{6545}\]
+  現在 3 號抽中的機率是 \(\frac1{33}\)，\(\frac1{33}>\frac1{6545}\)，丁說得對。</li>
+</ol>
+<p>說錯的人是老師、甲、丙，選 (1)(2)(4)。</p>
+</section>
+
+<section class="concept">
+<h2>觀念補充</h2>
+<h3>1. 抽籤原理：沒看到結果前，先抽後抽都一樣</h3>
+<ul>
+  <li><b>內容：</b>不放回地依序抽籤，在還沒看到任何人的結果之前，第幾個抽，抽中的機率都相同（這題是 \(\frac{3}{35}\)）。</li>
+  <li><b>為什麼：</b>想成把 35 支籤洗好，一次發給 35 個人。中籤落在哪個位置的機會都一樣，先拆開、後拆開不會改變你手上那支。</li>
+  <li><b>適用條件：</b>「還沒看到結果」。一旦知道前面的人中或沒中，就要改用條件機率重算。</li>
+</ul>
+<h3>2. 條件機率：已知的事情會讓樣本空間縮小</h3>
+<ul>
+  <li><b>用途：</b>題目出現「已知」「……之後」「看到……」，就是條件機率。</li>
+  <li><b>最快的算法：</b>把已知的人和籤拿掉，看剩下的。1 號中了 → 剩 34 支、2 支中籤。</li>
+  <li><b>公式：</b>\(P(B\mid A)=\dfrac{P(A\cap B)}{P(A)}\)。例如 \(P(2\text{號中}\mid1\text{號中})=\dfrac{\frac{3}{35}\cdot\frac{2}{34}}{\frac{3}{35}}=\dfrac{2}{34}\)，和「拿掉再看」一樣。</li>
+</ul>
+<h3>3. 「都發生」和「已知前面發生」是兩回事</h3>
+<p>\(P(1,2,3\text{號都中})=\frac1{6545}\) 是還沒抽之前的預測，三件事都要發生，很小。<br>
+\(P(3\text{號中}\mid1,2\text{號中})=\frac1{33}\) 是前兩件已經發生了，只剩一件要發生，大很多。<br>
+丙把這兩個搞混了，丁把它們分清楚了。</p>
+<h3>4. 前面的結果會讓機率往哪邊變</h3>
+<p>前面的人抽中 → 中籤變少 → 後面的人機率變小（乙）。前面的人沒中 → 中籤比例變高 → 後面的人機率變大。兩種情況按機率平均起來，剛好回到 \(\frac{3}{35}\)，這就是選項 (2) 那條式子。</p>
+</section>
+
+<section class="trap">
+<h2>容易錯的地方</h2>
+<ul>
+  <li>「變小了」要跟 1 號抽之前的 \(\frac{3}{35}\) 比，不是跟老師說的 \(\frac{1}{35}\) 比。老師那句話本身就是錯的。</li>
+  <li>一句話裡有兩個人（丙說 3 號和 4 號），兩個都要算出來才能比。</li>
+  <li>題目問「錯誤的」，每個選項判斷完是「這句話對不對」，最後要反過來選說錯的。</li>
+  <li>\(\frac{3}{35}\) 和 \(\frac{1}{17}\) 比大小，用交叉相乘：\(3\times17=51>35=1\times35\)，所以 \(\frac{3}{35}\) 比較大。</li>
+</ul>
+</section>
+
+<section class="drill">
+<h2>換個問法練一次</h2>
+<ol>
+  <li>同一題，如果 1 號抽完亮出的是<b>沒抽中</b>的籤，2 號抽中的機率是多少？比抽之前大還是小？</li>
+  <li>35 人抽 3 支籤，全部抽完後只公布「3 號抽中了」，其他人的結果都還不知道。請問 1 號也抽中的機率是多少？</li>
+</ol>
+<details><summary>答案</summary>
+<p>1. 剩 34 支、3 支中籤，\(\frac{3}{34}\)。分子一樣、分母變小，\(\frac{3}{34}>\frac{3}{35}\)，變大了。</p>
+<p>2. 已知 3 號抽中，剩下 2 支中籤在其他 34 人裡，所以 1 號是 \(\frac{2}{34}=\frac{1}{17}\)。條件機率不管誰先抽、誰後抽，只看「已知什麼」：知道後面的人抽中，前面的人的機率一樣會變。</p>
+</details>
+</section>
+
+<section class="take">
+每句話先翻成「\(P(\)誰抽中\(\mid\)已知什麼\()\)」再比；沒看到結果前人人 \(\frac{3}{35}\)，看到結果就把已知的人拿掉重算。
+</section>
+<nav class="pager"><a href="q004.html?openExternalBrowser=1">← 上一題</a><a href="index.html?openExternalBrowser=1">總表</a><a href="q006.html?openExternalBrowser=1">下一題 →</a></nav>
+</main>
+</body>
+</html>

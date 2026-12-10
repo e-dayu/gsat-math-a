@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f6f7f9">
+<meta property="og:title" content="Q006｜兩袋交換球：總和為質數的機率">
+<meta property="og:description" content="先找不變的總和，把「質數」翻成「2 在乙袋」，只追蹤一件事；狀態少就畫路徑。">
+<script src="assets/line.js"></script>
+<title>Q006 轉移機率｜兩袋交換球</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css?v=8">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
+<script defer src="assets/site.js?v=3"></script>
+<script defer src="assets/report.js?v=3"></script>
+</head>
+<body>
+<main>
+<p class="nav"><a href="index.html?openExternalBrowser=1">← 錯題總表</a></p>
+<h1>Q006　兩袋交換球：總和為質數的機率</h1>
+<div class="meta">
+  <span class="tag">模擬考第 2 回 第 17 題</span>
+  <span class="tag">選填題</span>
+  <span class="tag">機率＋第四冊　矩陣（轉移矩陣）</span>
+  <span class="tag">重點：找不變的量，縮成兩個狀態</span>
+  <span class="tag ans">答案 \(\frac{2}{9}\)（17-1 填 2，17-2 填 9）</span>
+</div>
+
+<section class="guide">
+<h2>這題怎麼練 <span class="prio keep">已經會，求穩求快</span><span class="small">約 10 分鐘</span></h2>
+<ul>
+  <li><b>你算對了，而且最難的一步是你自己想到的。</b>你寫了「非質＝有 2」，也就是發現「總和是不是質數，只看 2 號球在哪一袋」。這類每輪重複的機率題（轉移、遞迴）115 年第 8 題考過，值得練到更快。</li>
+  <li><b>要帶走：</b>先找不會變的量（四顆球總和 7），把要追蹤的東西縮到最少。狀態只有兩個、輪數不多時，畫路徑比寫矩陣快，也不會排錯行列。</li>
+  <li><b>怎麼練：</b>不看解析重做一次並計時，目標 3 分鐘內。再做兩題類題，第 2 題狀態會變成三個，用來確認你會自己列轉移。</li>
+  <li><b>考場上遇到同類題：</b>看到「每一輪……」「重複操作」，先問：什麼不會變？題目問的事情只跟哪一件事有關？縮完再算。</li>
+</ul>
+</section>
+
+<section class="problem">
+<h2>題目</h2>
+<p>設甲袋有三顆球，分別標示著數字 1、1、3，乙袋有一顆球，標示著數字 2。這四顆球的大小與質感皆相同。每一輪操作方式為「自甲、乙兩袋中，各取出一球交換，然後放回對方袋內。」試求第三輪操作之後，甲袋內三球數字<b>總和為質數</b>的機率為 \(\dfrac{\boxed{\text{17-1}}}{\boxed{\text{17-2}}}\)。</p>
+<details class="orig"><summary>原題照片與你的筆跡</summary>
+<img src="img/q006.jpg" loading="lazy" alt="原題照片"></details>
+</section>
+
+<section class="stuck">
+<h2>你的作答</h2>
+<p>你寫了「非質、有 2」，用「質」「非質」兩個狀態列出轉移矩陣 \(\begin{bmatrix}0&amp;\frac13\\1&amp;\frac23\end{bmatrix}\)，從 \(\begin{bmatrix}1\\0\end{bmatrix}\) 開始乘了三次，得到 \(\frac{2}{9}\)。<b>答案對，過程也對。</b></p>
+<p>這題為什麼被收進來待確認，可能是花的時間比較久，或是不確定矩陣要怎麼排。下面把流程整理成更快的寫法：不用矩陣，畫路徑就好。</p>
+</section>
+
+<section class="start">
+<h2>怎麼下手</h2>
+<ol>
+  <li><span class="cue">先找不會變的量。</span>不管怎麼交換，四顆球 1、1、3、2 的總和永遠是 7。所以甲袋總和 \(=7-\)乙袋那一顆。</li>
+  <li><span class="cue">把「質數」翻成「乙袋是哪一顆」。</span>乙袋是 1 → 甲袋 6；乙袋是 2 → 甲袋 5（質數）；乙袋是 3 → 甲袋 4。所以「甲袋總和是質數」就是「2 號球在乙袋」。</li>
+  <li><span class="cue">只追蹤一件事：2 在哪一袋。</span>2 在乙 → 交換時乙袋只有它，一定被換到甲。2 在甲 → 甲袋三顆抽一顆，抽到 2 的機率 \(\frac13\)，回到乙；\(\frac23\) 留在甲。</li>
+  <li><span class="cue">兩個狀態、三輪：畫路徑。</span>從「2 在乙」出發，列出第三輪結束剛好回到「2 在乙」的走法。</li>
+</ol>
+</section>
+
+<section class="solve">
+<h2>詳解</h2>
+<figure>
+<svg viewBox="0 0 440 200" width="440" role="img" aria-label="兩個狀態：2 在乙袋、2 在甲袋，以及它們之間的轉移機率">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#344054"/>
+    </marker>
+  </defs>
+  <circle cx="100" cy="100" r="58" fill="#d3f9d8" stroke="#067647" stroke-width="2"/>
+  <circle cx="300" cy="100" r="58" fill="#f2f4f7" stroke="#667085" stroke-width="2"/>
+  <text x="100" y="94" font-size="15" font-weight="700" text-anchor="middle" fill="#067647">2 在乙袋</text>
+  <text x="100" y="116" font-size="12" text-anchor="middle" fill="#344054">甲和 = 5（質數）</text>
+  <text x="300" y="94" font-size="15" font-weight="700" text-anchor="middle" fill="#344054">2 在甲袋</text>
+  <text x="300" y="116" font-size="12" text-anchor="middle" fill="#344054">甲和 = 4 或 6</text>
+  <path d="M148,66 Q200,30 252,66" fill="none" stroke="#344054" stroke-width="1.8" marker-end="url(#ah)"/>
+  <text x="200" y="38" font-size="15" text-anchor="middle" fill="#b42318" font-weight="700">1</text>
+  <path d="M252,134 Q200,170 148,134" fill="none" stroke="#344054" stroke-width="1.8" marker-end="url(#ah)"/>
+  <text x="200" y="176" font-size="15" text-anchor="middle" fill="#b42318" font-weight="700">1/3</text>
+  <path d="M352,72 C420,40 425,160 352,128" fill="none" stroke="#344054" stroke-width="1.8" marker-end="url(#ah)"/>
+  <text x="418" y="105" font-size="15" text-anchor="middle" fill="#b42318" font-weight="700">2/3</text>
+</svg>
+<figcaption>只看 2 號球在哪一袋：從乙一定去甲；從甲有 1/3 回乙</figcaption>
+</figure>
+
+<h3>1. 畫路徑</h3>
+<p>一開始 2 在乙。用「乙」「甲」表示每輪結束時 2 在哪一袋：</p>
+<ul>
+  <li><b>乙 → 甲 → 甲 → 乙</b>：機率 \(1\times\frac23\times\frac13=\frac29\)。第三輪結束 2 在乙，甲袋和為 5，是質數。</li>
+  <li><b>乙 → 甲 → 乙 → 甲</b>：機率 \(1\times\frac13\times1=\frac13\)。第三輪結束 2 在甲，不是質數。</li>
+  <li><b>乙 → 甲 → 甲 → 甲</b>：機率 \(1\times\frac23\times\frac23=\frac49\)。不是質數。</li>
+</ul>
+<p>三條路機率加起來 \(\frac29+\frac13+\frac49=1\)，沒有漏。答案是 \(\frac{2}{9}\)。</p>
+
+<h3>2. 矩陣寫法（你的寫法）</h3>
+<p>狀態順序（質，非質），第 1 行是「從質出發」，第 2 行是「從非質出發」，每一行加起來是 1：</p>
+\[M=\begin{bmatrix}0&amp;\frac13\\[2pt]1&amp;\frac23\end{bmatrix},\qquad X_0=\begin{bmatrix}1\\0\end{bmatrix}\]
+\[X_1=MX_0=\begin{bmatrix}0\\1\end{bmatrix},\qquad X_2=MX_1=\begin{bmatrix}\frac13\\[2pt]\frac23\end{bmatrix}\]
+\[X_3=MX_2=\begin{bmatrix}0\cdot\frac13+\frac13\cdot\frac23\\[2pt]1\cdot\frac13+\frac23\cdot\frac23\end{bmatrix}=\begin{bmatrix}\frac29\\[2pt]\frac79\end{bmatrix}\]
+<p>第一個分量就是質數的機率 \(\frac29\)，和畫路徑一樣。</p>
+<p class="small">另外用程式把三輪的 27 種抽法全部列出來驗算過，甲袋和為 5 的機率確實是 \(\frac29\)。</p>
+</section>
+
+<section class="concept">
+<h2>觀念補充</h2>
+<h3>1. 先找不變的量</h3>
+<p>交換、搬移的題目，先看什麼不會變（總數、總和、總重）。<b>用途：</b>原本要同時追蹤甲袋三顆球，有了「總和 7 不變」，只要看乙袋那一顆，再縮成「2 在不在乙袋」一件事。</p>
+<h3>2. 轉移矩陣做什麼用</h3>
+<ul>
+  <li><b>用途：</b>每一輪的機率規則都一樣，而且下一輪只看「現在的狀態」，就能寫成 \(X_{n+1}=MX_n\)。</li>
+  <li><b>排法：</b>第 \(j\) 行寫「從第 \(j\) 個狀態出發，去各狀態的機率」，所以每一行加起來是 1。寫完先檢查這件事。</li>
+  <li><b>適用條件：</b>規則每輪相同、只跟現在的狀態有關。如果機率會隨輪數改變，就不能用同一個 \(M\)。</li>
+</ul>
+<h3>3. 什麼時候不用矩陣</h3>
+<p>狀態兩個、輪數三輪以內，畫路徑最快，也不會排錯行列。輪數多（第 10 輪、很久以後的長期機率）才用矩陣或找規律。</p>
+</section>
+
+<section class="trap">
+<h2>容易錯的地方</h2>
+<ul>
+  <li><b>起點放錯。</b>一開始甲袋 1+1+3=5 已經是質數，\(X_0=\begin{bmatrix}1\\0\end{bmatrix}\)，不是 \(\begin{bmatrix}0\\1\end{bmatrix}\)。</li>
+  <li><b>矩陣的行列方向。</b>用 \(MX\)（狀態寫成直的）時，每一「行」加起來是 1。排成每一「列」加起來是 1，就要寫成橫的狀態乘在左邊。不確定就畫路徑。</li>
+  <li><b>甲袋有兩顆 1。</b>從甲袋抽到 1 的機率是 \(\frac23\)，不是 \(\frac13\)。下面第 2 題會用到。</li>
+</ul>
+</section>
+
+<section class="drill">
+<h2>換個問法練一次</h2>
+<ol>
+  <li>改成「第四輪操作之後」，甲袋總和為質數的機率是多少？</li>
+  <li>改成「第三輪操作之後，甲袋總和為 6」的機率是多少？（提示：要追蹤乙袋是 1、2、3 哪一顆，變成三個狀態。）</li>
+</ol>
+<details><summary>答案</summary>
+<p>1. \(\frac{7}{27}\)。接著第三輪的結果再走一輪：\(X_4=MX_3\)，質數的機率 \(=0\cdot\frac29+\frac13\cdot\frac79=\frac{7}{27}\)。（第三輪是質數的話，第四輪一定不是；第三輪不是的話，有 \(\frac13\) 變成質數。）</p>
+<p>2. \(\frac{14}{27}\)。甲袋和為 6 就是乙袋是 1。三種狀態的轉移（乙袋現在是 → 交換後乙袋是）：</p>
+<ul>
+  <li>乙是 2：甲袋 \(\{1,1,3\}\)，換到 1 的機率 \(\frac23\)、換到 3 的機率 \(\frac13\)。</li>
+  <li>乙是 1：甲袋 \(\{1,2,3\}\)，換到 1、2、3 各 \(\frac13\)。</li>
+  <li>乙是 3：甲袋 \(\{1,1,2\}\)，換到 1 的機率 \(\frac23\)、換到 2 的機率 \(\frac13\)。</li>
+</ul>
+<p>依序算（乙袋是 1、2、3 的機率）：第一輪 \(\left(\frac23,0,\frac13\right)\)；第二輪 \(\left(\frac49,\frac13,\frac29\right)\)；第三輪乙是 1 的機率 \(=\frac49\cdot\frac13+\frac13\cdot\frac23+\frac29\cdot\frac23=\frac{4+6+4}{27}=\frac{14}{27}\)。</p>
+</details>
+</section>
+
+<section class="take">
+先找不變的量（總和 7），把「質數」翻成「2 在乙袋」，只追蹤一件事；兩個狀態三輪，畫路徑比寫矩陣快。
+</section>
+<nav class="pager"><a href="q005.html?openExternalBrowser=1">← 上一題</a><a href="index.html?openExternalBrowser=1">總表</a><span></span></nav>
+</main>
+</body>
+</html>
