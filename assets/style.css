@@ -49,7 +49,7 @@ section {
 }
 section.guide   { border: 2px solid var(--ink); border-left-width: 5px; background: #fffbe6; }
 section.guide h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.prio { font-size: .82rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; color: #fff; }
+.prio { font-size: 1.15rem; font-weight: 700; padding: 4px 16px; border-radius: 999px; color: #fff; }
 .prio.must { background: var(--red); }
 .prio.read { background: #667085; }
 .prio.keep { background: var(--green); }
@@ -128,6 +128,7 @@ details.orig img { max-width: 100%; border: 1px solid var(--line); border-radius
 .qlist .qno { font-weight: 700; color: var(--blue); }
 .qlist .qt { font-weight: 700; flex: 1; }
 .qlist .qu { font-size: .85rem; color: var(--muted); }
+.qlist .prio { font-size: .8rem; padding: 2px 10px; white-space: nowrap; }
 .steps { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 2px 16px; }
 /* 看不懂回報（assets/report.js） */
 .rp-on { position: relative; background: #fff3bf !important; outline: 2px solid #f59f00; outline-offset: 2px; border-radius: 4px; }
