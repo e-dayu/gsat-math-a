@@ -60,53 +60,56 @@
   <li><b>下一輪只看現在：</b>從某個狀態出發，下一輪變成什麼的機率每輪都一樣，跟以前怎麼走來的無關。</li>
 </ol>
 <p>三個都有，就能用<b>轉移矩陣</b>。輪數少（3 輪以內）畫路徑最快；輪數多（例如第 10 輪）才用矩陣。</p>
-<details><summary>矩陣小教學（點開，從頭慢慢講）</summary>
-
-<p><b>第 1 步：先不用矩陣，用「900 個世界」來想。</b></p>
-<p>機率是分數，不好想。我們假裝同時有 900 個世界在做這個實驗，數一數每輪後有幾個世界是「質」（2 在乙袋）、幾個是「非質」（2 在甲袋）。規則只有兩條：</p>
+<details><summary>矩陣小教學（點開）</summary>
+<h3>用「天氣預報」例子秒懂</h3>
+<p>假設某個島嶼的天氣只有兩種：<b>晴天</b>、<b>雨天</b>，而且規律很固定：</p>
 <ul>
-  <li>「質」的世界：2 一定被換到甲，下一輪<b>全部</b>變「非質」。</li>
-  <li>「非質」的世界：\(\frac13\) 會變「質」，\(\frac23\) 還是「非質」。</li>
+  <li>如果<b>今天晴天</b>：明天有 \(0.8\) 的機率繼續晴天，\(0.2\) 的機率變雨天。</li>
+  <li>如果<b>今天雨天</b>：明天有 \(0.4\) 的機率放晴，\(0.6\) 的機率繼續下雨。</li>
 </ul>
+
+<h3>1. 把規律寫進表格（轉移矩陣 \(M\)）</h3>
+<p>把「今天」寫在上面，「明天」寫在左邊，把機率填進去：</p>
 <div class="tablewrap">
 <table>
-  <tr><th>時間</th><th>質</th><th>非質</th><th>怎麼來</th></tr>
-  <tr><td>開始</td><td>900</td><td>0</td><td>一開始 2 在乙袋</td></tr>
-  <tr><td style="white-space:nowrap">第 1 輪</td><td>0</td><td>900</td><td>900 個質全部變非質</td></tr>
-  <tr><td style="white-space:nowrap">第 2 輪</td><td>300</td><td>600</td><td>900 個非質：\(\frac13\) 變質、\(\frac23\) 留著</td></tr>
-  <tr><td style="white-space:nowrap">第 3 輪</td><td>200</td><td>700</td><td>300 個質全變非質；600 個非質：200 變質、400 留著</td></tr>
+  <tr><th>明天 ＼ 今天</th><th>今天晴天</th><th>今天雨天</th></tr>
+  <tr><th>明天晴天</th><td>\(0.8\)</td><td>\(0.4\)</td></tr>
+  <tr><th>明天雨天</th><td>\(0.2\)</td><td>\(0.6\)</td></tr>
 </table>
 </div>
-<p>第 3 輪有 200 個世界是質，機率 \(\frac{200}{900}=\frac29\)。<b>到這裡已經算完了，完全沒用到矩陣。</b></p>
+<p>把文字拿掉，只留這四個數字，就是<b>轉移矩陣 \(M\)</b>：</p>
+\[M=\begin{bmatrix}0.8&amp;0.4\\0.2&amp;0.6\end{bmatrix}\]
+<p class="note"><b>記住一個鐵則：</b>轉移矩陣的「直排（行）」加起來一定等於 \(1\)。<br>（左邊直排 \(0.8+0.2=1\)，因為今天晴天，明天不是晴就是雨，機率總和 100%。）</p>
 
-<p><b>第 2 步：把每一輪做的事寫成兩條式子。</b></p>
-<p>每一輪做的事都一樣。下一輪的「質」從哪來？從「質」來的是 0 倍，從「非質」來的是 \(\frac13\) 倍：</p>
-\[\begin{aligned}\text{下一輪質}&amp;=0\times\text{這輪質}+\tfrac13\times\text{這輪非質}\\[2pt]\text{下一輪非質}&amp;=1\times\text{這輪質}+\tfrac23\times\text{這輪非質}\end{aligned}\]
-<p>拿第 2 輪（質 300、非質 600）驗算第 3 輪：</p>
-\[\begin{aligned}\text{質}&amp;=0\times300+\tfrac13\times600=200\\[2pt]\text{非質}&amp;=1\times300+\tfrac23\times600=700\end{aligned}\]
-<p>和表格一樣。</p>
+<h3>2. 寫出「今天的狀態」（狀態矩陣 \(X_0\)）</h3>
+<p>假設<b>今天確定是晴天</b>（晴天機率 \(1\)，雨天機率 \(0\)），把它寫成直排：</p>
+\[X_0=\begin{bmatrix}1\\0\end{bmatrix}\begin{array}{l}\leftarrow\text{晴天機率}\\\leftarrow\text{雨天機率}\end{array}\]
 
-<p><b>第 3 步：把兩條式子的數字抄下來，就是矩陣。</b></p>
-<p>兩條式子每輪都一樣，會變的只有「這輪質、這輪非質」兩個數。把不變的係數抄成一塊，會變的兩個數直排成一行：</p>
-\[\underbrace{\begin{bmatrix}0&amp;\frac13\\[2pt]1&amp;\frac23\end{bmatrix}}_{\text{規則 }M}\qquad\underbrace{\begin{bmatrix}300\\600\end{bmatrix}}_{\text{這輪的狀況}}\]
-<p>\(M\) 的第 1 列是「下一輪質」那條式子的係數，第 2 列是「下一輪非質」那條。<b>矩陣只是把式子寫得比較短，意思完全一樣。</b></p>
-
-<p><b>第 4 步：矩陣乘法，就是照式子算一次。</b></p>
-<p>規則是：左邊<b>橫的一列</b>，和右邊<b>直的一行</b>，一個對一個相乘，再加起來。</p>
-\[\begin{bmatrix}0&amp;\frac13\\[2pt]1&amp;\frac23\end{bmatrix}\begin{bmatrix}300\\600\end{bmatrix}=\begin{bmatrix}0\times300+\frac13\times600\\[2pt]1\times300+\frac23\times600\end{bmatrix}=\begin{bmatrix}200\\700\end{bmatrix}\]
-<p>算出來的兩行，正好就是第 2 步那兩條式子。所以<b>乘一次 \(M\)＝走一輪</b>。</p>
-
-<p><b>第 5 步：換成機率，走三輪。</b></p>
-<p>把 900 個世界的數字都除以 900，就是機率。一開始質的機率是 1，寫成 \(X_0\)，每走一輪乘一次 \(M\)：</p>
-\[X_0=\begin{bmatrix}1\\0\end{bmatrix}\;\xrightarrow{\times M}\;X_1=\begin{bmatrix}0\\1\end{bmatrix}\]
-\[\xrightarrow{\times M}\;X_2=\begin{bmatrix}\frac13\\[2pt]\frac23\end{bmatrix}\;\xrightarrow{\times M}\;X_3=\begin{bmatrix}\frac29\\[2pt]\frac79\end{bmatrix}\]
-<p>走三輪就是乘三次：\(X_3=M\cdot M\cdot M\cdot X_0=M^3X_0\)。和表格的 \(\frac{200}{900},\frac{700}{900}\) 一樣。</p>
-
-<p><b>第 6 步：寫完檢查兩件事。</b></p>
+<h3>3. 預測明天（把 \(M\) 和 \(X_0\) 乘起來）</h3>
+<p>矩陣乘法的規則是：<b>「左邊橫列 × 右邊直行，相乘再相加」</b>。</p>
+\[X_1=M\cdot X_0=\begin{bmatrix}0.8&amp;0.4\\0.2&amp;0.6\end{bmatrix}\begin{bmatrix}1\\0\end{bmatrix}\]
 <ul>
-  <li>\(M\) 每一<b>直行</b>加起來是 1：同一種世界下一輪一定會變成某一種（\(0+1=1\)，\(\frac13+\frac23=1\)）。</li>
-  <li>每個 \(X\) 的兩個數加起來是 1：所有世界不是質就是非質。</li>
+  <li><b>算上面（明天晴天機率）：</b>拿第一橫列 \(\begin{bmatrix}0.8&amp;0.4\end{bmatrix}\) 乘直行 \(\begin{bmatrix}1\\0\end{bmatrix}\)：\((0.8\times1)+(0.4\times0)=\mathbf{0.8}\)</li>
+  <li><b>算下面（明天雨天機率）：</b>拿第二橫列 \(\begin{bmatrix}0.2&amp;0.6\end{bmatrix}\) 乘直行 \(\begin{bmatrix}1\\0\end{bmatrix}\)：\((0.2\times1)+(0.6\times0)=\mathbf{0.2}\)</li>
 </ul>
+<p>所以明天的狀態 \(X_1=\begin{bmatrix}0.8\\0.2\end{bmatrix}\)。</p>
+
+<h3>4. 那「後天」呢？再乘一次 \(M\) 就好了！</h3>
+<p>要把「明天 \(X_1\)」推進到「後天 \(X_2\)」，只要再拿同一台機器 \(M\) 乘上去：</p>
+\[X_2=M\cdot X_1=\begin{bmatrix}0.8&amp;0.4\\0.2&amp;0.6\end{bmatrix}\begin{bmatrix}0.8\\0.2\end{bmatrix}\]
+<ul>
+  <li><b>後天晴天：</b>\((0.8\times0.8)+(0.4\times0.2)=0.64+0.08=\mathbf{0.72}\)</li>
+  <li><b>後天雨天：</b>\((0.2\times0.8)+(0.6\times0.2)=0.16+0.12=\mathbf{0.28}\)</li>
+</ul>
+<p>後天的結果就是 \(X_2=\begin{bmatrix}0.72\\0.28\end{bmatrix}\)（後天晴天機率 72%，雨天 28%）。</p>
+
+<h3>總結：轉移矩陣的 3 個核心</h3>
+<ol>
+  <li><b>怎麼排：</b>上面是「現在」、左邊是「下一步」，<b>直行相加必為 \(1\)</b>。</li>
+  <li><b>怎麼算：</b><b>乘一次 \(M\)＝時間往前推一步</b>（推 3 步就乘 3 次 \(M\)）。</li>
+  <li><b>怎麼驗算：</b>算完之後，狀態直排的兩個數字加起來，也<b>一定等於 \(1\)</b>（像剛剛的 \(0.72+0.28=1\)）。</li>
+</ol>
+<p class="small">套回這題：晴天、雨天換成「質」「非質」，\(M=\begin{bmatrix}0&amp;\frac13\\[2pt]1&amp;\frac23\end{bmatrix}\)，一開始是質 \(X_0=\begin{bmatrix}1\\0\end{bmatrix}\)，推 3 輪就乘 3 次 \(M\)。</p>
 </details>
 <p><b>這題的下手步驟：</b></p>
 <ol>
