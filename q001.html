@@ -56,10 +56,10 @@
 <section class="start">
 <h2>怎麼下手</h2>
 <ol>
-  <li><span class="cue">一句一句翻譯成集合關係。</span>「A 的人必定也是 B」就是 \(A\subset B\)，A <b>整塊在 B 裡面</b>，沒有「有外幣、沒基金」的人。</li>
-  <li><span class="cue">先找固定不動的格子。</span>外幣在基金裡面，所以 60 人剛好切成不重疊的三塊（畫一個長方形當全體，直切兩刀），每塊人數都算得出來：
+  <li><span class="cue">一句一句翻譯成集合關係。</span>「A 的人必定也是 B」就是 \(A\subset B\)，圖要畫成<b>圈中圈</b>。</li>
+  <li><span class="cue">先找固定不動的格子。</span>圈中圈把 60 人切成三區，每區人數都算得出來：
     外幣區 43 人、只有基金沒外幣 \(54-43=11\) 人、沒有基金 \(60-54=6\) 人。</li>
-  <li><span class="cue">再找會動的那群人。</span>只有股票的 36 人不知道落在哪幾塊。股票橫跨三塊，把三塊裡買股票的人數分別寫 \(x,\ a,\ b\)，其他格用減法寫出來。</li>
+  <li><span class="cue">再找會動的那群人。</span>只有股票的 36 人不知道落在哪幾區。在文氏圖上把股票圈切過的三格分別寫 \(x,\ a,\ b\)，其他格用減法寫出來。</li>
   <li><span class="cue">「最多／最少」就是把人往某一區塞滿或抽光，</span>每一區有容量上限（43、11、6）。</li>
 </ol>
 <p class="small">考場上想不出來時問自己：哪些數字是固定的？哪一群人的位置可以調？</p>
@@ -67,33 +67,28 @@
 
 <section class="solve">
 <h2>詳解</h2>
-<p>先把題目畫成圖。外幣的人都在基金裡面，所以全體 60 人<b>剛好切成三塊</b>：有外幣、有基金沒外幣、沒基金。三塊不重疊，加起來就是 60，沒有「三塊以外」的人。股票的人橫跨這三塊。每一格寫上人數，不知道的就設未知數。</p>
+<p>先把題目畫成文氏圖：外幣圈整個在基金圈裡面（圈中圈），股票圈橫跨三個地方。每一格寫上人數，不知道的就設未知數。</p>
 <figure>
-<svg viewBox="0 0 520 300" width="520" role="img" aria-label="長方形代表全體 60 人，直切成外幣 43、有基金沒外幣 11、沒基金 6 三塊；下半橫條是買股票的 36 人，橫跨三塊">
-  <path d="M10,50 V40 H400 V50" fill="none" stroke="#1d4ed8" stroke-width="1.5"/>
-  <text x="205" y="32" font-size="15" text-anchor="middle" fill="#1d4ed8" font-weight="bold">基金 54</text>
-  <text x="140" y="72" font-size="14" text-anchor="middle" fill="#15803d" font-weight="bold">外幣 43</text>
-  <text x="335" y="72" font-size="14" text-anchor="middle" fill="#1d4ed8" font-weight="bold">有基金沒外幣 11</text>
-  <text x="455" y="72" font-size="14" text-anchor="middle" fill="#475467" font-weight="bold">沒基金 6</text>
-  <rect x="10" y="80" width="260" height="170" fill="#c8ecd2"/>
-  <rect x="270" y="80" width="130" height="170" fill="#dbe7ff"/>
-  <rect x="400" y="80" width="110" height="170" fill="#eaecf0"/>
-  <rect x="10" y="165" width="500" height="85" fill="#ff9f43" fill-opacity="0.38" stroke="#b54708" stroke-width="2.5"/>
-  <line x1="270" y1="80" x2="270" y2="250" stroke="#344054" stroke-width="1.5"/>
-  <line x1="400" y1="80" x2="400" y2="250" stroke="#344054" stroke-width="1.5"/>
-  <rect x="10" y="80" width="500" height="170" fill="none" stroke="#344054" stroke-width="2"/>
-  <text x="18" y="98" font-size="12" fill="#475467">沒買股票</text>
-  <text x="18" y="183" font-size="12" fill="#b54708" font-weight="bold">股票 36（會動）</text>
-  <text x="140" y="134" font-size="16" text-anchor="middle">43−x</text>
-  <text x="335" y="134" font-size="16" text-anchor="middle">11−a</text>
-  <text x="455" y="134" font-size="16" text-anchor="middle">6−b</text>
-  <text x="140" y="224" font-size="17" text-anchor="middle" font-weight="bold">x</text>
-  <text x="335" y="224" font-size="17" text-anchor="middle" font-weight="bold">a</text>
-  <text x="455" y="224" font-size="17" text-anchor="middle" font-weight="bold">b</text>
-  <path d="M10,258 V268 H510 V258" fill="none" stroke="#344054" stroke-width="1.5"/>
-  <text x="260" y="288" font-size="14" text-anchor="middle" fill="#344054">全體 60 ＝ 43 ＋ 11 ＋ 6</text>
+<svg viewBox="0 0 520 330" width="520" role="img" aria-label="文氏圖：基金圈包住外幣圈，股票圈橫跨外幣、只有基金、沒有基金三處">
+  <rect x="10" y="10" width="500" height="310" fill="#f8f9fb" stroke="#344054"/>
+  <circle cx="210" cy="170" r="140" fill="#dbe7ff" stroke="#1d4ed8" stroke-width="2"/>
+  <circle cx="180" cy="170" r="85" fill="#c8ecd2" stroke="#15803d" stroke-width="2"/>
+  <circle cx="310" cy="170" r="110" fill="#ff9f43" fill-opacity="0.28" stroke="#b54708" stroke-width="2.5"/>
+  <line x1="86" y1="46" x2="107" y2="75" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="76" y1="284" x2="122" y2="232" stroke="#15803d" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="398" y1="56" x2="380" y2="85" stroke="#b54708" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="70" y="40" font-size="15" text-anchor="middle" fill="#1d4ed8" font-weight="bold">基金 54</text>
+  <text x="60" y="302" font-size="15" text-anchor="middle" fill="#15803d" font-weight="bold">外幣 43</text>
+  <text x="410" y="50" font-size="15" text-anchor="middle" fill="#b54708" font-weight="bold">股票 36</text>
+  <text x="500" y="30" font-size="13" text-anchor="end" fill="#344054">全體 60</text>
+  <text x="140" y="182" font-size="16" text-anchor="middle">43−x</text>
+  <text x="232" y="176" font-size="17" text-anchor="middle" font-weight="bold">x</text>
+  <text x="305" y="176" font-size="17" text-anchor="middle" font-weight="bold">a</text>
+  <text x="385" y="176" font-size="17" text-anchor="middle" font-weight="bold">b</text>
+  <text x="205" y="64" font-size="16" text-anchor="middle">11−a</text>
+  <text x="465" y="296" font-size="16" text-anchor="middle">6−b</text>
 </svg>
-<figcaption>整個長方形就是 60 人，六格就是全部的人。直的三塊總數（43、11、6）固定；橘色橫條裡的 x、a、b 是買股票的人，會動（寬度沒有照比例畫）</figcaption>
+<figcaption>六格就是全部的人。橘色圈裡的 x、a、b 是買股票的人，會動；圈中圈的三區總數（43、11、6）固定</figcaption>
 </figure>
 
 <div class="tablewrap">
@@ -129,43 +124,114 @@
 <p>兩個極端畫出來就是這樣（每一格都不能是負數，這就是「容量上限」的意思）：</p>
 <figure>
 <svg viewBox="0 0 520 225" width="520" role="img" aria-label="x 最大與 x 最小時，文氏圖各格的人數">
-  <text x="130" y="20" font-size="14" text-anchor="middle" font-weight="bold" fill="#344054">x 最大：股票全進外幣那塊</text>
-  <text x="390" y="20" font-size="14" text-anchor="middle" font-weight="bold" fill="#344054">x 最小：另外兩塊先塞滿</text>
+  <text x="130" y="20" font-size="14" text-anchor="middle" font-weight="bold" fill="#344054">x 最大：股票全進外幣圈</text>
+  <text x="390" y="20" font-size="14" text-anchor="middle" font-weight="bold" fill="#344054">x 最小：外幣圈外先塞滿</text>
   <g transform="translate(0,30) scale(0.5)">
-    <rect x="10" y="10" width="260" height="300" fill="#c8ecd2"/>
-    <rect x="270" y="10" width="130" height="300" fill="#dbe7ff"/>
-    <rect x="400" y="10" width="110" height="300" fill="#eaecf0"/>
-    <rect x="10" y="160" width="500" height="150" fill="#ff9f43" fill-opacity="0.38" stroke="#b54708" stroke-width="4"/>
-    <line x1="270" y1="10" x2="270" y2="310" stroke="#344054" stroke-width="2.5"/>
-    <line x1="400" y1="10" x2="400" y2="310" stroke="#344054" stroke-width="2.5"/>
-    <rect x="10" y="10" width="500" height="300" fill="none" stroke="#344054" stroke-width="3"/>
-    <text x="140" y="96" font-size="30" text-anchor="middle">7</text>
-    <text x="335" y="96" font-size="30" text-anchor="middle">11</text>
-    <text x="455" y="96" font-size="30" text-anchor="middle">6</text>
-    <text x="140" y="246" font-size="30" text-anchor="middle" font-weight="bold" fill="#b54708">36</text>
-    <text x="335" y="246" font-size="30" text-anchor="middle">0</text>
-    <text x="455" y="246" font-size="30" text-anchor="middle">0</text>
+    <rect x="10" y="10" width="500" height="310" fill="#f8f9fb" stroke="#344054" stroke-width="2"/>
+    <circle cx="210" cy="170" r="140" fill="#dbe7ff" stroke="#1d4ed8" stroke-width="3"/>
+    <circle cx="180" cy="170" r="85" fill="#c8ecd2" stroke="#15803d" stroke-width="3"/>
+    <circle cx="310" cy="170" r="110" fill="#ff9f43" fill-opacity="0.28" stroke="#b54708" stroke-width="4"/>
+    <text x="140" y="182" font-size="30" text-anchor="middle">7</text>
+    <text x="232" y="182" font-size="30" text-anchor="middle" font-weight="bold" fill="#b54708">36</text>
+    <text x="305" y="182" font-size="30" text-anchor="middle">0</text>
+    <text x="385" y="182" font-size="30" text-anchor="middle">0</text>
+    <text x="205" y="70" font-size="30" text-anchor="middle">11</text>
+    <text x="465" y="300" font-size="30" text-anchor="middle">6</text>
   </g>
   <g transform="translate(260,30) scale(0.5)">
-    <rect x="10" y="10" width="260" height="300" fill="#c8ecd2"/>
-    <rect x="270" y="10" width="130" height="300" fill="#dbe7ff"/>
-    <rect x="400" y="10" width="110" height="300" fill="#eaecf0"/>
-    <rect x="10" y="160" width="500" height="150" fill="#ff9f43" fill-opacity="0.38" stroke="#b54708" stroke-width="4"/>
-    <line x1="270" y1="10" x2="270" y2="310" stroke="#344054" stroke-width="2.5"/>
-    <line x1="400" y1="10" x2="400" y2="310" stroke="#344054" stroke-width="2.5"/>
-    <rect x="10" y="10" width="500" height="300" fill="none" stroke="#344054" stroke-width="3"/>
-    <text x="140" y="96" font-size="30" text-anchor="middle">24</text>
-    <text x="335" y="96" font-size="30" text-anchor="middle">0</text>
-    <text x="455" y="96" font-size="30" text-anchor="middle">0</text>
-    <text x="140" y="246" font-size="30" text-anchor="middle" font-weight="bold" fill="#b54708">19</text>
-    <text x="335" y="246" font-size="30" text-anchor="middle" font-weight="bold" fill="#b54708">11</text>
-    <text x="455" y="246" font-size="30" text-anchor="middle" font-weight="bold" fill="#b54708">6</text>
+    <rect x="10" y="10" width="500" height="310" fill="#f8f9fb" stroke="#344054" stroke-width="2"/>
+    <circle cx="210" cy="170" r="140" fill="#dbe7ff" stroke="#1d4ed8" stroke-width="3"/>
+    <circle cx="180" cy="170" r="85" fill="#c8ecd2" stroke="#15803d" stroke-width="3"/>
+    <circle cx="310" cy="170" r="110" fill="#ff9f43" fill-opacity="0.28" stroke="#b54708" stroke-width="4"/>
+    <text x="140" y="182" font-size="30" text-anchor="middle">24</text>
+    <text x="232" y="182" font-size="30" text-anchor="middle" font-weight="bold" fill="#b54708">19</text>
+    <text x="305" y="182" font-size="30" text-anchor="middle" font-weight="bold" fill="#b54708">11</text>
+    <text x="385" y="182" font-size="30" text-anchor="middle" font-weight="bold" fill="#b54708">6</text>
+    <text x="205" y="70" font-size="30" text-anchor="middle">0</text>
+    <text x="465" y="300" font-size="30" text-anchor="middle">0</text>
   </g>
   <text x="130" y="212" font-size="13" text-anchor="middle" fill="#b54708">y = a + b = 0</text>
   <text x="390" y="212" font-size="13" text-anchor="middle" fill="#b54708">y = a + b = 17</text>
 </svg>
-<figcaption>格子的位置和上一張圖一樣（左到右：外幣 43、有基金沒外幣 11、沒基金 6；橘色橫條是買股票的）。右圖：右邊兩塊的上排已經變 0，股票的人再也塞不過去，剩下的 19 人只能放在外幣那塊</figcaption>
+<figcaption>右圖：「只有基金」和「都沒有」兩格已經變 0，股票的人再也塞不出去，剩下的 19 人只能進外幣圈</figcaption>
 </figure>
+
+<h3>自己動手移移看</h3>
+<p>拉下面兩條桿子，把股票的人搬到外幣圈外面。藍圈、綠圈不會動（人數固定），只有橘色的股票圈會跟著移動，六格的數字也會跟著變。</p>
+<figure class="vplay">
+<svg viewBox="0 0 520 330" width="520" role="img" aria-label="可以移動的文氏圖：調整 a、b，股票圈左右移動，各格人數跟著變">
+  <rect x="10" y="10" width="500" height="310" fill="#f8f9fb" stroke="#344054"/>
+  <circle cx="210" cy="170" r="140" fill="#dbe7ff" stroke="#1d4ed8" stroke-width="2"/>
+  <circle cx="180" cy="170" r="85" fill="#c8ecd2" stroke="#15803d" stroke-width="2"/>
+  <circle id="vp-stock" cx="280" cy="170" r="110" fill="#ff9f43" fill-opacity="0.28" stroke="#b54708" stroke-width="2.5"/>
+  <text x="70" y="40" font-size="15" text-anchor="middle" fill="#1d4ed8" font-weight="bold">基金 54</text>
+  <text x="60" y="302" font-size="15" text-anchor="middle" fill="#15803d" font-weight="bold">外幣 43</text>
+  <text id="vp-slab" x="380" y="50" font-size="15" text-anchor="middle" fill="#b54708" font-weight="bold">股票 36 ↔</text>
+  <text x="500" y="30" font-size="13" text-anchor="end" fill="#344054">全體 60</text>
+  <text id="vp-fx" x="132" y="182" font-size="18" text-anchor="middle">7</text>
+  <text id="vp-x" x="217" y="178" font-size="20" text-anchor="middle" font-weight="bold" fill="#b54708">36</text>
+  <text id="vp-a" x="307" y="178" font-size="20" text-anchor="middle" font-weight="bold" fill="#b54708">0</text>
+  <text id="vp-b" x="370" y="178" font-size="20" text-anchor="middle" font-weight="bold" fill="#b54708">0</text>
+  <text id="vp-fa" x="205" y="64" font-size="18" text-anchor="middle">11</text>
+  <text id="vp-fb" x="465" y="296" font-size="18" text-anchor="middle">6</text>
+</svg>
+<div class="vp-ctl">
+  <label>a：有基金、沒外幣的人裡，買股票的 <b id="vp-av">0</b> 人（這區只有 11 人）
+    <input id="vp-ain" type="range" min="0" max="11" value="0" step="1"></label>
+  <label>b：沒基金的人裡，買股票的 <b id="vp-bv">0</b> 人（這區只有 6 人）
+    <input id="vp-bin" type="range" min="0" max="6" value="0" step="1"></label>
+  <p class="vp-btn"><button type="button" id="vp-max">x 最大</button> <button type="button" id="vp-min">x 最小</button></p>
+  <p class="vp-out">外幣＋股票 x ＝ 36 − a − b ＝ <b id="vp-xv">36</b><br>
+  股票、沒外幣 y ＝ a ＋ b ＝ <b id="vp-yv">0</b><br>
+  至少一項不投資 ＝ 60 − x ＝ <b id="vp-nv">24</b></p>
+  <p class="vp-msg" id="vp-msg"></p>
+</div>
+<figcaption>桿子拉到底就拉不動了：那一區的人已經全部買了股票。這就是 x 不能再小的原因</figcaption>
+</figure>
+<style>
+.vplay .vp-ctl { text-align: left; max-width: 520px; margin: 8px auto 0; }
+.vplay label { display: block; margin: 10px 0; font-size: 15px; }
+.vplay input[type=range] { display: block; width: 100%; margin-top: 6px; accent-color: #b54708; height: 28px; }
+.vplay .vp-btn button { font-size: 15px; padding: 6px 14px; margin-right: 6px; border: 1px solid #b54708; background: #fff; color: #b54708; border-radius: 6px; }
+.vplay .vp-out { line-height: 1.9; margin: 8px 0; }
+.vplay .vp-out b { color: #b54708; font-size: 18px; }
+.vplay .vp-msg { min-height: 1.6em; margin: 0; color: #b42318; font-weight: bold; }
+@media print { .vplay .vp-ctl input, .vplay .vp-btn { display: none; } }
+</style>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  var ain = $('vp-ain'), bin = $('vp-bin');
+  function put(id, n) {
+    var t = $(id);
+    t.textContent = n;
+    t.setAttribute('opacity', n === 0 ? '0.35' : '1');
+  }
+  function draw() {
+    var a = +ain.value, b = +bin.value, x = 36 - a - b;
+    var cx = 280 + (a + b) / 17 * 60;
+    $('vp-stock').setAttribute('cx', cx);
+    $('vp-slab').setAttribute('x', cx + 100);
+    $('vp-x').setAttribute('x', (cx - 110 + 265) / 2);
+    $('vp-b').setAttribute('x', (350 + cx + 110) / 2);
+    put('vp-x', x); put('vp-a', a); put('vp-b', b);
+    put('vp-fx', 43 - x); put('vp-fa', 11 - a); put('vp-fb', 6 - b);
+    $('vp-av').textContent = a; $('vp-bv').textContent = b;
+    $('vp-xv').textContent = x; $('vp-yv').textContent = a + b; $('vp-nv').textContent = 60 - x;
+    var m = '';
+    if (a + b === 0) m = 'x 最大：36 人全在外幣圈裡，y = 0。';
+    else if (a + b === 17) m = 'x 最小：圈外 17 個位子全滿，y 最多就是 17，到不了 18。';
+    else if (a === 11) m = 'a 已經到 11，這一區沒有人可以再加了。';
+    else if (b === 6) m = 'b 已經到 6，這一區沒有人可以再加了。';
+    $('vp-msg').textContent = m;
+  }
+  ain.addEventListener('input', draw);
+  bin.addEventListener('input', draw);
+  $('vp-max').addEventListener('click', function () { ain.value = 0; bin.value = 0; draw(); });
+  $('vp-min').addEventListener('click', function () { ain.value = 11; bin.value = 6; draw(); });
+  draw();
+})();
+</script>
 
 <h3>逐選項</h3>
 <ol class="judge">
@@ -181,8 +247,7 @@
 <section class="concept">
 <h2>觀念補充</h2>
 <h3>1. 「必定也」「都是」就是子集，圖要照關係畫</h3>
-<p>文氏圖不是每次都畫三圈交疊。題目給了集合之間的關係，就照關係畫：\(A\subset B\) 畫圈中圈，「沒有人同時…」畫兩個分開的圈。圖畫對了，區域自然變少，題目就變簡單。<br>
-形狀不一定要用圓。像這題，圈中圈外面還要再包一個「全體」的框，容易看不出三區加起來剛好是 60；改成一個長方形直接切成幾塊，「全體＝各塊相加」一眼就看得到。</p>
+<p>文氏圖不是每次都畫三圈交疊。題目給了集合之間的關係，就照關係畫：\(A\subset B\) 畫圈中圈，「沒有人同時…」畫兩個分開的圈。圖畫對了，區域自然變少，題目就變簡單。</p>
 <h3>2. 兩個集合交集的範圍</h3>
 <p>全體 \(n\) 人，\(A\) 有 \(p\) 人，\(B\) 有 \(q\) 人，交集人數 \(k\) 的範圍是</p>
 \[\max(0,\ p+q-n)\ \le\ k\ \le\ \min(p,\ q)\]
