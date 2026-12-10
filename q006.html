@@ -111,17 +111,46 @@
 </ol>
 <p class="small">套回這題：晴天、雨天換成「質」「非質」，\(M=\begin{bmatrix}0&amp;\frac13\\[2pt]1&amp;\frac23\end{bmatrix}\)，一開始是質 \(X_0=\begin{bmatrix}1\\0\end{bmatrix}\)，推 3 輪就乘 3 次 \(M\)。</p>
 </details>
-<p><b>這題的下手步驟：</b></p>
+<p><b>這題的下手步驟（照矩陣小教學的順序）：</b></p>
 <ol>
-  <li><span class="cue">先找不會變的量。</span>四顆球總和永遠是 7，甲袋總和 \(=7-\)乙袋那一顆。</li>
-  <li><span class="cue">把「質數」翻成「乙袋是哪一顆」。</span>只有乙袋是 2 時甲袋是 5（質數），所以就是「2 在乙袋」。</li>
-  <li><span class="cue">只追蹤一件事：2 在哪一袋。</span>在乙 → 一定換到甲；在甲 → \(\frac13\) 回乙、\(\frac23\) 留甲。</li>
-  <li><span class="cue">兩個狀態、三輪：畫路徑。</span>從「2 在乙」出發，找第三輪回到「2 在乙」的走法。</li>
+  <li><span class="cue">先找狀態（像晴天、雨天）。</span>四顆球總和永遠是 7，甲袋總和 \(=7-\)乙袋那一顆。只有乙袋是 2 時甲袋是 5（質數），所以只有兩種狀態：
+  <br>「質」＝2 在乙袋；「非質」＝2 在甲袋。</li>
+  <li><span class="cue">把規律寫進表格（\(M\)）。</span>上面是這一輪，左邊是下一輪：
+  <ul>
+    <li>這輪「質」（2 在乙）：2 一定被換到甲 → 下一輪質 \(0\)、非質 \(1\)。</li>
+    <li>這輪「非質」（2 在甲）：甲袋三顆抽到 2 的機率 \(\frac13\) → 下一輪質 \(\frac13\)、非質 \(\frac23\)。</li>
+  </ul>
+  \[M=\begin{bmatrix}0&amp;\frac13\\[2pt]1&amp;\frac23\end{bmatrix}\]
+  直行相加：\(0+1=1\)，\(\frac13+\frac23=1\)，對了。</li>
+  <li><span class="cue">寫出一開始的狀態 \(X_0\)。</span>一開始甲袋 \(1+1+3=5\)，是質數：\(X_0=\begin{bmatrix}1\\0\end{bmatrix}\)。</li>
+  <li><span class="cue">「第三輪」＝乘三次 \(M\)。</span>\(X_3=M\cdot M\cdot M\cdot X_0\)，答案是 \(X_3\) 上面那格（質的機率）。算完檢查兩格加起來是 1。</li>
 </ol>
 </section>
 
 <section class="solve">
 <h2>詳解</h2>
+<h3>1. 矩陣法</h3>
+<p><b>每一格怎麼來。</b>上面是這一輪，左邊是下一輪，每格填「從上面變成左邊」的機率：</p>
+<div class="tablewrap">
+<table>
+  <tr><th>下一輪 ＼ 這一輪</th><th>質（2 在乙）</th><th>非質（2 在甲）</th></tr>
+  <tr><th>質（2 在乙）</th><td>\(0\)：2 一定被換走</td><td>\(\frac13\)：甲袋抽到 2</td></tr>
+  <tr><th>非質（2 在甲）</th><td>\(1\)：2 一定到甲</td><td>\(\frac23\)：甲袋沒抽到 2</td></tr>
+</table>
+</div>
+<p class="note"><b>重點：</b>同一行（同一個出發狀態）加起來必為 1，寫完先檢查。</p>
+<p><b>為什麼乘一次就是做一輪。</b>下一輪是「質」要把兩種出發狀態都算進去：</p>
+\[P(\text{下一輪質})=P(\text{這輪質})\times0+P(\text{這輪非質})\times\tfrac13\]
+<p>這正是矩陣第一列乘 \(\begin{bmatrix}P(\text{質})\\P(\text{非質})\end{bmatrix}\)。</p>
+<p class="note"><b>重點：</b>乘一次 \(M\) 就是做一輪，\(X_{\text{下一輪}}=MX_{\text{這一輪}}\)；三輪就是 \(X_3=M^3X_0\)。</p>
+<p>一開始甲袋 1+1+3=5 是質數：</p>
+\[M=\begin{bmatrix}0&amp;\frac13\\[2pt]1&amp;\frac23\end{bmatrix},\qquad X_0=\begin{bmatrix}1\\0\end{bmatrix}\]
+\[X_1=MX_0=\begin{bmatrix}0\\1\end{bmatrix},\qquad X_2=MX_1=\begin{bmatrix}\frac13\\[2pt]\frac23\end{bmatrix}\]
+\[X_3=MX_2=\begin{bmatrix}0\cdot\frac13+\frac13\cdot\frac23\\[2pt]1\cdot\frac13+\frac23\cdot\frac23\end{bmatrix}=\begin{bmatrix}\frac29\\[2pt]\frac79\end{bmatrix}\]
+<p>第一個分量 \(\frac29\)。下面用路徑法驗算。</p>
+<p class="small">解答本先算 \(M^3=\begin{bmatrix}\frac29&amp;\frac7{27}\\[2pt]\frac79&amp;\frac{20}{27}\end{bmatrix}\) 再乘 \(X_0\)，結果一樣。</p>
+
+<h3>2. 路徑法（驗算用；3 輪以內也可以直接用它）</h3>
 <figure>
 <svg viewBox="0 0 440 200" width="440" role="img" aria-label="兩個狀態：2 在乙袋、2 在甲袋，以及它們之間的轉移機率">
   <defs>
@@ -144,8 +173,6 @@
 </svg>
 <figcaption>只看 2 號球在哪一袋：從乙一定去甲；從甲有 1/3 回乙</figcaption>
 </figure>
-
-<h3>1. 畫路徑</h3>
 <p>標出每輪結束時 2 在哪一袋：</p>
 <figure>
 <svg viewBox="0 0 460 230" width="460" role="img" aria-label="三輪的樹狀圖：2 號球每輪在哪一袋，共三條路徑">
@@ -190,26 +217,6 @@
 </ul>
 <p class="note"><b>檢查：</b>\(\frac29+\frac49+\frac13=1\)，三條路徑剛好是全部的可能，沒有漏。答案 \(\frac{2}{9}\)。</p>
 
-<h3>2. 矩陣寫法（你的寫法）</h3>
-<p><b>每一格怎麼來。</b>上面是這一輪，左邊是下一輪，每格填「從上面變成左邊」的機率：</p>
-<div class="tablewrap">
-<table>
-  <tr><th>下一輪 ＼ 這一輪</th><th>質（2 在乙）</th><th>非質（2 在甲）</th></tr>
-  <tr><th>質（2 在乙）</th><td>\(0\)：2 一定被換走</td><td>\(\frac13\)：甲袋抽到 2</td></tr>
-  <tr><th>非質（2 在甲）</th><td>\(1\)：2 一定到甲</td><td>\(\frac23\)：甲袋沒抽到 2</td></tr>
-</table>
-</div>
-<p class="note"><b>重點：</b>同一行（同一個出發狀態）加起來必為 1，寫完先檢查。</p>
-<p><b>為什麼乘一次就是做一輪。</b>下一輪是「質」要把兩種出發狀態都算進去：</p>
-\[P(\text{下一輪質})=P(\text{這輪質})\times0+P(\text{這輪非質})\times\tfrac13\]
-<p>這正是矩陣第一列乘 \(\begin{bmatrix}P(\text{質})\\P(\text{非質})\end{bmatrix}\)。</p>
-<p class="note"><b>重點：</b>乘一次 \(M\) 就是做一輪，\(X_{\text{下一輪}}=MX_{\text{這一輪}}\)；三輪就是 \(X_3=M^3X_0\)。</p>
-<p>一開始甲袋 1+1+3=5 是質數：</p>
-\[M=\begin{bmatrix}0&amp;\frac13\\[2pt]1&amp;\frac23\end{bmatrix},\qquad X_0=\begin{bmatrix}1\\0\end{bmatrix}\]
-\[X_1=MX_0=\begin{bmatrix}0\\1\end{bmatrix},\qquad X_2=MX_1=\begin{bmatrix}\frac13\\[2pt]\frac23\end{bmatrix}\]
-\[X_3=MX_2=\begin{bmatrix}0\cdot\frac13+\frac13\cdot\frac23\\[2pt]1\cdot\frac13+\frac23\cdot\frac23\end{bmatrix}=\begin{bmatrix}\frac29\\[2pt]\frac79\end{bmatrix}\]
-<p>第一個分量 \(\frac29\)，和畫路徑一樣。</p>
-<p class="small">解答本先算 \(M^3=\begin{bmatrix}\frac29&amp;\frac7{27}\\[2pt]\frac79&amp;\frac{20}{27}\end{bmatrix}\) 再乘 \(X_0\)，結果一樣。</p>
 </section>
 
 <section class="concept">
