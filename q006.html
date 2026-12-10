@@ -25,17 +25,21 @@
   <span class="tag">模擬考第 2 回 第 17 題</span>
   <span class="tag">選填題</span>
   <span class="tag">機率＋第四冊　矩陣（轉移矩陣）</span>
-  <span class="tag">重點：找不變的量，縮成兩個狀態</span>
+  <span class="tag">卡點：轉移矩陣的觀念不熟</span>
   <span class="tag ans">答案 \(\frac{2}{9}\)（17-1 填 2，17-2 填 9）</span>
 </div>
 
 <section class="guide">
-<h2>這題怎麼練 <span class="prio keep">已經會，求穩求快</span><span class="small">約 10 分鐘</span></h2>
+<h2>這題怎麼練 <span class="prio must">必練</span><span class="small">約 25 分鐘</span></h2>
 <ul>
-  <li><b>你算對了，而且最難的一步是你自己想到的。</b>你寫了「非質＝有 2」，也就是發現「總和是不是質數，只看 2 號球在哪一袋」。這類每輪重複的機率題（轉移、遞迴）115 年第 8 題考過，值得練到更快。</li>
-  <li><b>要帶走：</b>先找不會變的量（四顆球總和 7），把要追蹤的東西縮到最少。狀態只有兩個、輪數不多時，畫路徑比寫矩陣快，也不會排錯行列。</li>
-  <li><b>怎麼練：</b>不看解析重做一次並計時，目標 3 分鐘內。再做兩題類題，第 2 題狀態會變成三個，用來確認你會自己列轉移。</li>
-  <li><b>考場上遇到同類題：</b>看到「每一輪……」「重複操作」，先問：什麼不會變？題目問的事情只跟哪一件事有關？縮完再算。</li>
+  <li><b>為什麼必練：</b>矩陣是學測數A 必考單元，115 年第 8 題考的就是矩陣與遞迴；「每一輪重複做」的機率題也常和矩陣綁在一起考。你說這題觀念不熟，就是不知道矩陣為什麼這樣排、為什麼乘三次，這樣換一題就會卡住。</li>
+  <li><b>要帶走兩件事：</b>
+    <ul>
+      <li>先找不會變的量（四顆球總和 7），把要追蹤的東西縮到只剩一件事（2 號球在哪一袋）。</li>
+      <li>轉移矩陣只是把「這一輪 → 下一輪」的機率排成表；乘一次就是做一輪。狀態少、輪數少時，畫路徑就能算，不一定要用矩陣。</li>
+    </ul></li>
+  <li><b>怎麼練：</b>先讀詳解第 2 步「矩陣每一格怎麼來」，然後遮住解析，自己用路徑算一次、用矩陣算一次，兩個答案要一樣。隔 3 天再寫一次。兩題類題都做，第 2 題狀態變成三個，用來確認你會自己列轉移。</li>
+  <li><b>考場上遇到同類題：</b>看到「每一輪……」「重複操作」，先問：什麼不會變？題目問的事情只跟哪一件事有關？縮完再畫路徑或列矩陣。</li>
 </ul>
 </section>
 
@@ -47,9 +51,15 @@
 </section>
 
 <section class="stuck">
-<h2>你的作答</h2>
-<p>你寫了「非質、有 2」，用「質」「非質」兩個狀態列出轉移矩陣 \(\begin{bmatrix}0&amp;\frac13\\1&amp;\frac23\end{bmatrix}\)，從 \(\begin{bmatrix}1\\0\end{bmatrix}\) 開始乘了三次，得到 \(\frac{2}{9}\)。<b>答案對，過程也對。</b></p>
-<p>這題為什麼被收進來待確認，可能是花的時間比較久，或是不確定矩陣要怎麼排。下面把流程整理成更快的寫法：不用矩陣，畫路徑就好。</p>
+<h2>你卡在哪</h2>
+<p>照片上你寫了「非質、有 2」，用「質」「非質」兩個狀態列出 \(\begin{bmatrix}0&amp;\frac13\\1&amp;\frac23\end{bmatrix}\)，從 \(\begin{bmatrix}1\\0\end{bmatrix}\) 開始乘了三次，得到 \(\frac{2}{9}\)，和解答本一樣。</p>
+<p>但你說這題觀念不熟。算得出來，不代表知道：</p>
+<ul>
+  <li>為什麼「質數」可以換成「2 在不在乙袋」？</li>
+  <li>矩陣裡的 \(0\)、\(1\)、\(\frac13\)、\(\frac23\) 各是什麼機率？為什麼這樣排？</li>
+  <li>為什麼乘一次就是做一輪？</li>
+</ul>
+<p>這三件事下面一個一個講。先用「畫路徑」算一次（不用矩陣），再回頭看矩陣在做的其實是同一件事。</p>
 </section>
 
 <section class="start">
@@ -97,12 +107,24 @@
 <p>三條路機率加起來 \(\frac29+\frac13+\frac49=1\)，沒有漏。答案是 \(\frac{2}{9}\)。</p>
 
 <h3>2. 矩陣寫法（你的寫法）</h3>
-<p>狀態順序（質，非質），第 1 行是「從質出發」，第 2 行是「從非質出發」，每一行加起來是 1：</p>
+<p><b>矩陣每一格怎麼來。</b>把「這一輪的狀態」放上面，「下一輪的狀態」放左邊，每一格填「從上面那個狀態，下一輪變成左邊那個狀態」的機率：</p>
+<div class="tablewrap">
+<table>
+  <tr><th>下一輪 ＼ 這一輪</th><th>質（2 在乙）</th><th>非質（2 在甲）</th></tr>
+  <tr><th>質（2 在乙）</th><td>\(0\)：2 一定被換走</td><td>\(\frac13\)：甲袋抽到 2</td></tr>
+  <tr><th>非質（2 在甲）</th><td>\(1\)：2 一定到甲</td><td>\(\frac23\)：甲袋沒抽到 2</td></tr>
+</table>
+</div>
+<p>同一行（同一個出發狀態）加起來一定是 1，因為下一輪不是質就是非質。寫完先檢查這件事。</p>
+<p><b>為什麼乘一次就是做一輪。</b>下一輪是「質」的機率，要把兩種出發狀態都算進去：</p>
+\[P(\text{下一輪質})=P(\text{這輪質})\times0+P(\text{這輪非質})\times\tfrac13\]
+<p>這正好是矩陣第一列乘上 \(\begin{bmatrix}P(\text{質})\\P(\text{非質})\end{bmatrix}\)。所以 \(X_{\text{下一輪}}=MX_{\text{這一輪}}\)，做三輪就乘三次。</p>
+<p>一開始甲袋 1+1+3=5 是質數，所以從 \(X_0=\begin{bmatrix}1\\0\end{bmatrix}\) 開始：</p>
 \[M=\begin{bmatrix}0&amp;\frac13\\[2pt]1&amp;\frac23\end{bmatrix},\qquad X_0=\begin{bmatrix}1\\0\end{bmatrix}\]
 \[X_1=MX_0=\begin{bmatrix}0\\1\end{bmatrix},\qquad X_2=MX_1=\begin{bmatrix}\frac13\\[2pt]\frac23\end{bmatrix}\]
 \[X_3=MX_2=\begin{bmatrix}0\cdot\frac13+\frac13\cdot\frac23\\[2pt]1\cdot\frac13+\frac23\cdot\frac23\end{bmatrix}=\begin{bmatrix}\frac29\\[2pt]\frac79\end{bmatrix}\]
 <p>第一個分量就是質數的機率 \(\frac29\)，和畫路徑一樣。</p>
-<p class="small">另外用程式把三輪的 27 種抽法全部列出來驗算過，甲袋和為 5 的機率確實是 \(\frac29\)。</p>
+<p class="small">解答本是先算 \(M^3=\begin{bmatrix}\frac29&amp;\frac7{27}\\[2pt]\frac79&amp;\frac{20}{27}\end{bmatrix}\) 再乘 \(X_0\)，結果一樣。一輪一輪乘比較不容易算錯。</p>
 </section>
 
 <section class="concept">
@@ -149,7 +171,7 @@
 <section class="take">
 先找不變的量（總和 7），把「質數」翻成「2 在乙袋」，只追蹤一件事；兩個狀態三輪，畫路徑比寫矩陣快。
 </section>
-<nav class="pager"><a href="q005.html?openExternalBrowser=1">← 上一題</a><a href="index.html?openExternalBrowser=1">總表</a><span></span></nav>
+<nav class="pager"><a href="q005.html?openExternalBrowser=1">← 上一題</a><a href="index.html?openExternalBrowser=1">總表</a><a href="q007.html?openExternalBrowser=1">下一題 →</a></nav>
 </main>
 </body>
 </html>
