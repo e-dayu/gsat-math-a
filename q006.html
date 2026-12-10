@@ -53,6 +53,25 @@
 
 <section class="start">
 <h2>怎麼下手</h2>
+<p class="note"><b>怎麼看出可以用矩陣？</b>題目同時有這三個訊號：</p>
+<ol>
+  <li><b>同一個動作做好幾輪：</b>「每一輪」「第三輪之後」。</li>
+  <li><b>每輪結束只有少數幾種狀態：</b>這題只有「甲袋和是質數」「不是質數」兩種。</li>
+  <li><b>下一輪只看現在：</b>從某個狀態出發，下一輪變成什麼的機率每輪都一樣，跟以前怎麼走來的無關。</li>
+</ol>
+<p>三個都有，就能用<b>轉移矩陣</b>。輪數少（3 輪以內）畫路徑最快；輪數多（例如第 10 輪）才用矩陣。</p>
+<details><summary>矩陣小教學（點開）</summary>
+<p><b>1. 狀態向量 \(X_n\)：</b>第 \(n\) 輪後各狀態的機率，直排成一行，加起來是 1。這題一開始一定是質數：</p>
+\[X_0=\begin{bmatrix}P(\text{質})\\P(\text{非質})\end{bmatrix}=\begin{bmatrix}1\\0\end{bmatrix}\]
+<p><b>2. 轉移矩陣 \(M\)：</b>一「行」代表一個出發狀態，往下寫它下一輪去各狀態的機率。所以<b>每一行加起來是 1</b>。</p>
+\[M=\begin{bmatrix}0&amp;\frac13\\[2pt]1&amp;\frac23\end{bmatrix}\]
+<p>第 1 行從「質」出發、第 2 行從「非質」出發；第 1 列是到「質」、第 2 列是到「非質」。例如右上的 \(\frac13\)：從非質到質。</p>
+<p><b>3. 矩陣乘向量怎麼算：</b>左邊每一列，和右邊的直行對應相乘再相加：</p>
+\[\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}\begin{bmatrix}p\\q\end{bmatrix}=\begin{bmatrix}ap+bq\\cp+dq\end{bmatrix}\]
+<p>例：\(MX_1=\begin{bmatrix}0&amp;\frac13\\[2pt]1&amp;\frac23\end{bmatrix}\begin{bmatrix}0\\1\end{bmatrix}=\begin{bmatrix}0\cdot0+\frac13\cdot1\\[2pt]1\cdot0+\frac23\cdot1\end{bmatrix}=\begin{bmatrix}\frac13\\[2pt]\frac23\end{bmatrix}\)</p>
+<p><b>4. 乘一次＝走一輪：</b>第一列算的是「從質到質」加「從非質到質」，就是把兩條路的機率加起來。所以 \(X_{n+1}=MX_n\)，走 \(n\) 輪就是 \(X_n=M^nX_0\)。</p>
+</details>
+<p><b>這題的下手步驟：</b></p>
 <ol>
   <li><span class="cue">先找不會變的量。</span>四顆球總和永遠是 7，甲袋總和 \(=7-\)乙袋那一顆。</li>
   <li><span class="cue">把「質數」翻成「乙袋是哪一顆」。</span>只有乙袋是 2 時甲袋是 5（質數），所以就是「2 在乙袋」。</li>
@@ -157,8 +176,7 @@
 <h2>觀念補充</h2>
 <ul>
   <li><b>先找不變的量：</b>交換、搬移題先看什麼不變（總數、總和），把要追蹤的東西縮到一件事。</li>
-  <li><b>轉移矩陣：</b>每輪規則相同、下一輪只看現在的狀態，才能寫成 \(X_{n+1}=MX_n\)。機率隨輪數改變就不能用同一個 \(M\)。</li>
-  <li><b>什麼時候不用矩陣：</b>狀態少、三輪以內，畫路徑最快；輪數多才用矩陣或找規律。</li>
+  <li><b>機率隨輪數改變就不能用同一個 \(M\)：</b>例如每輪多加一顆球，每一輪的 \(M\) 都不同。</li>
 </ul>
 </section>
 
