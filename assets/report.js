@@ -2,7 +2,7 @@
 (function () {
   var SEL = 'p, li, .katex-display, figure, tr, section.take';
   var NAMES = {
-    problem: '題目', stuck: '你卡在哪', start: '怎麼下手', solve: '詳解',
+    guide: '這題怎麼練', problem: '題目', stuck: '你卡在哪', start: '怎麼下手', solve: '詳解',
     concept: '觀念補充', trap: '容易錯的地方', drill: '換個問法', take: '一句話帶走'
   };
   var picked = [], bar, qInput, msg, count;

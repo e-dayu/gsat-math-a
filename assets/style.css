@@ -47,6 +47,14 @@ section {
   background: var(--card); border: 1px solid var(--line); border-left-width: 5px;
   border-radius: 8px; padding: 14px 18px; margin: 14px 0;
 }
+section.guide   { border: 2px solid var(--ink); border-left-width: 5px; background: #fffbe6; }
+section.guide h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.prio { font-size: .82rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; color: #fff; }
+.prio.must { background: var(--red); }
+.prio.read { background: #667085; }
+.prio.keep { background: var(--green); }
+section.guide ul { margin: 6px 0; padding-left: 1.3em; }
+section.guide li { margin: 4px 0; }
 section.problem { border-left-color: #667085; }
 section.stuck   { border-left-color: var(--red);    background: var(--red-bg); }
 section.start   { border-left-color: var(--blue);   background: var(--blue-bg); }
