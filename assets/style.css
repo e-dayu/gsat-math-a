@@ -166,3 +166,13 @@ details.orig img { max-width: 100%; border: 1px solid var(--line); border-radius
 .st-now { font-size: .9rem; font-weight: 700; margin: 6px 0 0; }
 .st-msg { font-size: .85rem; color: var(--green); margin: 2px 0 0; min-height: 1em; }
 @media print { .st-box, .st-sum, .qlist .st { display: none; } }
+/* 首頁每列的狀態按鈕：li 變成卡片，連結在上、按鈕在下 */
+.qlist li.st-card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+.qlist li.st-card > a { border: 0; background: none; padding-bottom: 6px; }
+.st-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 0 14px 10px; }
+.st-mini { flex: 0 1 300px; gap: 6px; }
+.st-mini button { min-height: 40px; font-size: 14px; border-radius: 8px; padding: 2px 4px; }
+.st-date { font-size: .8rem; color: var(--muted); }
+.st-line .st-msg { margin: 0; font-size: .8rem; }
+.st-msg.err { color: var(--red); }
+@media print { .st-line { display: none; } }
