@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f6f7f9">
+<meta property="og:title" content="Q008｜遲到、缺交、打掃：標準差與迴歸直線">
+<meta property="og:description" content="數據分析先找資料之間是不是 y=ax+b，找到了，標準差、斜率、預測都直接讀出來。">
+<script src="assets/line.js"></script>
+<title>Q008 標準差與迴歸直線｜遲到、缺交、打掃</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css?v=12">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
+<script defer src="assets/site.js?v=3"></script>
+<script defer src="assets/status.js?v=4"></script>
+<script defer src="assets/report.js?v=3"></script>
+</head>
+<body>
+<main>
+<p class="nav"><a href="index.html?openExternalBrowser=1">← 錯題總表</a></p>
+<h1>Q008　遲到、缺交、打掃：標準差與迴歸直線</h1>
+<div class="meta">
+  <span class="tag">第 8 題（哪一份考卷待確認）</span>
+  <span class="tag">多選題</span>
+  <span class="tag">第一冊　數據分析</span>
+  <span class="tag">卡點：找到 Y=2X、Z=X+1，卻沒拿來用</span>
+  <span class="tag ans">答案 (3)(5)</span>
+</div>
+
+<section class="guide">
+<h2>這題怎麼練 <span class="prio must">必練</span><span class="small">第一次約 40 分鐘（含觀念補充），之後重寫 5 分鐘</span></h2>
+<p><b>為什麼必練：</b>數據分析每年都考（115 年第 9 題：標準分數與迴歸直線），而且考法很固定：給一張表，問標準差、相關係數、迴歸直線。你說這單元最難，但這題你其實已經寫出 \(Y=2X\)、\(Z=X+1\)，只差「知道這個關係能直接回答什麼」。補上這一塊，這類題可以從硬算 10 分鐘變成 2 分鐘。</p>
+</section>
+
+<section class="problem">
+<h2>題目</h2>
+<p>某星期一至五，班上上學遲到、數學作業缺交與打掃有缺失的人數如下表，試選出正確的選項。</p>
+<div class="tablewrap"><table>
+  <tr><th></th><th class="num">一</th><th class="num">二</th><th class="num">三</th><th class="num">四</th><th class="num">五</th></tr>
+  <tr><th>遲到人數 \(X\)</th><td class="num">2</td><td class="num">3</td><td class="num">4</td><td class="num">5</td><td class="num">6</td></tr>
+  <tr><th>缺交人數 \(Y\)</th><td class="num">4</td><td class="num">6</td><td class="num">8</td><td class="num">10</td><td class="num"></td></tr>
+  <tr><th>打掃缺失人數 \(Z\)</th><td class="num">3</td><td class="num">4</td><td class="num">5</td><td class="num">6</td><td class="num"></td></tr>
+</table></div>
+<ol class="opts">
+  <li>(1) 星期一至五，\(X\) 的標準差為 1</li>
+  <li>(2) 星期一至四與星期一至五，\(X\) 的標準差會相等</li>
+  <li>(3) 只考慮星期一至四的資料，其中 \(X\) 與 \(Z\) 的標準差會相等</li>
+  <li>(4) 只考慮星期一至四的資料，其中 \(Y\) 對 \(X\) 與 \(Z\) 對 \(X\) 的迴歸直線斜率會相等</li>
+  <li>(5) 利用星期一至四的資料求出 \(Y\) 對 \(X\) 的迴歸直線，可以推估出星期五的缺交人數為 12</li>
+</ol>
+<details class="orig"><summary>原題照片與你的筆跡</summary>
+<img src="img/q008.jpg" loading="lazy" alt="原題照片"></details>
+</section>
+
+<section class="stuck">
+<h2>你卡在哪</h2>
+<p><b>你做到的：</b>(1)(2) 用定義算標準差（偏差平方 \(\frac94,\frac14,\frac14,\frac94\)，開根號 \(\sqrt{\frac{20}{16}}\)），判斷都對。還在 (4) 旁邊寫出 \(Y=2X\)、\(Z=X+1\)：把表格翻成式子，這是最難的一步，你做到了。</p>
+<p><b>卡在：找到關係後，不知道它能回答什麼。</b></p>
+<ul>
+  <li>(3)：\(Z=X+1\) 一寫出來就能判斷「標準差相等」，不用算。</li>
+  <li>(4)：你寫了「完全正相關」。兩組確實都完全正相關（相關係數都是 1），但<b>相關係數相等不代表斜率相等</b>：\(Y=2X\) 斜率 2，\(Z=X+1\) 斜率 1。</li>
+  <li>(5)：\(Y=2X\) 就是迴歸直線，星期五 \(X=6\) 代進去就是 12。</li>
+</ul>
+<p>所以不是公式不會，是<b>不知道相關係數、斜率、標準差各在講什麼，彼此差在哪</b>。下面「觀念補充」從頭補，每一條先收合，需要再點開。</p>
+<p class="small">紙上看不出你最後選了哪幾個（紅筆「3 5」是答案）。(4) 有沒有選、圈起來的那個數是什麼，待確認。</p>
+</section>
+
+<section class="start">
+<h2>怎麼下手</h2>
+<ol>
+  <li><span class="cue">先認單元：看到「標準差」「迴歸直線」「相關」→ 第一冊數據分析。</span>這單元的題目幾乎都只問四個量：平均、標準差、相關係數、迴歸直線。</li>
+  <li><span class="cue">把每一列當一串數字，找彼此的關係。</span>一列一列比：\(Y\) 是 \(X\) 的 2 倍、\(Z\) 是 \(X\) 加 1。同時注意資料範圍：\(Y\)、\(Z\) 只有一至四。</li>
+  <li><span class="cue">有 \(y=ax+b\) 的關係，就直接用規則判斷，不要硬算。</span>標準差 \(\times|a|\)；點全在直線上 → 相關係數 \(\pm1\)、迴歸直線就是那條線。</li>
+  <li><span class="cue">沒有關係可用，才用定義算。</span>(1)(2) 是 \(X\) 自己換天數，只能算。</li>
+</ol>
+<details><summary>數據分析的題目，看到什麼字 → 想到什麼</summary>
+<div class="tablewrap"><table>
+  <tr><th>題目的字眼</th><th>想到</th></tr>
+  <tr><td>標準差、變異數、分散程度</td><td>偏差平方的平均；資料做 \(ax+b\)，標準差 \(\times|a|\)</td></tr>
+  <tr><td>相關、正相關、負相關、相關係數</td><td>散布圖多像一條直線、往哪邊斜（只看形狀）</td></tr>
+  <tr><td>迴歸直線、推估、預測</td><td>過 \((\mu_x,\mu_y)\)，斜率 \(r\cdot\dfrac{\sigma_y}{\sigma_x}\)，代 \(x\) 求 \(y\)</td></tr>
+  <tr><td>標準化、標準分數、比較誰比較好</td><td>\(z=\dfrac{x-\mu}{\sigma}\)：離平均幾個標準差</td></tr>
+  <tr><td>表格每一列看起來很整齊</td><td>先找 \(y=ax+b\)，找到就能省掉大部分計算</td></tr>
+</table></div>
+</details>
+</section>
+
+<section class="solve">
+<h2>詳解</h2>
+<h3>先看懂表</h3>
+<p>\(X\) 有五天；\(Y\)、\(Z\) 星期五是空白，只有一至四。一至四：\(Y=2X\)，\(Z=X+1\)。</p>
+
+<figure>
+<svg viewBox="0 0 380 290" width="380" role="img" aria-label="散布圖：Y 對 X 的點在 y=2x 上，Z 對 X 的點在 y=x+1 上">
+  <line x1="40" y1="260" x2="365" y2="260" stroke="#344054" stroke-width="1.2"/>
+  <line x1="40" y1="260" x2="40" y2="18" stroke="#344054" stroke-width="1.2"/>
+  <g font-size="11" fill="#667085" text-anchor="middle">
+    <text x="85" y="275">1</text><text x="130" y="275">2</text><text x="175" y="275">3</text><text x="220" y="275">4</text><text x="265" y="275">5</text><text x="310" y="275">6</text><text x="355" y="275">7</text>
+  </g>
+  <g font-size="11" fill="#667085" text-anchor="end">
+    <text x="34" y="228">2</text><text x="34" y="192">4</text><text x="34" y="156">6</text><text x="34" y="120">8</text><text x="34" y="84">10</text><text x="34" y="48">12</text>
+  </g>
+  <text x="368" y="256" font-size="13" fill="#344054">X</text>
+  <line x1="107.5" y1="206" x2="323.5" y2="33.2" stroke="#1d4ed8" stroke-width="1.5"/>
+  <line x1="107.5" y1="215" x2="323.5" y2="128.6" stroke="#067647" stroke-width="1.5"/>
+  <line x1="310" y1="260" x2="310" y2="44" stroke="#98a2b3" stroke-dasharray="4 4"/>
+  <g fill="#1d4ed8"><circle cx="130" cy="188" r="5"/><circle cx="175" cy="152" r="5"/><circle cx="220" cy="116" r="5"/><circle cx="265" cy="80" r="5"/></g>
+  <circle cx="310" cy="44" r="5" fill="#fff" stroke="#1d4ed8" stroke-width="2"/>
+  <g fill="#067647"><rect x="125" y="201" width="10" height="10"/><rect x="170" y="183" width="10" height="10"/><rect x="215" y="165" width="10" height="10"/><rect x="260" y="147" width="10" height="10"/></g>
+  <text x="250" y="70" font-size="13" fill="#1d4ed8" text-anchor="end">Y：y = 2x</text>
+  <text x="290" y="172" font-size="13" fill="#067647">Z：y = x + 1</text>
+  <text x="318" y="40" font-size="12" fill="#1d4ed8">12</text>
+</svg>
+<figcaption>藍點 \((X,Y)\)、綠方塊 \((X,Z)\)：都剛好在一條直線上（相關係數都是 1），但斜率一個 2、一個 1。空心點是星期五的推估</figcaption>
+</figure>
+
+<ol class="judge">
+  <li class="no"><b>(1) 一至五，\(X\) 的標準差為 1</b><br>
+  \(X=2,3,4,5,6\)，平均 4，偏差 \(-2,-1,0,1,2\)。
+  \[\sigma_X=\sqrt{\frac{4+1+0+1+4}{5}}=\sqrt2\neq1\]</li>
+  <li class="no"><b>(2) 一至四與一至五，\(X\) 的標準差相等</b><br>
+  一至四 \(X=2,3,4,5\)，平均 \(\frac72\)，偏差 \(\pm\frac32,\pm\frac12\)。
+  \[\sigma=\sqrt{\frac{\frac94+\frac14+\frac14+\frac94}{4}}=\sqrt{\frac54}=\frac{\sqrt5}{2}\approx1.12\]
+  一至五是 \(\sqrt2\approx1.41\)，不相等。（多了一個 6，資料拉得更開。）</li>
+  <li class="ok"><b>(3) 一至四，\(X\) 與 \(Z\) 的標準差相等</b><br>
+  \(Z=X+1\)：每個數都加 1，整串往右平移，彼此距離不變，標準差相等。</li>
+  <li class="no"><b>(4) \(Y\) 對 \(X\) 與 \(Z\) 對 \(X\) 的迴歸直線斜率相等</b><br>
+  點全在直線上，迴歸直線就是那條線：\(Y\) 對 \(X\) 是 \(y=2x\)（斜率 2），\(Z\) 對 \(X\) 是 \(y=x+1\)（斜率 1）。<br>
+  用公式也一樣：兩個 \(r\) 都是 1，但 \(\sigma_Y=2\sigma_X\)、\(\sigma_Z=\sigma_X\)，斜率 \(r\cdot\frac{\sigma_Y}{\sigma_X}=2\)、\(r\cdot\frac{\sigma_Z}{\sigma_X}=1\)。</li>
+  <li class="ok"><b>(5) 用一至四的 \(Y\) 對 \(X\) 迴歸直線推估星期五缺交 12 人</b><br>
+  迴歸直線 \(y=2x\)，星期五 \(X=6\)，推估 \(Y=12\)。</li>
+</ol>
+<p>選 (3)(5)。</p>
+</section>
+
+<section class="concept">
+<h2>觀念補充</h2>
+<p class="small">每一條先點開標題。從上往下是由淺到深，已經懂的可以跳過。</p>
+
+<details class="more"><summary>1. 平均數與標準差：各在描述什麼</summary>
+<ul>
+  <li><b>平均數 \(\mu\)：</b>資料的中心。</li>
+  <li><b>標準差 \(\sigma\)：</b>資料離中心「通常有多遠」。數字擠在一起 → 小；拉得很開 → 大。</li>
+  <li><b>算法四步：</b>① 求平均 ② 每個數減平均（偏差）③ 偏差平方後取平均（這是變異數 \(\sigma^2\)）④ 開根號。</li>
+</ul>
+\[\sigma=\sqrt{\frac{(x_1-\mu)^2+(x_2-\mu)^2+\cdots+(x_n-\mu)^2}{n}}\]
+<p>學測的標準差除以 \(n\)（資料個數），不是 \(n-1\)。</p>
+<p>為什麼要平方：偏差有正有負，直接加會互相抵消成 0。</p>
+</details>
+
+<details class="more"><summary>2. 整串資料「加一個數」或「乘一個數」，平均和標準差怎麼變</summary>
+<figure>
+<svg viewBox="0 0 380 170" width="380" role="img" aria-label="數線上 X、Z、Y 三組資料：Z 是 X 平移 1，Y 是 X 拉開兩倍">
+  <g font-size="13" font-weight="700" text-anchor="end">
+    <text x="62" y="35" fill="#344054">X</text>
+    <text x="62" y="75" fill="#067647">Z=X+1</text>
+    <text x="62" y="115" fill="#1d4ed8">Y=2X</text>
+  </g>
+  <line x1="122" y1="30" x2="200" y2="30" stroke="#98a2b3" stroke-width="3"/>
+  <line x1="148" y1="70" x2="226" y2="70" stroke="#98a2b3" stroke-width="3"/>
+  <line x1="174" y1="110" x2="330" y2="110" stroke="#98a2b3" stroke-width="3"/>
+  <g fill="#344054"><circle cx="122" cy="30" r="5"/><circle cx="148" cy="30" r="5"/><circle cx="174" cy="30" r="5"/><circle cx="200" cy="30" r="5"/></g>
+  <g fill="#067647"><circle cx="148" cy="70" r="5"/><circle cx="174" cy="70" r="5"/><circle cx="200" cy="70" r="5"/><circle cx="226" cy="70" r="5"/></g>
+  <g fill="#1d4ed8"><circle cx="174" cy="110" r="5"/><circle cx="226" cy="110" r="5"/><circle cx="278" cy="110" r="5"/><circle cx="330" cy="110" r="5"/></g>
+  <g font-size="12" fill="#b42318" text-anchor="middle">
+    <text x="161" y="16">μ=3.5</text><text x="187" y="56">μ=4.5</text><text x="252" y="96">μ=7</text>
+  </g>
+  <line x1="70" y1="140" x2="366" y2="140" stroke="#344054"/>
+  <g stroke="#344054"><line x1="70" y1="136" x2="70" y2="144"/><line x1="122" y1="136" x2="122" y2="144"/><line x1="174" y1="136" x2="174" y2="144"/><line x1="226" y1="136" x2="226" y2="144"/><line x1="278" y1="136" x2="278" y2="144"/><line x1="330" y1="136" x2="330" y2="144"/></g>
+  <g font-size="11" fill="#667085" text-anchor="middle">
+    <text x="70" y="158">0</text><text x="122" y="158">2</text><text x="174" y="158">4</text><text x="226" y="158">6</text><text x="278" y="158">8</text><text x="330" y="158">10</text>
+  </g>
+</svg>
+<figcaption>\(Z\) 是 \(X\) 整串右移 1，寬度不變；\(Y\) 是 \(X\) 拉開成 2 倍寬</figcaption>
+</figure>
+<p>資料每個數都做 \(y=ax+b\)：</p>
+\[\mu_y=a\mu_x+b,\qquad \sigma_y=|a|\,\sigma_x\]
+<ul>
+  <li><b>加減 \(b\)：</b>整串平移，平均跟著動，<b>標準差不變</b>（彼此距離沒變）。</li>
+  <li><b>乘 \(a\)：</b>整串拉開或壓縮，標準差乘 \(|a|\)。乘負數會翻面，但「分散程度」不會變成負的，所以取絕對值。</li>
+</ul>
+<p>這題：\(\sigma_Z=\sigma_X=\frac{\sqrt5}{2}\)，\(\sigma_Y=2\sigma_X=\sqrt5\)。</p>
+</details>
+
+<details class="more"><summary>3. 「Y 對 X」是什麼意思</summary>
+<p>兩串資料一天一天配對成點 \((x,y)\)，畫成散布圖。「\(Y\) 對 \(X\)」：\(X\) 放橫軸，是<b>拿來預測的</b>；\(Y\) 放縱軸，是<b>被預測的</b>。</p>
+<p>這題「\(Y\) 對 \(X\)」的點是 \((2,4),(3,6),(4,8),(5,10)\)。</p>
+</details>
+
+<details class="more"><summary>4. 相關係數 r：只看「多像一條直線、往哪邊斜」</summary>
+<ul>
+  <li>\(-1\le r\le1\)。點越貼近一條直線，\(|r|\) 越接近 1；右上斜 \(r>0\)，右下斜 \(r&lt;0\)；看不出直線 \(r\) 接近 0。</li>
+  <li>點<b>全部</b>落在一條直線上：斜率正 \(r=1\)（完全正相關），斜率負 \(r=-1\)。</li>
+  <li>\(r\) <b>不管直線多陡</b>。\(y=2x\) 和 \(y=x+1\) 一陡一緩，\(r\) 都是 1。</li>
+  <li>資料做 \(ax+b\)（\(a>0\)）時 \(r\) 不變，\(a&lt;0\) 時 \(r\) 變號。</li>
+</ul>
+<p>你在 (4) 旁寫的「完全正相關」是對的，只是它回答的是相關係數，不是斜率。</p>
+</details>
+
+<details class="more"><summary>5. 迴歸直線：用 x 預測 y 的那條最貼近的直線</summary>
+<p>散布圖上畫一條直線，讓所有點「上下的誤差」整體最小，拿來由 \(x\) 推估 \(y\)。兩個特徵：</p>
+<ul>
+  <li><b>一定通過 \((\mu_x,\mu_y)\)</b>（兩串的平均配成的點）。</li>
+  <li><b>斜率 \(m=r\cdot\dfrac{\sigma_y}{\sigma_x}\)</b>：\(r\) 決定方向和貼不貼近，\(\dfrac{\sigma_y}{\sigma_x}\) 決定陡不陡。</li>
+</ul>
+\[y-\mu_y=r\cdot\frac{\sigma_y}{\sigma_x}\,(x-\mu_x)\]
+<p>這題 \(Y\) 對 \(X\)：\(\mu_x=\frac72\)、\(\mu_y=7\)、\(r=1\)、\(\frac{\sigma_y}{\sigma_x}=2\)，得 \(y-7=2\left(x-\frac72\right)\)，就是 \(y=2x\)。</p>
+<p><b>捷徑：</b>點全在一條直線上時，迴歸直線就是那條線，不必代公式。</p>
+</details>
+
+<details class="more"><summary>6. r 和斜率到底差在哪（這題的考點）</summary>
+<div class="tablewrap"><table>
+  <tr><th></th><th>相關係數 \(r\)</th><th>迴歸直線斜率 \(m\)</th></tr>
+  <tr><td>回答什麼</td><td>多像直線、往哪邊斜</td><td>\(x\) 多 1，\(y\) 平均多多少</td></tr>
+  <tr><td>範圍</td><td>\(-1\)～\(1\)</td><td>任何實數</td></tr>
+  <tr><td>和陡不陡有關嗎</td><td>無關</td><td>有關</td></tr>
+  <tr><td>關係</td><td colspan="2">\(m=r\cdot\dfrac{\sigma_y}{\sigma_x}\)：正負號一定相同，大小不一定</td></tr>
+</table></div>
+<p>所以「\(r\) 相等 → 斜率相等」不成立，要再看 \(\dfrac{\sigma_y}{\sigma_x}\)。</p>
+</details>
+</section>
+
+<section class="trap">
+<h2>容易錯的地方</h2>
+<ul>
+  <li>相關係數相等，斜率不一定相等。斜率還要乘 \(\dfrac{\sigma_y}{\sigma_x}\)。</li>
+  <li>「\(Y\) 對 \(X\)」和「\(X\) 對 \(Y\)」是兩條不同的迴歸直線，斜率分別是 \(r\frac{\sigma_Y}{\sigma_X}\)、\(r\frac{\sigma_X}{\sigma_Y}\)。</li>
+  <li>每個選項先看用哪幾天：(1) 是五天，(2)～(5) 都只用一至四。</li>
+</ul>
+</section>
+
+<section class="drill">
+<h2>換個問法練一次</h2>
+<ol>
+  <li>同一張表，只考慮一至四：「\(Y\) 與 \(X\) 的相關係數等於 \(Z\) 與 \(X\) 的相關係數」對嗎？「\(X\) 對 \(Y\) 的迴歸直線斜率」是多少？</li>
+  <li>某四天 \(X=1,3,5,7\)，另一項人數 \(W=20-3X\)。求 \(W\) 的標準差、\(W\) 與 \(X\) 的相關係數、\(W\) 對 \(X\) 的迴歸直線斜率。</li>
+</ol>
+<details><summary>答案</summary>
+<p>1. <b>對</b>，點都在斜率為正的直線上，兩個都是 1。\(X\) 對 \(Y\)：把 \(Y\) 當橫軸，\(X=\frac12Y\)，斜率 \(\frac12\)（不是 2）。</p>
+<p>2. \(\mu_X=4\)，偏差 \(\pm3,\pm1\)，\(\sigma_X=\sqrt{\frac{9+1+1+9}{4}}=\sqrt5\)。\(W=-3X+20\)：\(\sigma_W=3\sqrt5\)；點在斜率負的直線上，\(r=-1\)；斜率 \(-3\)。</p>
+</details>
+</section>
+
+<section class="take">
+數據分析先找每一列之間是不是 \(y=ax+b\)：找到了，標準差乘 \(|a|\)、相關係數 \(\pm1\)、迴歸直線就是它；相關係數相等不代表斜率相等。
+</section>
+<nav class="pager"><a href="q007.html?openExternalBrowser=1">← 上一題</a><a href="index.html?openExternalBrowser=1">總表</a><span></span></nav>
+</main>
+</body>
+</html>

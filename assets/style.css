@@ -192,3 +192,8 @@ details.orig img { max-width: 100%; border: 1px solid var(--line); border-radius
 .st-line .st-msg { margin: 0; font-size: .8rem; }
 .st-msg.err { color: var(--red); }
 @media print { .st-line { display: none; } }
+/* 觀念補充：可展開的小卡（Q008 起） */
+details.more { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 0 14px; margin: 8px 0; }
+details.more[open] { padding-bottom: 10px; }
+details.more > summary { color: var(--green); }
+@media print { details.more { break-inside: avoid; } }
