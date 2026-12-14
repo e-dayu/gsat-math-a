@@ -127,7 +127,7 @@
       showMsg('已送出，解析會在那一段補充說明。');
       setTimeout(function () { if (!picked.length) bar.hidden = true; }, 3500);
     }, function (e) {
-      if (String(e.message) === 'bad key') { showMsg('通行碼不對，送不出去。請先按「複製」貼到 LINE。', true); return; }
+      if (String(e.message) === 'bad key') { showMsg('通行碼不對，送不出去。請用 LINE 傳給你的網址重新開一次，或截圖傳過來。', true); return; }
       clearAll(); bar.hidden = false;
       showMsg('沒連上網路，已存在手機，下次開頁會自動補送。', true);
     }).then(function () { btn.disabled = false; });
@@ -200,8 +200,7 @@
       '<button type="button" class="rp-x" aria-label="全部取消">✕</button></div>' +
       '<textarea class="rp-q" rows="2" placeholder="哪裡不懂？選了好幾段可以寫「1. …　2. …」（可不填）"></textarea>' +
       (key()
-        ? '<div class="rp-btns"><button type="button" class="rp-send">送出回報</button>' +
-          '<button type="button" class="rp-copy rp-share">複製</button></div>'
+        ? '<div class="rp-btns"><button type="button" class="rp-send">統一送出回報</button></div>'
         : '<div class="rp-btns"><button type="button" class="rp-copy">複製回報</button>' +
           (navigator.share ? '<button type="button" class="rp-share rp-line">分享到 LINE…</button>' : '') + '</div>') +
       '<p class="rp-msg"></p>';
@@ -210,7 +209,8 @@
     qInput = bar.querySelector('.rp-q');
     msg = bar.querySelector('.rp-msg');
     bar.querySelector('.rp-x').addEventListener('click', clearAll);
-    bar.querySelector('.rp-copy').addEventListener('click', copy);
+    var cp = bar.querySelector('.rp-copy');
+    if (cp) cp.addEventListener('click', copy);
     var s = bar.querySelector('.rp-line');
     if (s) s.addEventListener('click', share);
     var sd = bar.querySelector('.rp-send');
@@ -222,7 +222,7 @@
       var hint = document.createElement('p');
       hint.className = 'small rp-hint';
       hint.textContent = key()
-        ? '看不懂的地方，點一下那一行（可以點好幾段），寫下哪裡不懂再按「送出回報」。'
+        ? '看不懂的地方，點一下那一行（可以點好幾段），寫下哪裡不懂，最後按一次「統一送出回報」。'
         : '看不懂的地方，點一下那一行（可以點好幾段），就能一起複製回報。';
       first.parentNode.insertBefore(hint, first);
     }
