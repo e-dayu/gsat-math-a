@@ -1,0 +1,151 @@
+// 練習狀態：學生在題目頁尾標「卡住／看懂了／會自己下手」，資料寫到家長的 Google 試算表（Apps Script）
+// 首頁讀回每題最新狀態。通行碼只帶一次（網址 &k=…），之後記在這台裝置；沒有通行碼的裝置只能看。
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbyckUcHUtMD35subMcR3JuaEp7YgIsNzV03RXfiw99V1r5Ubvd2t2ve5VLV8LxG3vMpEA/exec';
+  var KK = 'gsat-a-key', KS = 'gsat-a-status', KQ = 'gsat-a-pending';
+  var LABEL = { new: '未讀', stuck: '卡住', read: '看懂了', can: '會自己下手' };
+
+  function load(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 無痕模式略過 */ } }
+
+  // 通行碼：從網址收進來後就從網址拿掉，避免截圖或轉貼時外流
+  try {
+    var u = new URL(location.href), k = u.searchParams.get('k');
+    if (k) { save(KK, k); u.searchParams.delete('k'); history.replaceState(null, '', u.href); }
+  } catch (e) { /* 舊瀏覽器略過 */ }
+  var key = load(KK, '');
+  var st = load(KS, {});          // { q001: { s: 'read', t: ISO } }
+  var pending = load(KQ, []);     // 還沒送成功的 [{ q, s, t }]
+
+  function fmt(t) { var d = new Date(t); return isNaN(d) ? '' : (d.getMonth() + 1) + '/' + d.getDate(); }
+
+  // 試算表回來的時間可能是 "Mon Dec 14 2026 16:51:24 GMT+0800 (台北標準時間)"，iPhone Safari 不一定認得，自己轉成 ISO
+  var MON = { Jan: '01', Feb: '02', Mar: '03', Apr: '04', May: '05', Jun: '06', Jul: '07', Aug: '08', Sep: '09', Oct: '10', Nov: '11', Dec: '12' };
+  function iso(t) {
+    var m = String(t).match(/(\w{3}) (\d{1,2}) (\d{4}) (\d\d:\d\d:\d\d) GMT([+-]\d\d)(\d\d)/);
+    if (!m || !MON[m[1]]) return t;
+    return m[3] + '-' + MON[m[1]] + '-' + ('0' + m[2]).slice(-2) + 'T' + m[4] + m[5] + ':' + m[6];
+  }
+
+  function merge(remote) {
+    Object.keys(remote || {}).forEach(function (q) {
+      var r = { s: remote[q].s, t: iso(remote[q].t) }, l = st[q];
+      if (!l || new Date(r.t) >= new Date(l.t)) st[q] = r;
+    });
+    save(KS, st);
+  }
+
+  function send(item) {
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ k: key, q: item.q, s: item.s }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (!j.ok) throw new Error(j.err || 'fail'); });
+  }
+
+  // 一次只送一筆，照順序送；正在送的時候再呼叫就排在後面
+  var running = null;
+  function flush() {
+    if (running) return running.catch(function () {}).then(flush);
+    if (!key || !pending.length) return Promise.resolve();
+    running = send(pending[0]).then(function () {
+      pending.shift(); save(KQ, pending); running = null; return flush();
+    }, function (e) {
+      running = null;
+      if (String(e.message) === 'bad key') { pending = []; save(KQ, pending); }
+      throw e;
+    });
+    return running;
+  }
+
+  function pull() {
+    return fetch(API).then(function (r) { return r.json(); })
+      .then(function (j) { if (j.ok) merge(j.data); });
+  }
+
+  // ---- 首頁：每列加狀態標籤，上方加統計 ----
+  function renderIndex() {
+    var list = document.querySelector('.qlist');
+    if (!list) return;
+    var count = { stuck: 0, read: 0, can: 0, new: 0 };
+    Array.prototype.forEach.call(list.querySelectorAll('li'), function (li) {
+      var a = li.querySelector('a'), m = a && a.getAttribute('href').match(/^(q\d{3})\.html/);
+      if (!m) return;
+      var cur = st[m[1]], s = cur ? cur.s : 'new';
+      count[s] = (count[s] || 0) + 1;
+      var b = a.querySelector('.st');
+      if (!b) { b = document.createElement('span'); a.appendChild(b); }
+      b.className = 'st st-' + s;
+      b.textContent = LABEL[s] + (cur && s !== 'new' ? '　' + fmt(cur.t) : '');
+    });
+    var sum = document.querySelector('.st-sum');
+    if (!sum) { sum = document.createElement('p'); sum.className = 'st-sum'; list.parentNode.insertBefore(sum, list); }
+    sum.innerHTML = ['can', 'read', 'stuck', 'new'].map(function (s) {
+      return '<span class="st st-' + s + '">' + LABEL[s] + ' ' + count[s] + '</span>';
+    }).join(' ');
+  }
+
+  // ---- 題目頁：頁尾加三個按鈕（再點一次目前的狀態＝改回未讀） ----
+  var box, msg;
+  function renderQ(q) {
+    var cur = st[q] ? st[q].s : 'new';
+    Array.prototype.forEach.call(box.querySelectorAll('button'), function (b) {
+      var on = b.getAttribute('data-s') === cur;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    box.querySelector('.st-now').textContent = '目前：' + LABEL[cur] + (st[q] && cur !== 'new' ? '（' + fmt(st[q].t) + '）' : '');
+  }
+
+  function setQ(q, s) {
+    var cur = st[q] ? st[q].s : 'new';
+    if (s === cur) s = 'new';
+    var item = { q: q, s: s, t: new Date().toISOString() };
+    st[q] = { s: s, t: item.t }; save(KS, st);
+    pending.push(item); save(KQ, pending);
+    renderQ(q);
+    msg.textContent = '儲存中…';
+    flush().then(function () { msg.textContent = '已存好。'; },
+      function (e) {
+        msg.textContent = String(e.message) === 'bad key'
+          ? '通行碼不對，請用 LINE 傳給你的網址重新開一次。'
+          : '沒連上網路，下次打開任何一頁會自動補傳。';
+      });
+  }
+
+  function buildQ(q) {
+    var pager = document.querySelector('nav.pager');
+    if (!pager) return;
+    box = document.createElement('div');
+    box.className = 'st-box';
+    box.innerHTML =
+      '<p class="st-title">這題你練到哪？</p>' +
+      '<div class="st-btns">' +
+      '<button type="button" data-s="stuck">卡住</button>' +
+      '<button type="button" data-s="read">看懂了</button>' +
+      '<button type="button" data-s="can">會自己下手</button>' +
+      '</div>' +
+      '<p class="st-note">「會自己下手」＝遮住解析，3 分鐘內寫得出條件和所求的式子，而且兩題換個問法都做對。卡住的話，點看不懂的那一行回報。</p>' +
+      '<p class="st-now"></p><p class="st-msg"></p>';
+    pager.parentNode.insertBefore(box, pager);
+    msg = box.querySelector('.st-msg');
+    if (!key) {
+      Array.prototype.forEach.call(box.querySelectorAll('button'), function (b) { b.disabled = true; });
+      msg.textContent = '這台裝置還沒有通行碼，只能看、不能標。';
+    }
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-s]');
+      if (b && !b.disabled) setQ(q, b.getAttribute('data-s'));
+    });
+    renderQ(q);
+  }
+
+  function ready() {
+    var m = location.pathname.match(/(q\d{3})\.html$/);
+    var q = m && m[1];
+    if (q) buildQ(q); else renderIndex();
+    var redraw = function () { if (q) { if (box) renderQ(q); } else renderIndex(); };
+    flush().catch(function () {}).then(pull).then(redraw, function () { /* 讀不到就用這台裝置記的 */ });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
+  else ready();
+})();
