@@ -1,12 +1,12 @@
-// 練習狀態：學生在首頁每一列、或題目頁尾標「卡住／看懂了／會自己下手」，資料寫到家長的 Google 試算表（Apps Script）
+// 練習狀態：學生在首頁每一列、或題目頁尾標「卡住／看懂了／已知如何下手」，資料寫到家長的 Google 試算表（Apps Script）
 // 通行碼只帶一次（網址 &k=…），之後記在這台裝置；沒有通行碼的裝置只能看。
 (function () {
   var API = 'https://script.google.com/macros/s/AKfycbyckUcHUtMD35subMcR3JuaEp7YgIsNzV03RXfiw99V1r5Ubvd2t2ve5VLV8LxG3vMpEA/exec';
   var KK = 'gsat-a-key', KS = 'gsat-a-status', KQ = 'gsat-a-pending';
-  var LABEL = { new: '未讀', stuck: '卡住', read: '看懂了', can: '會自己下手' };
+  var LABEL = { new: '未讀', stuck: '卡住', read: '看懂了', can: '已知如何下手' };
   var BTNS = '<button type="button" data-s="stuck">卡住</button>' +
              '<button type="button" data-s="read">看懂了</button>' +
-             '<button type="button" data-s="can">會自己下手</button>';
+             '<button type="button" data-s="can">已知如何下手</button>';
 
   function load(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 無痕模式略過 */ } }
@@ -151,7 +151,7 @@
     box.innerHTML =
       '<p class="st-title">這題你練到哪？</p>' +
       '<div class="st-btns">' + BTNS + '</div>' +
-      '<p class="st-note">「會自己下手」＝遮住解析，3 分鐘內寫得出條件和所求的式子，而且兩題換個問法都做對。卡住的話，點看不懂的那一行回報。</p>' +
+      '<p class="st-note">「已知如何下手」＝遮住解析，3 分鐘內寫得出條件和所求的式子，而且兩題換個問法都做對。卡住的話，點看不懂的那一行回報。</p>' +
       '<p class="st-now"></p><p class="st-msg"></p>';
     pager.parentNode.insertBefore(box, pager);
     var msg = box.querySelector('.st-msg');
