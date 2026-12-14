@@ -1,5 +1,11 @@
-// 看不懂回報：點一下某一行就選起來（可選多段，再點一次取消）→ 底部回報列 → 複製或分享
+// 看不懂回報：點一下某一行就選起來（可選多段，再點一次取消）→ 底部回報列 → 送出
+// 有通行碼（status.js 收進 localStorage）的裝置直接送到 Google 試算表「看不懂回報」；沒有通行碼才用複製／分享貼 LINE
 (function () {
+  var API = 'https://script.google.com/macros/s/AKfycbyckUcHUtMD35subMcR3JuaEp7YgIsNzV03RXfiw99V1r5Ubvd2t2ve5VLV8LxG3vMpEA/exec'; // 同 status.js
+  var KK = 'gsat-a-key', KP = 'gsat-a-rp-pending';
+  function load(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 無痕模式略過 */ } }
+  function key() { return load(KK, ''); }
   var SEL = 'p, li, .katex-display, figure, tr, section.take';
   var NAMES = {
     guide: '這題怎麼練', problem: '題目', stuck: '你卡在哪', start: '怎麼下手', solve: '詳解',
@@ -67,9 +73,69 @@
     return lines.join('\n');
   }
 
+  // 送到試算表的內容：各段文字一段一行，位置另存
+  function payload() {
+    var max = 600, ids = [], segs = [];
+    picked.forEach(function (el, i) {
+      var loc = locate(el);
+      ids.push(loc.id);
+      segs.push((i + 1) + '. ' + loc.name + '（第 ' + loc.n + ' 段）「' + textOf(el, max) + '」');
+    });
+    return {
+      type: 'report', q: qno().toLowerCase(), n: picked.length, ids: ids.join('+'),
+      text: segs.join('\n'), question: qInput.value.trim(),
+      url: location.origin + location.pathname + '?openExternalBrowser=1#' + ids.join('+')
+    };
+  }
+
+  function post(item) {
+    var body = {}; for (var x in item) body[x] = item[x];
+    body.k = key();
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (!j.ok) throw new Error(j.err || 'fail'); });
+  }
+
+  // 沒送成功的存在手機，依序補送
+  var sending = null;
+  function flush() {
+    if (sending) return sending;
+    var pending = load(KP, []);
+    if (!key() || !pending.length) return Promise.resolve();
+    sending = post(pending[0]).then(function () {
+      var p = load(KP, []); p.shift(); save(KP, p); sending = null; return flush();
+    }, function (e) {
+      sending = null;
+      if (String(e.message) === 'bad key') save(KP, []);
+      throw e;
+    });
+    return sending;
+  }
+
+  function showMsg(text, err) {
+    msg.className = 'rp-msg' + (err ? ' err' : '');
+    msg.textContent = text;
+  }
+
+  function submit() {
+    var p = load(KP, []); p.push(payload()); save(KP, p);
+    var btn = bar.querySelector('.rp-send');
+    btn.disabled = true;
+    showMsg('送出中…');
+    flush().then(function () {
+      clearAll(); bar.hidden = false;
+      showMsg('已送出，解析會在那一段補充說明。');
+      setTimeout(function () { if (!picked.length) bar.hidden = true; }, 3500);
+    }, function (e) {
+      if (String(e.message) === 'bad key') { showMsg('通行碼不對，送不出去。請先按「複製」貼到 LINE。', true); return; }
+      clearAll(); bar.hidden = false;
+      showMsg('沒連上網路，已存在手機，下次開頁會自動補送。', true);
+    }).then(function () { btn.disabled = false; });
+  }
+
   function refresh() {
     renumber();
-    msg.textContent = '';
+    showMsg('');
     if (!picked.length) { bar.hidden = true; return; }
     count.textContent = '已選 ' + picked.length + ' 段（再點一下可取消）';
     bar.hidden = false;
@@ -133,24 +199,31 @@
       '<div class="rp-head"><b>看不懂</b><span class="rp-where"></span>' +
       '<button type="button" class="rp-x" aria-label="全部取消">✕</button></div>' +
       '<textarea class="rp-q" rows="2" placeholder="哪裡不懂？選了好幾段可以寫「1. …　2. …」（可不填）"></textarea>' +
-      '<div class="rp-btns"><button type="button" class="rp-copy">複製回報</button>' +
-      (navigator.share ? '<button type="button" class="rp-share">分享到 LINE…</button>' : '') +
-      '</div><p class="rp-msg"></p>';
+      (key()
+        ? '<div class="rp-btns"><button type="button" class="rp-send">送出回報</button>' +
+          '<button type="button" class="rp-copy rp-share">複製</button></div>'
+        : '<div class="rp-btns"><button type="button" class="rp-copy">複製回報</button>' +
+          (navigator.share ? '<button type="button" class="rp-share rp-line">分享到 LINE…</button>' : '') + '</div>') +
+      '<p class="rp-msg"></p>';
     document.body.appendChild(bar);
     count = bar.querySelector('.rp-where');
     qInput = bar.querySelector('.rp-q');
     msg = bar.querySelector('.rp-msg');
     bar.querySelector('.rp-x').addEventListener('click', clearAll);
     bar.querySelector('.rp-copy').addEventListener('click', copy);
-    var s = bar.querySelector('.rp-share');
+    var s = bar.querySelector('.rp-line');
     if (s) s.addEventListener('click', share);
+    var sd = bar.querySelector('.rp-send');
+    if (sd) sd.addEventListener('click', submit);
 
     // 頁首提示
     var first = document.querySelector('main > section');
     if (first) {
       var hint = document.createElement('p');
       hint.className = 'small rp-hint';
-      hint.textContent = '看不懂的地方，點一下那一行（可以點好幾段），就能一起複製回報。';
+      hint.textContent = key()
+        ? '看不懂的地方，點一下那一行（可以點好幾段），寫下哪裡不懂再按「送出回報」。'
+        : '看不懂的地方，點一下那一行（可以點好幾段），就能一起複製回報。';
       first.parentNode.insertBefore(hint, first);
     }
   }
@@ -184,6 +257,7 @@
     build();
     document.addEventListener('click', onClick);
     showHash();
+    flush().catch(function () { /* 下次再補 */ });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
   else ready();

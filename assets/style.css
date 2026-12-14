@@ -197,3 +197,5 @@ details.more { background: #fff; border: 1px solid var(--line); border-radius: 8
 details.more[open] { padding-bottom: 10px; }
 details.more > summary { color: var(--green); }
 @media print { details.more { break-inside: avoid; } }
+.rp-msg.err { color: var(--red); }
+.rp-btns button:disabled { opacity: .5; }
