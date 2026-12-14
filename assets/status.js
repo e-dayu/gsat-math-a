@@ -67,9 +67,10 @@
       .then(function (j) { if (j.ok) merge(j.data); });
   }
 
-  // 標狀態（再點一次目前的狀態＝改回未讀）；msg 是顯示儲存結果的元素
-  function setQ(q, s, redraw, msg) {
-    if (s === cur(q)) s = 'new';
+  // 標狀態；toggle 為真時再點一次目前的狀態＝改回未讀（題目頁用）。msg 是顯示儲存結果的元素
+  function setQ(q, s, redraw, msg, toggle) {
+    if (toggle && s === cur(q)) s = 'new';
+    if (!toggle && s === cur(q)) { redraw(); return; }
     var item = { q: q, s: s, t: new Date().toISOString() };
     st[q] = { s: s, t: item.t }; save(KS, st);
     pending.push(item); save(KQ, pending);
@@ -93,8 +94,11 @@
     });
   }
 
-  // ---- 首頁：每列下方加三個小按鈕（沒有通行碼就只顯示狀態），上方加統計 ----
-  var rows = [];   // [{ q, li, line }]
+  // ---- 首頁：每列下方一個狀態標籤；有通行碼時點標籤才展開選項（兩步，避免捲動時誤觸），上方加統計 ----
+  var rows = [];   // [{ q, line }]
+  function closeAll(except) {
+    rows.forEach(function (r) { if (r.line !== except) r.line.classList.remove('open'); });
+  }
   function buildIndex() {
     var list = document.querySelector('.qlist');
     if (!list) return;
@@ -105,12 +109,22 @@
       li.classList.add('st-card');
       line.className = 'st-line';
       line.innerHTML = key
-        ? '<div class="st-btns st-mini">' + BTNS + '</div><span class="st-date"></span><span class="st-msg"></span>'
-        : '<span class="st"></span><span class="st-date"></span>';
+        ? '<div class="st-row"><button type="button" class="st st-pick" aria-expanded="false"></button><span class="st-date"></span><span class="st-msg"></span></div>' +
+          '<div class="st-menu"><p class="st-ask">' + q.toUpperCase() + ' 練到哪？</p>' +
+          '<div class="st-grid">' + BTNS + '<button type="button" data-s="new">未讀</button></div>' +
+          '<button type="button" class="st-cancel">取消</button></div>'
+        : '<div class="st-row"><span class="st"></span><span class="st-date"></span></div>';
       li.appendChild(line);
       if (key) line.addEventListener('click', function (e) {
+        if (e.target.closest('.st-pick')) {
+          var open = !line.classList.contains('open');
+          closeAll(line); line.classList.toggle('open', open);
+          line.querySelector('.st-pick').setAttribute('aria-expanded', open ? 'true' : 'false');
+          return;
+        }
+        if (e.target.closest('.st-cancel')) { closeAll(); renderIndex(); return; }
         var b = e.target.closest('button[data-s]');
-        if (b) setQ(q, b.getAttribute('data-s'), renderIndex, line.querySelector('.st-msg'));
+        if (b) { closeAll(); setQ(q, b.getAttribute('data-s'), renderIndex, line.querySelector('.st-msg')); }
       });
       rows.push({ q: q, line: line });
     });
@@ -124,8 +138,13 @@
     rows.forEach(function (r) {
       var s = cur(r.q);
       count[s]++;
-      if (key) paintBtns(r.line, s);
-      else { var b = r.line.querySelector('.st'); b.className = 'st st-' + s; b.textContent = LABEL[s]; }
+      if (key) {
+        paintBtns(r.line, s);
+        var p = r.line.querySelector('.st-pick');
+        p.className = 'st st-pick st-' + s;
+        p.textContent = LABEL[s] + ' ▾';
+        p.setAttribute('aria-expanded', r.line.classList.contains('open') ? 'true' : 'false');
+      } else { var b = r.line.querySelector('.st'); b.className = 'st st-' + s; b.textContent = LABEL[s]; }
       r.line.querySelector('.st-date').textContent = s !== 'new' ? fmt(st[r.q].t) : '';
     });
     var sum = document.querySelector('.st-sum');
@@ -161,7 +180,7 @@
     }
     box.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-s]');
-      if (b && !b.disabled) setQ(q, b.getAttribute('data-s'), function () { renderQ(q); }, msg);
+      if (b && !b.disabled) setQ(q, b.getAttribute('data-s'), function () { renderQ(q); }, msg, true);
     });
     renderQ(q);
   }

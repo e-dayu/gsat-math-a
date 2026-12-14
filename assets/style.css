@@ -169,9 +169,25 @@ details.orig img { max-width: 100%; border: 1px solid var(--line); border-radius
 /* 首頁每列的狀態按鈕：li 變成卡片，連結在上、按鈕在下 */
 .qlist li.st-card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
 .qlist li.st-card > a { border: 0; background: none; padding-bottom: 6px; }
-.st-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 0 14px 10px; }
-.st-mini { flex: 0 1 300px; gap: 6px; }
-.st-mini button { min-height: 40px; font-size: 14px; border-radius: 8px; padding: 2px 4px; }
+.st-line { padding: 0 14px 10px; }
+.st-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+/* 狀態標籤本身就是按鈕：點了才展開選項 */
+.st-pick { font: inherit; font-size: .9rem; min-height: 36px; padding: 4px 14px; cursor: pointer; border-width: 1.5px; touch-action: manipulation; }
+.st-pick.st-new { color: var(--blue); border-color: var(--blue); font-weight: 700; }
+.st-pick.st-stuck { border-color: var(--red); }
+.st-pick.st-read { border-color: var(--amber); }
+.st-pick.st-can { border-color: var(--green); }
+.st-menu { display: none; margin-top: 10px; padding: 10px; border-radius: 10px; background: var(--blue-bg); border: 1px solid #c7d7fe; }
+.st-line.open .st-menu { display: block; }
+.st-ask { margin: 0 0 8px; font-size: .9rem; font-weight: 700; }
+.st-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.st-grid button { min-height: 48px; font: inherit; font-size: 16px; font-weight: 700; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); touch-action: manipulation; }
+.st-grid button[data-s="stuck"].on { background: var(--red); border-color: var(--red); color: #fff; }
+.st-grid button[data-s="read"].on  { background: var(--amber); border-color: var(--amber); color: #fff; }
+.st-grid button[data-s="can"].on   { background: var(--green); border-color: var(--green); color: #fff; }
+.st-grid button[data-s="new"]      { color: var(--muted); font-weight: 400; }
+.st-grid button[data-s="new"].on   { background: #667085; border-color: #667085; color: #fff; }
+.st-cancel { display: block; width: 100%; margin-top: 8px; min-height: 40px; font: inherit; font-size: 15px; border: 0; background: none; color: var(--blue); }
 .st-date { font-size: .8rem; color: var(--muted); }
 .st-line .st-msg { margin: 0; font-size: .8rem; }
 .st-msg.err { color: var(--red); }
