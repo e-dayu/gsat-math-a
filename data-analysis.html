@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>學測數學模擬題｜數據分析 圖文並茂全攻略</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- KaTeX CDN for crisp math rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <!-- Google Fonts: Noto Sans TC & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            background-color: #fafaf9;
+            color: #1e293b;
+        }
+        .katex-display {
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 0.25rem 0;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .tab-active {
+            background-color: #4f46e5;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+        }
+        .tab-inactive {
+            background-color: #ffffff;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+        }
+        .tab-inactive:hover {
+            background-color: #f1f5f9;
+            color: #1e293b;
+        }
+        .card-plot-active {
+            border-color: #4f46e5 !important;
+            background-color: #eef2ff !important;
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.18);
+            transform: translateY(-2px);
+        }
+        .highlight-marker {
+            background: linear-gradient(120deg, #fef08a 0%, #fef08a 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 45%;
+            background-position: 0 85%;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- 頂部標題區 -->
+    <header class="bg-gradient-to-r from-indigo-700 via-indigo-600 to-emerald-600 text-white shadow-lg">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="px-3 py-1 text-xs font-bold tracking-wider uppercase bg-white/20 backdrop-blur-sm rounded-full">108 課綱・高中數學</span>
+                <span class="px-3 py-1 text-xs font-bold tracking-wider uppercase bg-amber-400/90 text-amber-950 rounded-full">學測衝刺講義</span>
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-black tracking-tight mb-2">
+                學測數學模擬題｜數據分析 圖文並茂全攻略
+            </h1>
+            <p class="text-indigo-100 text-sm sm:text-base font-medium">
+                破題思維 × 基本觀念 × 互動圖解 × 逐項詳解
+            </p>
+        </div>
+    </header>
+
+    <!-- 分頁導覽列 (Tabs) -->
+    <nav class="sticky top-0 z-30 bg-slate-50/95 backdrop-blur-md border-b border-slate-200 py-3">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <button id="tab-btn-q1" onclick="switchTab('q1')" class="tab-active transition-all duration-200 rounded-xl px-4 py-3 text-left flex items-center justify-between cursor-pointer">
+                    <div>
+                        <div class="text-xs opacity-80 font-semibold">題目一・第 13 題</div>
+                        <div class="font-bold text-sm sm:text-base">相關係數與迴歸直線</div>
+                    </div>
+                    <span class="text-xs font-bold px-2 py-1 rounded-lg bg-white/20">答：(2)(4)(5)</span>
+                </button>
+                <button id="tab-btn-q2" onclick="switchTab('q2')" class="tab-inactive transition-all duration-200 rounded-xl px-4 py-3 text-left flex items-center justify-between cursor-pointer">
+                    <div>
+                        <div class="text-xs opacity-75 font-semibold">題目二・第 9 題</div>
+                        <div class="font-bold text-sm sm:text-base">學測級分與百分位數</div>
+                    </div>
+                    <span class="text-xs font-bold px-2 py-1 rounded-lg bg-slate-100 text-slate-600">答：(3)(5)</span>
+                </button>
+                <button id="tab-btn-q3" onclick="switchTab('q3')" class="tab-inactive transition-all duration-200 rounded-xl px-4 py-3 text-left flex items-center justify-between cursor-pointer">
+                    <div>
+                        <div class="text-xs opacity-75 font-semibold">題目三・第 8 題</div>
+                        <div class="font-bold text-sm sm:text-base">數據分析觀念是非題</div>
+                    </div>
+                    <span class="text-xs font-bold px-2 py-1 rounded-lg bg-slate-100 text-slate-600">答：(1)(2)(3)</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要內容區 -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+        <!-- ========================================================= -->
+        <!-- 題目一：第 13 題（相關係數與迴歸直線）                      -->
+        <!-- ========================================================= -->
+        <section id="panel-q1" class="space-y-8">
+            <!-- 區塊一：原題重現 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-slate-800 text-white px-6 py-3.5 flex items-center justify-between">
+                    <span class="font-bold text-sm sm:text-base">📄 區塊一：原題重現（110年度｜全華搶分寶典 第2次｜第13題）</span>
+                    <span class="text-xs bg-emerald-500 text-white px-2.5 py-1 rounded-full font-bold">多選題</span>
+                </div>
+                <div class="p-6 space-y-5">
+                    <p class="text-slate-800 leading-relaxed font-medium text-base">
+                        <span class="font-bold text-indigo-700">13.</span> 如圖所示，有五組數據 $A, B, C, D, E$，每組各有 $5$ 個資料點，每組 $5$ 個資料點的 $x$ 坐標均出現 $1 \sim 5$ 的數字各一次，$y$ 坐標也符合此規則，請問下列選項哪些正確？
+                    </p>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <div class="text-xs text-slate-500 mb-3 flex items-center justify-between">
+                            <span>📌 原題五組資料散佈圖（已標上 $1 \sim 5$ 格點）</span>
+                            <span class="text-indigo-600 font-semibold">點擊下方互動區可看計算過程</span>
+                        </div>
+                        <div id="q1-orig-plots" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                            <!-- JS 動態生成精確 SVG -->
+                        </div>
+                    </div>
+                    <ul class="space-y-2 text-slate-700 text-sm sm:text-base pl-1">
+                        <li>(1) $A$ 與 $E$ 的相關係數相同</li>
+                        <li>(2) $B$ 的相關係數最大</li>
+                        <li>(3) $D$ 的相關係數為負</li>
+                        <li>(4) 五組資料的迴歸直線皆通過 $(3, 3)$</li>
+                        <li>(5) $y$ 對 $x$ 的迴歸直線斜率最大的是 $B$</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 區塊二：思路引導 -->
+            <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl shadow-sm border-2 border-amber-200/80 p-6 space-y-5">
+                <h2 class="text-lg sm:text-xl font-extrabold text-amber-900 flex items-center gap-2">
+                    <span>🧠</span> 區塊二：思路引導：讀題破冰與思維地圖
+                </h2>
+
+                <!-- 第一步：破解名詞陷阱 + 視覺方塊圖 -->
+                <div class="bg-white/85 rounded-xl p-4 sm:p-5 border border-amber-200 space-y-3">
+                    <div class="flex items-start gap-3">
+                        <span class="flex-shrink-0 w-6 h-6 rounded-full bg-amber-500 text-white font-bold text-xs flex items-center justify-center mt-0.5">1</span>
+                        <div class="text-sm sm:text-base text-slate-800 leading-relaxed">
+                            <strong class="text-amber-950">第一步｜破解「五組數據」的名詞陷阱：</strong>
+                            高中課本教的是分析「一組數據（一維）」或「兩組數據（二維，$x$ 與 $y$）」，但題目一開頭寫的是「有五組數據」，很多同學會誤以為是五維資料而慌張。其實這裡的「五組」指的是<strong>「有五群（$A \sim E$ 五個獨立案例）」</strong>，而<strong>每一群裡面都各自包含 $x$、$y$ 兩組配對數據</strong>，我們要用散佈圖來看這兩組數據（$x$ 與 $y$）之間的線性關係！
+                        </div>
+                    </div>
+                    <div class="bg-amber-50/70 rounded-xl p-3 border border-amber-200/70">
+                        <div class="text-xs font-bold text-amber-900 mb-2 text-center">📦 題目結構翻譯圖：5 群獨立案例（A ~ E）× 每群內含 (x, y) 兩組數據</div>
+                        <div class="grid grid-cols-5 gap-2 text-center">
+                            <div class="bg-white rounded-lg p-2 border border-amber-300 shadow-xs">
+                                <div class="font-black text-indigo-700 text-sm">A 群</div>
+                                <div class="text-[11px] text-slate-600 mt-0.5 font-medium">$(x, y)$ 兩組</div>
+                            </div>
+                            <div class="bg-white rounded-lg p-2 border border-amber-300 shadow-xs">
+                                <div class="font-black text-indigo-700 text-sm">B 群</div>
+                                <div class="text-[11px] text-slate-600 mt-0.5 font-medium">$(x, y)$ 兩組</div>
+                            </div>
+                            <div class="bg-white rounded-lg p-2 border border-amber-300 shadow-xs">
+                                <div class="font-black text-indigo-700 text-sm">C 群</div>
+                                <div class="text-[11px] text-slate-600 mt-0.5 font-medium">$(x, y)$ 兩組</div>
+                            </div>
+                            <div class="bg-white rounded-lg p-2 border border-amber-300 shadow-xs">
+                                <div class="font-black text-indigo-700 text-sm">D 群</div>
+                                <div class="text-[11px] text-slate-600 mt-0.5 font-medium">$(x, y)$ 兩組</div>
+                            </div>
+                            <div class="bg-white rounded-lg p-2 border border-amber-300 shadow-xs">
+                                <div class="font-black text-indigo-700 text-sm">E 群</div>
+                                <div class="text-[11px] text-slate-600 mt-0.5 font-medium">$(x, y)$ 兩組</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 第二步：抓出隱藏大禮包 -->
+                <div class="bg-white/85 rounded-xl p-4 sm:p-5 border border-amber-200 space-y-3">
+                    <div class="flex items-start gap-3">
+                        <span class="flex-shrink-0 w-6 h-6 rounded-full bg-amber-500 text-white font-bold text-xs flex items-center justify-center mt-0.5">2</span>
+                        <div class="text-sm sm:text-base text-slate-800 leading-relaxed w-full">
+                            <strong class="text-amber-950">第二步｜抓出隱藏大禮包，秒殺計算：</strong>
+                            題目說「$x$ 與 $y$ 均出現 $1 \sim 5$ 各一次」，代表這五群無論點怎麼排，拆開來看 $x$ 和 $y$ 都是同一組數字 $\{1, 2, 3, 4, 5\}$！我們先把這組數字的「基本資料」算出來：
+
+                            <div class="mt-3 grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs sm:text-sm">
+                                <div class="bg-amber-50/80 rounded-xl p-3 border border-amber-200">
+                                    <div class="font-bold text-amber-900 mb-1">① 平均數（中心點）</div>
+                                    <div class="text-slate-700">
+                                        $$\mu_x = \mu_y = \frac{1+2+3+4+5}{5} = 3$$
+                                    </div>
+                                    <div class="text-xs text-slate-600">⇒ 中心點都是 $(3, 3)$</div>
+                                </div>
+                                <div class="bg-amber-50/80 rounded-xl p-3 border border-amber-200">
+                                    <div class="font-bold text-amber-900 mb-1">② 離均差平方和</div>
+                                    <div class="text-slate-700">
+                                        $$\sum(x_i-3)^2 = (-2)^2+(-1)^2+0^2+1^2+2^2 = 10$$
+                                    </div>
+                                    <div class="text-xs text-slate-600">⇒ 同理 $\sum(y_i-3)^2 = 10$</div>
+                                </div>
+                                <div class="bg-amber-50/80 rounded-xl p-3 border border-amber-200">
+                                    <div class="font-bold text-amber-900 mb-1">③ 標準差（108課綱除以 $n$）</div>
+                                    <div class="text-slate-700">
+                                        $$\sigma_x = \sigma_y = \sqrt{\frac{10}{5}} = \sqrt{2}$$
+                                    </div>
+                                    <div class="text-xs text-slate-600">⇒ 兩邊標準差完全相等！</div>
+                                </div>
+                            </div>
+
+                            <div class="mt-3 bg-indigo-50/70 rounded-xl p-3 border border-indigo-200 text-slate-800 space-y-1.5">
+                                <div class="font-bold text-indigo-900">🎁 把上面結果代回公式，立刻變身超簡短公式：</div>
+                                <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                                    <li><strong>相關係數分母固定：</strong>$\sqrt{\sum(x_i-3)^2}\cdot\sqrt{\sum(y_i-3)^2} = \sqrt{10}\cdot\sqrt{10} = 10$，直接簡化成 $r = \dfrac{\sum(x_i - 3)(y_i - 3)}{10}$。</li>
+                                    <li><strong>迴歸直線斜率直接等於 $r$：</strong>$m = r \cdot \dfrac{\sigma_y}{\sigma_x} = r \cdot \dfrac{\sqrt{2}}{\sqrt{2}} = r$，算完 $r$ 等於同時算完斜率！</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 第三步：需要算出完整的 r 嗎？（公式拆解 + 考場偷懶密技 + 防呆提醒） -->
+                <div class="bg-white/90 rounded-xl p-4 sm:p-5 border border-amber-200 space-y-3.5">
+                    <div class="flex items-start gap-3">
+                        <span class="flex-shrink-0 w-6 h-6 rounded-full bg-amber-500 text-white font-bold text-xs flex items-center justify-center mt-0.5">3</span>
+                        <div class="text-sm sm:text-base text-slate-800 leading-relaxed w-full space-y-3">
+                            <div>
+                                <strong class="text-amber-950">第三步｜考場實戰：這題需要把完整的 $r$ 算出來嗎？</strong>
+                                <span class="inline-block ml-1 px-2 py-0.5 text-xs font-extrabold rounded-md bg-emerald-100 text-emerald-800">答案：完全不用！</span>
+                            </div>
+
+                            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 space-y-2">
+                                <div class="text-xs font-bold text-slate-500 uppercase">先看相關係數的完整定義公式</div>
+                                <div class="text-center text-slate-900">
+                                    $$r = \frac{\overbrace{\sum (x_i - \mu_x)(y_i - \mu_y)}^{\text{分子：決定正負號與相對大小}}}{\underbrace{\sqrt{\sum (x_i - \mu_x)^2}\sqrt{\sum (y_i - \mu_y)^2}}_{\text{分母：永遠為正，本題五群都固定是 } 10}}$$
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                    <strong>⚡ 為什麼這題能快速偷懶？</strong><br>
+                                    因為題目條件「$x, y$ 均出現 $1 \sim 5$ 各一次」，讓五群的<strong>分母完全一模一樣（都是正數 $10$）</strong>！既然分母相同且為正，我們要比較誰的 $r$ 最大、哪兩群相等、誰是正或負，<strong>連標準差和分母 $10$ 都不用算</strong>，只要心算分子 $\sum(x_i - 3)(y_i - 3)$ 就夠了（壓在 $x=3$ 或 $y=3$ 十字線上的點直接當 $0$）：
+                                </p>
+                                <div class="grid grid-cols-5 gap-1.5 text-center text-xs font-bold pt-1">
+                                    <div class="bg-white rounded-lg py-1.5 border border-slate-200 text-slate-700">A：分子 <span class="text-indigo-700">5</span></div>
+                                    <div class="bg-emerald-50 rounded-lg py-1.5 border border-emerald-300 text-emerald-800">B：分子 <span class="text-emerald-700">6</span> 👑</div>
+                                    <div class="bg-white rounded-lg py-1.5 border border-slate-200 text-slate-700">C：分子 <span class="text-indigo-700">3</span></div>
+                                    <div class="bg-white rounded-lg py-1.5 border border-slate-200 text-slate-700">D：分子 <span class="text-indigo-700">5</span></div>
+                                    <div class="bg-white rounded-lg py-1.5 border border-slate-200 text-slate-700">E：分子 <span class="text-indigo-700">2</span></div>
+                                </div>
+                                <div class="text-xs text-slate-500 text-center">⇒ 10 秒鐘心算完五個小整數，選項 (1)(2)(3)(5) 全部秒殺！</div>
+                            </div>
+
+                            <div class="bg-rose-50/90 rounded-xl p-3.5 border-2 border-rose-200 space-y-1.5 text-xs sm:text-sm">
+                                <div class="font-extrabold text-rose-800 flex items-center gap-1.5">
+                                    <span>🚨</span> 觀念防呆警告：千萬別以為「每一題」都能只比分子！
+                                </div>
+                                <p class="text-slate-700 leading-relaxed">
+                                    「省略分母、直接比分子」有一個<strong>絕對前提</strong>：<strong>被比較的各群資料，其分母 $\sqrt{\sum(x_i-\mu_x)^2}\sqrt{\sum(y_i-\mu_y)^2}$ 必須相同</strong>（或至少已標準化）。
+                                </p>
+                                <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                                    <li><strong>什麼時候會失效？</strong>如果兩群資料的數字範圍或分散程度不同（例如甲組的 $y$ 是 $1\sim 5$，乙組的 $y$ 是 $10\sim 50$），乙組的分子會大上 $10$ 倍，但<strong>分母也會跟著大 $10$ 倍</strong>，最後算出的 $r$ 可能完全一樣甚至更小！</li>
+                                    <li><strong>考場正確心法：</strong>動筆前先檢查各群的 $x, y$ 分散程度是否相同——<strong>相同才偷懶比分子，不同就乖乖把分母（標準差）算出來</strong>！</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 區塊三：必備基本觀念補充（題目一） -->
+            <div class="bg-white rounded-2xl shadow-sm border border-indigo-100 p-6 space-y-5">
+                <h2 class="text-lg sm:text-xl font-extrabold text-indigo-900 flex items-center gap-2">
+                    <span>📚</span> 區塊三：必備基本觀念補充（108 課綱核心）
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-indigo-50/70 rounded-xl p-4 border border-indigo-100">
+                        <div class="text-xs font-bold text-indigo-600 uppercase mb-1">核心公式 1</div>
+                        <h3 class="font-bold text-slate-900 mb-2">相關係數 $r$（線性相關程度）</h3>
+                        <div class="text-sm text-slate-800">
+                            $$r = \frac{\sum_{i=1}^n (x_i - \mu_x)(y_i - \mu_y)}{\sqrt{\sum_{i=1}^n (x_i - \mu_x)^2}\sqrt{\sum_{i=1}^n (y_i - \mu_y)^2}}$$
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-2">
+                            $-1 \le r \le 1$，$r > 0$ 為正相關，$r < 0$ 為負相關，$|r|$ 愈接近 $1$ 代表點愈貼近直線。
+                        </p>
+                    </div>
+                    <div class="bg-emerald-50/70 rounded-xl p-4 border border-emerald-100">
+                        <div class="text-xs font-bold text-emerald-600 uppercase mb-1">核心公式 2</div>
+                        <h3 class="font-bold text-slate-900 mb-2">$y$ 對 $x$ 的迴歸直線（最適直線）</h3>
+                        <div class="text-sm text-slate-800">
+                            $$y - \mu_y = m(x - \mu_x), \quad \text{其中斜率 } m = r \cdot \frac{\sigma_y}{\sigma_x}$$
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-2">
+                            <strong>必背性質：</strong>迴歸直線<strong>一定通過資料中心點 $(\mu_x, \mu_y)$</strong>；當 $\sigma_x = \sigma_y$ 時，斜率 $m = r$。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 幾何直覺：十字象限正負判別法（獨立視覺圖解卡片） -->
+                <div class="bg-amber-50/70 rounded-2xl p-5 border-2 border-amber-200/80 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900">幾何直覺・考場神技</span>
+                            <h3 class="font-extrabold text-slate-900 text-base sm:text-lg mt-1">➕ 十字象限正負判別法（一看散佈圖就知道 $r$ 是正還是負！）</h3>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+                        <!-- 左半邊：四象限 SVG 圖解 -->
+                        <div class="md:col-span-5 bg-white rounded-xl p-3 border border-amber-200">
+                            <svg viewBox="0 0 260 220" class="w-full h-auto">
+                                <!-- 四象限底色 -->
+                                <rect x="130" y="15" width="115" height="90" fill="#ecfdf5"/>
+                                <rect x="15" y="105" width="115" height="90" fill="#ecfdf5"/>
+                                <rect x="15" y="15" width="115" height="90" fill="#fff1f2"/>
+                                <rect x="130" y="105" width="115" height="90" fill="#fff1f2"/>
+
+                                <!-- 中心十字線 -->
+                                <line x1="130" y1="15" x2="130" y2="195" stroke="#475569" stroke-width="1.8" stroke-dasharray="4,3"/>
+                                <line x1="15" y1="105" x2="245" y2="105" stroke="#475569" stroke-width="1.8" stroke-dasharray="4,3"/>
+                                <!-- 中心點 -->
+                                <circle cx="130" cy="105" r="5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5"/>
+                                <text x="136" y="100" font-size="10" font-weight="bold" fill="#78350f">(μx, μy)</text>
+
+                                <!-- 右上象限 (+) -->
+                                <text x="188" y="45" text-anchor="middle" font-size="15" font-weight="900" fill="#059669">(+, +) → +</text>
+                                <text x="188" y="61" text-anchor="middle" font-size="9.5" fill="#047857">拉高 r</text>
+                                <!-- 左下象限 (+) -->
+                                <text x="72" y="168" text-anchor="middle" font-size="15" font-weight="900" fill="#059669">(−, −) → +</text>
+                                <text x="72" y="184" text-anchor="middle" font-size="9.5" fill="#047857">負負得正，拉高 r</text>
+                                <!-- 左上象限 (-) -->
+                                <text x="72" y="45" text-anchor="middle" font-size="14" font-weight="900" fill="#e11d48">(−, +) → −</text>
+                                <text x="72" y="61" text-anchor="middle" font-size="9.5" fill="#be123c">拉低 r</text>
+                                <!-- 右下象限 (-) -->
+                                <text x="188" y="168" text-anchor="middle" font-size="14" font-weight="900" fill="#e11d48">(+, −) → −</text>
+                                <text x="188" y="184" text-anchor="middle" font-size="9.5" fill="#be123c">拉低 r</text>
+
+                                <!-- 角落範例點與長方形面積 -->
+                                <rect x="130" y="34" width="76" height="71" fill="none" stroke="#059669" stroke-width="1.2" stroke-dasharray="3,2"/>
+                                <circle cx="206" cy="34" r="4.5" fill="#059669"/>
+                                <text x="212" y="31" font-size="9" font-weight="bold" fill="#065f46">角落點</text>
+
+                                <!-- 軸標籤 -->
+                                <text x="242" y="117" text-anchor="end" font-size="9.5" font-weight="bold" fill="#334155">x</text>
+                                <text x="122" y="23" text-anchor="end" font-size="9.5" font-weight="bold" fill="#334155">y</text>
+                            </svg>
+                        </div>
+
+                        <!-- 右半邊：白話拆解與口訣 -->
+                        <div class="md:col-span-7 space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            <div class="bg-white rounded-xl p-3 border border-emerald-200">
+                                <span class="font-extrabold text-emerald-700">✅ 同號相乘得正（拉高 $r$）：</span>
+                                落在<strong>右上</strong> $(x-\mu_x>0, y-\mu_y>0)$ 或<strong>左下</strong> $(x-\mu_x<0, y-\mu_y<0)$ 的點，乘積 $(x_i-\mu_x)(y_i-\mu_y) > 0$。左下角兩個都比中心小，但「負×負＝正」，一樣會把 $r$ 往上拉！
+                            </div>
+                            <div class="bg-white rounded-xl p-3 border border-rose-200">
+                                <span class="font-extrabold text-rose-700">❌ 異號相乘得負（拉低 $r$）：</span>
+                                落在<strong>左上</strong>或<strong>右下</strong>的點，一正一負相乘 $< 0$，會把 $r$ 往下拉。
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <div class="bg-white rounded-xl p-2.5 border border-slate-200">
+                                    <span class="font-bold text-slate-900">⚪ 壓在十字線上 ＝ 0：</span>
+                                    只要 $x_i=\mu_x$ 或 $y_i=\mu_y$，乘積就是 $0$，不加也不減。
+                                </div>
+                                <div class="bg-white rounded-xl p-2.5 border border-slate-200">
+                                    <span class="font-bold text-amber-800">📐 越角落威力越大：</span>
+                                    乘積大小等於點與中心圍出的長方形面積，越偏角落貢獻越大。
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 區塊四：互動散佈圖驗證 & 逐項詳解（題目一） -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                        <span>🎨</span> 區塊四：互動散佈圖實驗室 &amp; ✍️ 逐項詳解
+                    </h2>
+                    <!-- 視覺輔助開關 -->
+                    <div class="flex flex-wrap items-center gap-3 text-xs font-bold text-slate-700 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+                        <label class="flex items-center gap-1.5 cursor-pointer">
+                            <input id="q1-toggle-cross" type="checkbox" checked class="accent-indigo-600 w-3.5 h-3.5">
+                            <span>中心十字 $(3,3)$</span>
+                        </label>
+                        <label class="flex items-center gap-1.5 cursor-pointer">
+                            <input id="q1-toggle-quad" type="checkbox" checked class="accent-emerald-600 w-3.5 h-3.5">
+                            <span>象限正負號 $(+/-)$</span>
+                        </label>
+                        <label class="flex items-center gap-1.5 cursor-pointer">
+                            <input id="q1-toggle-line" type="checkbox" checked class="accent-rose-600 w-3.5 h-3.5">
+                            <span>迴歸直線</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 五張可點擊散佈圖 -->
+                <div>
+                    <div class="text-xs text-slate-500 mb-2">👇 點擊任意一組（A ~ E），立刻查看該組的離均差乘積表與迴歸直線：</div>
+                    <div id="q1-interactive-plots" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                        <!-- JS 動態生成 -->
+                    </div>
+                </div>
+
+                <!-- 計算表 + 長條圖並排 -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <!-- 左：離均差乘積計算表 -->
+                    <div class="lg:col-span-7 bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 id="q1-table-title" class="font-extrabold text-indigo-900 text-sm sm:text-base">數據組 B 的詳細計算</h3>
+                            <span id="q1-r-badge" class="px-2.5 py-1 rounded-full bg-indigo-600 text-white text-xs font-bold">r = 0.6</span>
+                        </div>
+                        <div class="overflow-x-auto bg-white rounded-xl border border-slate-200">
+                            <table class="w-full text-center text-xs sm:text-sm">
+                                <thead class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+                                    <tr>
+                                        <th class="py-2">點 $(x_i, y_i)$</th>
+                                        <th class="py-2">$x_i - 3$</th>
+                                        <th class="py-2">$y_i - 3$</th>
+                                        <th class="py-2">乘積</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="q1-table-body" class="divide-y divide-slate-100"></tbody>
+                            </table>
+                        </div>
+                        <div id="q1-formula-summary" class="text-xs sm:text-sm font-semibold text-slate-700 bg-white rounded-xl p-3 border border-slate-200"></div>
+                    </div>
+
+                    <!-- 右：五群相關係數長條圖 -->
+                    <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200 flex flex-col justify-between space-y-3">
+                        <div>
+                            <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">📊 五群相關係數比一比</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">點擊長條也可切換對應組別</p>
+                        </div>
+                        <div id="q1-bar-chart" class="space-y-2.5"></div>
+                        <div class="text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 font-semibold">
+                            結論：<strong>B 組</strong>乘積總和最大（$6$），故 $r_B = 0.6$ 最大，斜率也最大！
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 逐項詳解（題目一） -->
+                <div class="space-y-3">
+                    <h3 class="font-bold text-slate-900 text-base">✍️ 逐項詳解（正確答案：(2)(4)(5)）</h3>
+                    <div class="p-4 rounded-xl border border-rose-200 bg-rose-50/40 flex gap-3 items-start">
+                        <span class="flex-shrink-0 px-2.5 py-1 rounded-lg bg-rose-500 text-white font-bold text-xs">錯誤 X</span>
+                        <div class="text-sm sm:text-base text-slate-700">
+                            <strong class="text-slate-900">(1) $A$ 與 $E$ 的相關係數相同：</strong>
+                            $A$ 組乘積總和為 $5$（$r_A = 0.5$），$E$ 組乘積總和為 $2$（$r_E = 0.2$），兩者不同。
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/40 flex gap-3 items-start">
+                        <span class="flex-shrink-0 px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold text-xs">正確 O</span>
+                        <div class="text-sm sm:text-base text-slate-700">
+                            <strong class="text-slate-900">(2) $B$ 的相關係數最大：</strong>
+                            五組中 $B$ 組乘積總和為 $6$（$r_B = 0.6$），為最大。
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl border border-rose-200 bg-rose-50/40 flex gap-3 items-start">
+                        <span class="flex-shrink-0 px-2.5 py-1 rounded-lg bg-rose-500 text-white font-bold text-xs">錯誤 X</span>
+                        <div class="text-sm sm:text-base text-slate-700">
+                            <strong class="text-slate-900">(3) $D$ 的相關係數為負：</strong>
+                            $D$ 組乘積總和為 $5$（$r_D = 0.5 > 0$），為正相關。
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/40 flex gap-3 items-start">
+                        <span class="flex-shrink-0 px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold text-xs">正確 O</span>
+                        <div class="text-sm sm:text-base text-slate-700">
+                            <strong class="text-slate-900">(4) 五組資料的迴歸直線皆通過 $(3, 3)$：</strong>
+                            五組平均數皆為 $(\mu_x, \mu_y) = (3, 3)$，迴歸直線必過中心點。
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/40 flex gap-3 items-start">
+                        <span class="flex-shrink-0 px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold text-xs">正確 O</span>
+                        <div class="text-sm sm:text-base text-slate-700">
+                            <strong class="text-slate-900">(5) $y$ 對 $x$ 的迴歸直線斜率最大的是 $B$：</strong>
+                            因 $\sigma_x = \sigma_y = \sqrt{2}$，斜率 $m = r \cdot \frac{\sigma_y}{\sigma_x} = r$，故斜率最大也是 $B$。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 題目二：第 9 題（學測級分與百分位數）                       -->
+        <!-- ========================================================= -->
+        <section id="panel-q2" class="hidden space-y-8">
+            <!-- 區塊一：原題重現 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-slate-800 text-white px-6 py-3.5 flex items-center justify-between">
+                    <span class="font-bold text-sm sm:text-base">📄 區塊一：原題重現（第 9 題｜學測級分制與五標百分位數）</span>
+                    <span class="text-xs bg-emerald-500 text-white px-2.5 py-1 rounded-full font-bold">多選題</span>
+                </div>
+                <div class="p-6 space-y-5">
+                    <p class="text-slate-800 leading-relaxed font-medium text-base">
+                        <span class="font-bold text-indigo-700">9.</span> 大學入學學科能力測驗（簡稱學測）的計分採級分制，以該科分數最高的前 $1\%$（取整數，小數無條件進位）的平均原始分數除以 $15$（取至小數第二位，第三位四捨五入）作為各該科之級距 $L$，原始得分 $0$ 分者為 $0$ 級分，原始得分 $x$ 分者若滿足 $(n-1)\cdot L < x \le n\cdot L$，則為 $n$ 級分（$n = 1, 2, 3, \dots, 14$），其餘為 $15$ 級分。已知某年學測國文科全國有 $144,250$ 人到考，原始分數滿分為 $108$ 分，五項成績標準如下，請選出正確的選項。
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+                        <ul class="md:col-span-7 space-y-2 text-slate-700 text-sm sm:text-base pl-1">
+                            <li>(1) 該年學測國文科全國前標必為 $12$ 級分</li>
+                            <li>(2) 該年學測國文科至少有 $88\%$ 以上的全國考生低於 $13$ 級分</li>
+                            <li>(3) 該年學測國文科全國考生級分的第一四分位數為 $10$ 級分</li>
+                            <li>(4) 若有考生該年學測國文科原始分數為 $55$ 分，其國文科級分至少有全國均標</li>
+                            <li>(5) 若有考生該年學測國文科原始分數排名為第 $17,235$ 名，其國文科至少有 $13$ 級分</li>
+                        </ul>
+                        <div class="md:col-span-5 overflow-hidden rounded-xl border border-slate-300">
+                            <table class="w-full text-center text-xs sm:text-sm">
+                                <thead class="bg-slate-100 text-slate-800 font-bold border-b border-slate-300">
+                                    <tr>
+                                        <th class="py-2 px-2 border-r border-slate-200">標準</th>
+                                        <th class="py-2 px-2 border-r border-slate-200">計算方式（不含缺考）</th>
+                                        <th class="py-2 px-2">級分</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 bg-white">
+                                    <tr><td class="py-1.5 font-bold border-r border-slate-200">頂標</td><td class="py-1.5 border-r border-slate-200">第 88 百分位數</td><td class="py-1.5 font-extrabold text-indigo-700">13</td></tr>
+                                    <tr class="bg-amber-50/70"><td class="py-1.5 font-bold border-r border-slate-200">前標</td><td class="py-1.5 border-r border-slate-200">第 75 百分位數</td><td class="py-1.5 font-extrabold text-amber-600">（空白）</td></tr>
+                                    <tr><td class="py-1.5 font-bold border-r border-slate-200">均標</td><td class="py-1.5 border-r border-slate-200">第 50 百分位數</td><td class="py-1.5 font-extrabold text-indigo-700">11</td></tr>
+                                    <tr><td class="py-1.5 font-bold border-r border-slate-200">後標</td><td class="py-1.5 border-r border-slate-200">第 25 百分位數</td><td class="py-1.5 font-extrabold text-indigo-700">10</td></tr>
+                                    <tr><td class="py-1.5 font-bold border-r border-slate-200">底標</td><td class="py-1.5 border-r border-slate-200">第 12 百分位數</td><td class="py-1.5 font-extrabold text-indigo-700">8</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 區塊二：思路引導（依貼圖重寫：105 分與 L=7 教學） -->
+            <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl shadow-sm border-2 border-amber-200/80 p-6 space-y-4">
+                <h2 class="text-lg sm:text-xl font-extrabold text-amber-900 flex items-center gap-2">
+                    <span>🧠</span> 區塊二：思路引導：好，我們全部重來，放慢腳步，只用 105 分從頭看一遍！
+                </h2>
+                <div class="bg-white/90 rounded-xl p-4 sm:p-5 border border-amber-200 space-y-3 text-sm sm:text-base text-slate-800 leading-relaxed">
+                    <div class="font-extrabold text-indigo-800">第一步：先算出「一格是幾分」（也就是級距 $L$）</div>
+                    <p>
+                        假設這一年最厲害的前 $1\%$ 考生，平均分數剛好是 <strong>$105$ 分</strong>。照題目的規定，把這個平均分數 <strong>除以 $15$</strong>，就會得到級距 $L$：
+                    </p>
+                    <div class="text-center font-bold text-slate-900">
+                        $$L = 105 \div 15 = 7$$
+                    </div>
+                    <p class="text-slate-700">
+                        所以現在 $L$ 就是 $7$，意思就是<strong>「每 $7$ 分切成一級」</strong>。
+                    </p>
+                </div>
+
+                <div class="bg-white/90 rounded-xl p-4 sm:p-5 border border-amber-200 space-y-3 text-sm sm:text-base text-slate-800 leading-relaxed">
+                    <div class="font-extrabold text-emerald-800">第二步：看懂「分數怎麼換成級分」</div>
+                    <p>
+                        假設你考了 $x$ 分，我們直接看表格對照（左邊是數字，右邊是把 $7$ 換成 $L$ 的寫法）：
+                    </p>
+                    <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+                        <table class="w-full text-left text-xs sm:text-sm">
+                            <thead class="bg-slate-100 text-slate-800 font-bold border-b border-slate-200">
+                                <tr>
+                                    <th class="py-2.5 px-3">級分</th>
+                                    <th class="py-2.5 px-3">你的分數 $x$（每 $7$ 分一級）</th>
+                                    <th class="py-2.5 px-3">把 $7$ 換成 $L$ 的寫法</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr><td class="py-2 px-3 font-bold">0 級分</td><td class="py-2 px-3">剛好 $0$ 分</td><td class="py-2 px-3">$x = 0$</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">1 級分</td><td class="py-2 px-3">超過 $0$ 分 $\sim$ $7$ 分</td><td class="py-2 px-3">$0 < x \le 1L$</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">2 級分</td><td class="py-2 px-3">超過 $7$ 分 $\sim$ $14$ 分</td><td class="py-2 px-3">$1L < x \le 2L$</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">3 級分</td><td class="py-2 px-3">超過 $14$ 分 $\sim$ $21$ 分</td><td class="py-2 px-3">$2L < x \le 3L$</td></tr>
+                                <tr class="text-slate-500"><td class="py-2 px-3 font-bold">$\vdots$</td><td class="py-2 px-3">（每一級都加 $7$ 分）</td><td class="py-2 px-3">（每一級都加 $1$ 個 $L$）</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">14 級分</td><td class="py-2 px-3">超過 $91$ 分 $\sim$ $98$ 分</td><td class="py-2 px-3">$13L < x \le 14L$</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">15 級分</td><td class="py-2 px-3">超過 $98$ 分以上（直到滿分 $108$ 分）</td><td class="py-2 px-3">$x > 14L$</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 區塊三：必備基本觀念補充（級分 vs. 五標獨立性） -->
+            <div class="bg-white rounded-2xl shadow-sm border border-indigo-100 p-6 space-y-3">
+                <h2 class="text-lg sm:text-xl font-extrabold text-indigo-900 flex items-center gap-2">
+                    <span>📚</span> 區塊三：必備基本觀念補充（級分與五標本質獨立）
+                </h2>
+                <ul class="list-disc pl-6 space-y-2 text-sm sm:text-base text-slate-800 leading-relaxed">
+                    <li><strong>級分：</strong>看你考了多高分（以前 $1\%$ 的分數為基準，換算成 $0 \sim 15$ 級）。</li>
+                    <li><strong>五標：</strong>看你贏過多少人（把全國考生由低到高排隊，切出來的百分比門檻，例如頂標就是排在 $88\%$ 位置的分數）。</li>
+                </ul>
+                <p class="text-sm sm:text-base font-bold text-indigo-900 bg-indigo-50/70 rounded-xl px-4 py-3 border border-indigo-100">
+                    這兩者在評斷本質上是<strong>獨立的</strong>，只是這道試題把它們放在一起考。
+                </p>
+            </div>
+
+            <!-- 區塊四：互動圖解驗證 & 逐項詳解（依貼圖重寫） -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-6">
+                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                    <span>🎨</span> 區塊四：互動圖解 &amp; ✍️ 逐項詳解
+                </h2>
+
+                <!-- 圖解 1：雙向百分位數與全國名次對齊尺規圖 -->
+                <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-bold text-indigo-900 text-sm sm:text-base">📏 圖解一：全國 144,250 人排隊示意圖</h3>
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">由左到右：最低分 → 第 1 名</span>
+                    </div>
+                    <div class="bg-white rounded-xl p-3 border border-slate-200 overflow-x-auto">
+                        <svg viewBox="0 0 700 175" class="w-full min-w-[540px] h-auto">
+                            <text x="30" y="20" font-size="11" font-weight="bold" fill="#4f46e5">▶ 百分位數（從最後一名往右數）</text>
+                            <text x="670" y="20" text-anchor="end" font-size="11" font-weight="bold" fill="#059669">◀ 全國名次（從第 1 名往左數）</text>
+
+                            <rect x="30" y="68" width="640" height="22" rx="11" fill="#e2e8f0"/>
+                            <rect x="350" y="68" width="243.2" height="22" fill="#fef3c7"/>
+                            <rect x="593.2" y="68" width="76.8" height="22" rx="11" fill="#d1fae5"/>
+
+                            <line x1="106.8" y1="54" x2="106.8" y2="102" stroke="#64748b" stroke-width="2"/>
+                            <circle cx="106.8" cy="79" r="5" fill="#475569"/>
+                            <text x="106.8" y="47" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">底標 P12</text>
+                            <text x="106.8" y="117" text-anchor="middle" font-size="11" font-weight="bold" fill="#4f46e5">8 級分</text>
+
+                            <line x1="190" y1="54" x2="190" y2="102" stroke="#4f46e5" stroke-width="2"/>
+                            <circle cx="190" cy="79" r="5.5" fill="#4f46e5"/>
+                            <text x="190" y="47" text-anchor="middle" font-size="11" font-weight="bold" fill="#4f46e5">後標 P25 (=Q1)</text>
+                            <text x="190" y="117" text-anchor="middle" font-size="11" font-weight="bold" fill="#4f46e5">10 級分</text>
+
+                            <line x1="350" y1="54" x2="350" y2="102" stroke="#4f46e5" stroke-width="2"/>
+                            <circle cx="350" cy="79" r="5.5" fill="#4f46e5"/>
+                            <text x="350" y="47" text-anchor="middle" font-size="11" font-weight="bold" fill="#4f46e5">均標 P50 (=Q2)</text>
+                            <text x="350" y="117" text-anchor="middle" font-size="11" font-weight="bold" fill="#4f46e5">11 級分</text>
+
+                            <line x1="510" y1="54" x2="510" y2="102" stroke="#d97706" stroke-width="2" stroke-dasharray="4,2"/>
+                            <circle cx="510" cy="79" r="5.5" fill="#f59e0b"/>
+                            <text x="510" y="47" text-anchor="middle" font-size="11" font-weight="bold" fill="#b45309">前標 P75 (=Q3)</text>
+                            <text x="510" y="117" text-anchor="middle" font-size="11" font-weight="bold" fill="#d97706">11、12 或 13</text>
+
+                            <line x1="593.2" y1="54" x2="593.2" y2="102" stroke="#059669" stroke-width="2.5"/>
+                            <circle cx="593.2" cy="79" r="6" fill="#059669"/>
+                            <text x="593.2" y="47" text-anchor="middle" font-size="11" font-weight="bold" fill="#047857">頂標 P88</text>
+                            <text x="593.2" y="117" text-anchor="middle" font-size="11" font-weight="bold" fill="#047857">13 級分</text>
+                            <text x="593.2" y="132" text-anchor="middle" font-size="10" fill="#047857">前 12% 門檻 ＝ 第 17,310 名</text>
+
+                            <line x1="603" y1="79" x2="603" y2="147" stroke="#e11d48" stroke-width="2"/>
+                            <circle cx="603" cy="79" r="4.5" fill="#e11d48"/>
+                            <rect x="526" y="147" width="154" height="22" rx="6" fill="#e11d48"/>
+                            <text x="603" y="162" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#ffffff">★ 第 17,235 名（在門檻右邊！）</text>
+
+                            <text x="30" y="105" font-size="10" fill="#64748b">0% (最後一名)</text>
+                            <text x="670" y="105" text-anchor="end" font-size="10" fill="#64748b">100% (第 1 名)</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- 圖解 2：級距 L 與 55 分互動模擬器 -->
+                <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-bold text-indigo-900 text-sm sm:text-base">🍰 圖解二：級距 $L$ 互動模擬器（對照 55 分級分）</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">拖曳級距 $L$（上限 $7.20$ 分），查看原始分數 <strong>55 分</strong>對應的級分</p>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <button onclick="setQ2L(5.00)" class="px-2.5 py-1 text-xs font-bold rounded-lg bg-white border border-slate-200 hover:bg-indigo-50 text-slate-700 cursor-pointer">L = 5.00</button>
+                            <button onclick="setQ2L(6.00)" class="px-2.5 py-1 text-xs font-bold rounded-lg bg-white border border-slate-200 hover:bg-indigo-50 text-slate-700 cursor-pointer">L = 6.00</button>
+                            <button onclick="setQ2L(7.00)" class="px-2.5 py-1 text-xs font-bold rounded-lg bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-700 cursor-pointer">L = 7.00</button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                        <div class="flex-1 bg-white rounded-xl p-4 border border-slate-200 space-y-2">
+                            <div class="flex justify-between items-center text-sm font-bold">
+                                <span class="text-slate-700">設定級距 $L$：</span>
+                                <span class="text-lg text-indigo-700 font-black">$L =$ <span id="q2-l-val">7.00</span> 分</span>
+                            </div>
+                            <input id="q2-l-slider" type="range" min="4.50" max="7.20" step="0.05" value="7.00"
+                                   class="w-full h-2.5 bg-indigo-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+                            <div class="flex justify-between text-[11px] text-slate-400 font-semibold">
+                                <span>4.50 分</span>
+                                <span>6.00 分</span>
+                                <span>7.20 分（滿分上限）</span>
+                            </div>
+                        </div>
+                        <div id="q2-score-result" class="sm:w-64 p-3.5 rounded-xl border-2 border-rose-300 bg-rose-50 text-center"></div>
+                    </div>
+
+                    <div id="q2-intervals-viz" class="bg-white rounded-xl p-3 border border-slate-200 overflow-x-auto"></div>
+                </div>
+
+                <!-- 逐項詳解（依貼圖重寫） -->
+                <div class="space-y-3.5">
+                    <h3 class="font-bold text-slate-900 text-base">✍️ 逐項詳解（正確答案：(3)(5)）</h3>
+
+                    <!-- 選項 1 -->
+                    <div class="p-4 rounded-xl border border-rose-200 bg-rose-50/40 flex gap-3 items-start">
+                        <span class="flex-shrink-0 px-2.5 py-1 rounded-lg bg-rose-500 text-white font-bold text-xs">錯誤 X</span>
+                        <div class="text-sm sm:text-base text-slate-700 space-y-1.5 leading-relaxed">
+                            <strong class="text-slate-900">(1) 該年學測國文科全國前標必為 12 級分</strong>
+                            <p>我們直接看題目右邊的表格：</p>
+                            <ul class="list-disc pl-5 space-y-0.5">
+                                <li><strong>頂標</strong>（排在 $88\%$ 的位置）：$13$ 級分</li>
+                                <li><strong>前標</strong>（排在 $75\%$ 的位置）：（空白）</li>
+                                <li><strong>均標</strong>（排在 $50\%$ 的位置）：$11$ 級分</li>
+                            </ul>
+                            <p><strong>怎麼判斷？</strong>因為 $75\%$ 夾在 $50\%$ 和 $88\%$ 之間，所以「前標」的級分一定會夾在 $11$ 級分和 $13$ 級分之間（也就是 $11 \le \text{前標} \le 13$）。</p>
+                            <p>但要注意，它<strong>不一定「必為」$12$ 級分</strong>！</p>
+                            <ul class="list-disc pl-5 space-y-0.5">
+                                <li>如果這一年考 $13$ 級分的人非常多（從 $70\%$ 到 $90\%$ 都是 $13$ 級分），那排在 $75\%$ 的前標就會是 $13$ 級分。</li>
+                                <li>反之，如果考 $11$ 級分的人非常多，那排在 $75\%$ 的前標也可能是 $11$ 級分。</li>
+                            </ul>
+                            <p class="text-rose-700 font-bold">所以前標可能是 $11$、$12$ 或 $13$，不一定非得是 $12$ 不可。因此 選項 (1) 是錯的。</p>
+                        </div>
+                    </div>
+
+                    <!-- 選項 2 -->
+                    <div class="p-4 rounded-xl border border-rose-200 bg-rose-50/40 flex gap-3 items-start">
+                        <span class="flex-shrink-0 px-2.5 py-1 rounded-lg bg-rose-500 text-white font-bold text-xs">錯誤 X</span>
+                        <div class="text-sm sm:text-base text-slate-700 space-y-1.5 leading-relaxed">
+                            <strong class="text-slate-900">(2) 該年學測國文科至少有 88% 以上的全國考生低於 13 級分</strong>
+                            <p>這題考的是<strong>百分位數的定義陷阱</strong>。我們看表格：<strong>頂標（第 $88$ 百分位數）</strong>是 $13$ 級分。</p>
+                            <p>第 $88$ 百分位數的正確意思是：至少有 $88\%$ 的人「小於或等於」$13$ 級分（也就是包含 $13$ 級分在內）。</p>
+                            <p><strong>為什麼選項 (2) 是錯的？</strong>因為選項說的是「低於 $13$ 級分」（不含 $13$，也就是 $12$ 級分以下）。舉個例子：假設這一年排在 $80\%$ 到 $90\%$ 的考生，全部都剛好考 $13$ 級分，這樣「低於 $13$ 級分」的人就只有 $80\%$，並沒有達到 $88\%$。所以少算了「剛好等於 $13$ 級分」的那些人，選項 (2) 是錯的。</p>
+                        </div>
+                    </div>
+
+                    <!-- 選項 3 -->
+                    <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/40 flex gap-3 items-start">
+                        <span class="flex-shrink-0 px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold text-xs">正確 O</span>
+                        <div class="text-sm sm:text-base text-slate-700 space-y-1.5 leading-relaxed">
+                            <strong class="text-slate-900">(3) 該年學測國文科全國考生級分的第一四分位數為 10 級分</strong>
+                            <p><strong>結論：</strong>正確。</p>
+                            <p><strong>原因：</strong>統計學上的「第一四分位數」（$Q_1$）就是第 $25$ 百分位數。對照表格，後標就是第 $25$ 百分位數，對應的級分正是 $10$ 級分，所以 (3) 正確。</p>
+                        </div>
+                    </div>
+
+                    <!-- 選項 4 -->
+                    <div class="p-4 rounded-xl border border-rose-200 bg-rose-50/40 flex gap-3 items-start">
+                        <span class="flex-shrink-0 px-2.5 py-1 rounded-lg bg-rose-500 text-white font-bold text-xs">錯誤 X</span>
+                        <div class="text-sm sm:text-base text-slate-700 space-y-1.5 leading-relaxed">
+                            <strong class="text-slate-900">(4) 若有考生該年學測國文科原始分數為 55 分，其國文科級分至少有全國均標</strong>
+                            <p><strong>結論：</strong>不一定（錯誤）。</p>
+                            <p><strong>原因：</strong>表格給的均標是 $11$ 級分，但題目沒有給出確切的級距 $L$，只知道滿分 $108$ 分下 $L \le \frac{108}{15} = 7.2$。</p>
+                            <ul class="list-disc pl-5 space-y-0.5">
+                                <li>若以我們前面用過的 $L = 7$ 來試算：$10$ 級分上限是 $10L = 70$ 分，$11$ 級分要超過 $70$ 分；就算 $L$ 再小一點，只要 $10L \ge 55$（也就是 $L \ge 5.5$），$55$ 分就還不到 $11$ 級分。</li>
+                                <li>因此單憑「$55$ 分」無法保證一定有 $11$ 級分以上，(4) 錯誤。</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 選項 5 -->
+                    <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/40 flex gap-3 items-start">
+                        <span class="flex-shrink-0 px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold text-xs">正確 O</span>
+                        <div class="text-sm sm:text-base text-slate-700 space-y-1.5 leading-relaxed">
+                            <strong class="text-slate-900">(5) 若有考生該年學測國文科原始分數排名為第 17,235 名，其國文科至少有 13 級分</strong>
+                            <p><strong>結論：</strong>正確。</p>
+                            <p><strong>原因：</strong>全國到考人數為 $144,250$ 人，先算前 $12\%$（對應頂標第 $88$ 百分位數，也就是超過 $13$ 級分的人數上限）：</p>
+                            <div class="text-center font-bold text-slate-900">
+                                $$144,250 \times 12\% = 17,310 \text{ 人}$$
+                            </div>
+                            <p>排名第 $17,235$ 名比 $17,310$ 名更前面（在頂標 $13$ 級分涵蓋的範圍內），所以至少有 $13$ 級分，(5) 正確。</p>
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-slate-900 text-white text-sm font-bold text-center">
+                        總結本題正確選項：(3)、(5)。
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 題目三：第 8 題（數據分析觀念是非題）                       -->
+        <!-- ========================================================= -->
+        <section id="panel-q3" class="hidden space-y-8">
+            <!-- 區塊一：原題重現 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-slate-800 text-white px-6 py-3.5 flex items-center justify-between">
+                    <span class="font-bold text-sm sm:text-base">📄 區塊一：原題重現（第 8 題｜數據分析觀念是非題）</span>
+                    <span class="text-xs bg-emerald-500 text-white px-2.5 py-1 rounded-full font-bold">多選題</span>
+                </div>
+                <div class="p-6 space-y-4">
+                    <p class="text-slate-800 leading-relaxed font-medium text-base">
+                        <span class="font-bold text-indigo-700">8.</span> 關於數據分析，下列選項哪些正確？
+                    </p>
+                    <ul class="space-y-2.5 text-slate-700 text-sm sm:text-base pl-1">
+                        <li>(1) 某次考試（最高 $100$ 分，最低 $0$ 分），有五個人平均 $81$ 分，則表示沒有人考 $0$ 分</li>
+                        <li>(2) 三個正數平均為 $4$，其中有一數為 $5$，則標準差不可能超過 $3$</li>
+                        <li>(3) 一組數據扣掉一個最高分及一個最低分，則標準差會小於等於原本的標準差</li>
+                        <li><span class="highlight-marker font-semibold text-slate-900">(4) 相關係數愈小，不適合用迴歸直線來表示</span> <span class="text-xs text-amber-700 font-bold ml-1">⭐ 易錯重點</span></li>
+                        <li><span class="highlight-marker font-semibold text-slate-900">(5) 甲、乙兩組數據若標準差分別為 $x$ 及 $y$，則合併後的標準差 $z$ 必介於 $x, y$ 之間</span> <span class="text-xs text-amber-700 font-bold ml-1">⭐ 易錯重點</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 區塊二：思路引導 -->
+            <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl shadow-sm border-2 border-amber-200/80 p-6 space-y-4">
+                <h2 class="text-lg sm:text-xl font-extrabold text-amber-900 flex items-center gap-2">
+                    <span>🧠</span> 區塊二：思路引導：觀念是非題的「三大破題武器」
+                </h2>
+                <p class="text-sm sm:text-base text-amber-950 font-medium">
+                    學測最愛出這種「沒有給任何表格或數字」的純觀念多選題！看到這類題目，腦中立刻切換出三把武器：
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-sm">
+                    <div class="bg-white/90 rounded-xl p-4 border border-amber-200">
+                        <div class="font-extrabold text-rose-700 mb-1">💣 武器 1｜極端反例法（攻破選項 5）</div>
+                        <p class="text-slate-700 leading-relaxed">
+                            只要選項出現「<strong>必</strong>」、「一定」，先懷疑它是錯的！試著造出最極端的數字：例如把每組都設成「全部一樣（$\sigma = 0$）」但兩組隔超遠，立刻戳破！
+                        </p>
+                    </div>
+                    <div class="bg-white/90 rounded-xl p-4 border border-amber-200">
+                        <div class="font-extrabold text-indigo-700 mb-1">🎯 武器 2｜邊界逼近法（攻破選項 1、2）</div>
+                        <p class="text-slate-700 leading-relaxed">
+                            問「有沒有可能」、「不可能超過」時，就把變數推到<strong>最極端邊界</strong>（例如其他人全考 100 分、正數逼近 $0$），看看極限值會不會超標。
+                        </p>
+                    </div>
+                    <div class="bg-white/90 rounded-xl p-4 border border-amber-200">
+                        <div class="font-extrabold text-amber-700 mb-1">🔍 武器 3｜拆穿文字陷阱（攻破選項 3、4）</div>
+                        <p class="text-slate-700 leading-relaxed">
+                            特別留意「<strong>相關係數 $r$</strong> vs. <strong>絕對值 $|r|$</strong>」的差別（負數雖然小，但線性關係超強！），以及「同時去頭尾」與「只去單邊」的不同。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 區塊三：必備基本觀念補充 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-indigo-100 p-6">
+                <h2 class="text-lg sm:text-xl font-extrabold text-indigo-900 mb-4 flex items-center gap-2">
+                    <span>📚</span> 區塊三：必備基本觀念補充（108 課綱核心）
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-indigo-50/70 rounded-xl p-4 border border-indigo-100">
+                        <div class="text-xs font-bold text-indigo-600 uppercase mb-1">核心觀念 1</div>
+                        <h3 class="font-bold text-slate-900 mb-2">變異數與標準差意義</h3>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            $\sigma^2 = \frac{1}{n}\sum(x_i - \mu)^2$ 衡量資料離平均數的「平均分散程度」。資料越往兩端拉開，$\sigma$ 越大；所有數都相同時 $\sigma = 0$。
+                        </p>
+                    </div>
+                    <div class="bg-amber-50/70 rounded-xl p-4 border border-amber-100">
+                        <div class="text-xs font-bold text-amber-600 uppercase mb-1">核心觀念 2</div>
+                        <h3 class="font-bold text-slate-900 mb-2">迴歸直線看 $|r|$ 不看 $r$</h3>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            $-1 \le r \le 1$，正負號只代表斜率方向（右上或右下）；<strong>$|r|$ 越接近 $1$</strong> 代表點越貼近直線、越適合用迴歸直線預測。
+                        </p>
+                    </div>
+                    <div class="bg-emerald-50/70 rounded-xl p-4 border border-emerald-100">
+                        <div class="text-xs font-bold text-emerald-600 uppercase mb-1">核心觀念 3</div>
+                        <h3 class="font-bold text-slate-900 mb-2">合併數據的「群間差異」</h3>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            兩組數據合併後，新平均數會介於兩組平均之間，但<strong>標準差不會</strong>！若兩組平均數相差很大，合併後整體會變超分散，標準差可能遠大於原本兩組！
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 區塊四：互動圖解驗證 & 逐項詳解 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-6">
+                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                    <span>🎨</span> 區塊四：三大互動實驗室 &amp; ✍️ 逐項詳解
+                </h2>
+
+                <!-- 三個精巧互動小工具 -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                    <!-- 小工具 1：選項(2) 二次函數極值模擬器 -->
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 flex flex-col justify-between space-y-3">
+                        <div>
+                            <span class="text-xs font-bold px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">選項 (2) 驗證</span>
+                            <h3 class="font-bold text-slate-900 text-sm mt-1">二次函數極值模擬器</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">三正數 $(a, 7-a, 5)$，拖曳 $a \in (0, 7)$</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-3 border border-slate-200">
+                            <svg id="q3-parabola-svg" viewBox="0 0 260 140" class="w-full h-auto"></svg>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs font-bold text-slate-700">
+                                <span>$a =$ <span id="q3-a-val" class="text-indigo-600">1.00</span></span>
+                                <span>三數：(<span id="q3-nums-val">1.00, 6.00, 5</span>)</span>
+                            </div>
+                            <input id="q3-a-slider" type="range" min="0.05" max="6.95" step="0.05" value="1.00"
+                                   class="w-full h-2 bg-indigo-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+                            <div class="bg-indigo-50 rounded-lg p-2.5 text-xs text-indigo-950 font-semibold flex justify-between">
+                                <span>$\sigma^2 =$ <span id="q3-var-val">4.67</span></span>
+                                <span>$\sigma =$ <span id="q3-sd-val" class="text-emerald-700 font-black">2.16</span> &lt; 3</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 小工具 2：選項(4) 相關係數 r 互動散佈圖 -->
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 flex flex-col justify-between space-y-3">
+                        <div>
+                            <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">選項 (4) 破除迷思</span>
+                            <h3 class="font-bold text-slate-900 text-sm mt-1">相關係數 $r$ 互動散佈圖</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">看看 $r = -0.98$ 時點有多貼近直線！</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-3 border border-slate-200">
+                            <svg id="q3-r-svg" viewBox="0 0 260 140" class="w-full h-auto"></svg>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs font-bold text-slate-700">
+                                <span>$r =$ <span id="q3-r-val" class="text-rose-600">-0.98</span></span>
+                                <span id="q3-r-desc" class="text-emerald-700">高度負相關（極適合！）</span>
+                            </div>
+                            <input id="q3-r-slider" type="range" min="-1.00" max="1.00" step="0.01" value="-0.98"
+                                   class="w-full h-2 bg-amber-200 rounded-lg appearance-none cursor-pointer accent-amber-600">
+                            <div class="flex gap-1.5 pt-0.5">
+                                <button onclick="setQ3R(-0.98)" class="flex-1 py-1 text-[11px] font-bold rounded-lg bg-white border border-slate-200 hover:bg-amber-50 text-slate-700 cursor-pointer">r = -0.98</button>
+                                <button onclick="setQ3R(0)" class="flex-1 py-1 text-[11px] font-bold rounded-lg bg-white border border-slate-200 hover:bg-amber-50 text-slate-700 cursor-pointer">r = 0</button>
+                                <button onclick="setQ3R(0.95)" class="flex-1 py-1 text-[11px] font-bold rounded-lg bg-white border border-slate-200 hover:bg-amber-50 text-slate-700 cursor-pointer">r = +0.95</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 小工具 3：選項(5) 數據合併標準差爆增示範 -->
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 flex flex-col justify-between space-y-3">
+                        <div>
+                            <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">選項 (5) 反例示範</span>
+                            <h3 class="font-bold text-slate-900 text-sm mt-1">兩組數據合併標準差實驗室</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">調整甲、乙兩組位置（各組皆 $\sigma=0$）</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-3 border border-slate-200">
+                            <svg id="q3-merge-svg" viewBox="0 0 260 140" class="w-full h-auto"></svg>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="grid grid-cols-2 gap-2 text-[11px] font-bold text-slate-700">
+                                <div>
+                                    <label>甲平均：<span id="q3-m1-val" class="text-blue-600">0</span></label>
+                                    <input id="q3-m1-slider" type="range" min="0" max="10" step="1" value="0" class="w-full h-1.5 bg-blue-200 rounded-lg accent-blue-600 cursor-pointer">
+                                </div>
+                                <div>
+                                    <label>乙平均：<span id="q3-m2-val" class="text-emerald-600">10</span></label>
+                                    <input id="q3-m2-slider" type="range" min="0" max="10" step="1" value="10" class="w-full h-1.5 bg-emerald-200 rounded-lg accent-emerald-600 cursor-pointer">
+                                </div>
+                            </div>
+                            <div id="q3-merge-status" class="bg-slate-100 rounded-lg p-2 text-xs text-slate-700 font-semibold text-center">
+                                目前狀態：分開計算（$x = 0, y = 0$）
+                            </div>
+                            <button id="q3-merge-btn" onclick="toggleMergeDemo()"
+                                    class="w-full py-2 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm transition-colors shadow-sm cursor-pointer">
+                                🔗 點擊合併兩組數據
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 逐項詳解 -->
+                <div class="space-y-4">
+                    <h3 class="font-bold text-slate-900 text-base">✍️ 逐項詳解・白話版（正確答案：(1)(2)(3)）</h3>
+
+                    <!-- 先備：標準差一句話 -->
+                    <div class="p-4 rounded-xl border-2 border-indigo-200 bg-indigo-50/60 space-y-3">
+                        <div class="font-extrabold text-indigo-900 text-sm sm:text-base">🔑 開始前只要先記住一句話</div>
+                        <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
+                            <strong>標準差 ＝ 大家「離平均有多遠」。</strong>數字都擠在平均附近，標準差就小；有人離平均很遠，標準差就大。
+                        </p>
+                        <div class="overflow-x-auto bg-white rounded-xl border border-indigo-100">
+                            <table class="w-full text-center text-xs sm:text-sm">
+                                <thead class="bg-indigo-100/70 text-indigo-950 font-bold">
+                                    <tr><th class="py-2 px-2">三個數</th><th class="py-2 px-2">平均</th><th class="py-2 px-2">離平均的距離</th><th class="py-2 px-2">標準差</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 text-slate-700">
+                                    <tr><td class="py-1.5">$4,\ 4,\ 4$</td><td>$4$</td><td>$0,\ 0,\ 0$（完全沒離開）</td><td class="font-bold">$0$</td></tr>
+                                    <tr><td class="py-1.5">$3,\ 4,\ 5$</td><td>$4$</td><td>$1,\ 0,\ 1$（離一點點）</td><td class="font-bold">約 $0.82$</td></tr>
+                                    <tr><td class="py-1.5">$0,\ 4,\ 8$</td><td>$4$</td><td>$4,\ 0,\ 4$（離很遠）</td><td class="font-bold">約 $3.27$</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600">
+                            算法：每個距離先平方 → 加起來 → 除以個數 → 開根號。下面選項 (2)(3)(5) 都只是在問「誰離平均比較遠」。
+                        </p>
+                    </div>
+
+                    <!-- 選項 1 -->
+                    <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/40 space-y-3">
+                        <div class="flex gap-3 items-start">
+                            <span class="flex-shrink-0 px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold text-xs">正確 O</span>
+                            <strong class="text-slate-900 text-sm sm:text-base">(1) 五個人平均 81 分，則表示沒有人考 0 分</strong>
+                        </div>
+                        <div class="text-sm sm:text-base text-slate-700 leading-relaxed space-y-2">
+                            <p><strong>💬 一句話：</strong>有人考 $0$ 分的話，其他四個人就算全部滿分，總分也湊不到。</p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>五個人平均 $81$ 分，所以五個人的<strong>總分一定是</strong> $81 \times 5 = 405$ 分。</li>
+                                <li>假裝有一個人考 $0$ 分，那 $405$ 分要全部靠另外四個人。</li>
+                                <li>可是四個人最多也只能考 $100 \times 4 = 400$ 分，<strong>還差 $5$ 分沒有人補得上</strong>。</li>
+                            </ul>
+                            <p class="font-bold text-emerald-800">所以「有人考 $0$ 分」這件事不可能發生，選項 (1) 正確。</p>
+                        </div>
+                    </div>
+
+                    <!-- 選項 2 -->
+                    <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/40 space-y-3">
+                        <div class="flex gap-3 items-start">
+                            <span class="flex-shrink-0 px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold text-xs">正確 O</span>
+                            <strong class="text-slate-900 text-sm sm:text-base">(2) 三個正數平均為 4，其中有一數為 5，則標準差不可能超過 3</strong>
+                        </div>
+                        <div class="text-sm sm:text-base text-slate-700 leading-relaxed space-y-2">
+                            <p><strong>💬 一句話：</strong>把另外兩個數拉到最開，標準差也只到約 $2.94$，碰不到 $3$。</p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>三個數平均 $4$，總和就是 $12$。其中一個是 $5$，所以<strong>另外兩個數加起來是 $7$</strong>。</li>
+                                <li>$5$ 離平均 $4$ 的距離固定是 $1$，動不了。想讓標準差變大，只能讓另外兩個數「一個很小、一個很大」。</li>
+                                <li>但兩個都要是正數、加起來又只有 $7$，所以最誇張也只能<strong>接近 $0$ 和 $7$</strong>。</li>
+                            </ul>
+                            <div class="overflow-x-auto bg-white rounded-xl border border-emerald-100">
+                                <table class="w-full text-center text-xs sm:text-sm">
+                                    <thead class="bg-emerald-100/70 text-emerald-950 font-bold">
+                                        <tr><th class="py-2 px-2">另外兩個數（和為 7）</th><th class="py-2 px-2">三個數</th><th class="py-2 px-2">標準差</th></tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100 text-slate-700">
+                                        <tr><td class="py-1.5">$3.5$ 和 $3.5$</td><td>$3.5,\ 3.5,\ 5$</td><td>約 $0.71$</td></tr>
+                                        <tr><td class="py-1.5">$2$ 和 $5$</td><td>$2,\ 5,\ 5$</td><td>約 $1.41$</td></tr>
+                                        <tr><td class="py-1.5">$1$ 和 $6$</td><td>$1,\ 6,\ 5$</td><td>約 $2.16$</td></tr>
+                                        <tr><td class="py-1.5">$0.1$ 和 $6.9$</td><td>$0.1,\ 6.9,\ 5$</td><td>約 $2.87$</td></tr>
+                                        <tr class="bg-amber-50"><td class="py-1.5 font-bold">$0$ 和 $7$（正數取不到）</td><td>$0,\ 7,\ 5$</td><td class="font-bold">約 $2.94$</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p>最後一列是極限：距離是 $4,\ 3,\ 1$，平方後 $16 + 9 + 1 = 26$，除以 $3$ 再開根號，得 $\sqrt{\frac{26}{3}} \approx 2.94$。</p>
+                            <p class="font-bold text-emerald-800">連取不到的極限都小於 $3$，真正能取的值只會更小，選項 (2) 正確。（上面的「二次函數極值模擬器」可以自己拖拖看。）</p>
+                            <details class="bg-white rounded-xl border border-emerald-100 px-3 py-2 text-xs sm:text-sm">
+                                <summary class="font-bold text-indigo-700 cursor-pointer">想看算式版</summary>
+                                <div class="mt-2 text-slate-700">
+                                    設三數為 $a,\ 7-a,\ 5$，其中 $0 &lt; a &lt; 7$：
+                                    $$\sigma^2 = \frac{(a-4)^2 + (3-a)^2 + 1^2}{3} = \frac{2a^2 - 14a + 26}{3}$$
+                                    這是開口向上的拋物線，愈靠近兩端 $a = 0$ 或 $a = 7$ 愈大，但兩端取不到，所以 $\sigma^2 &lt; \frac{26}{3} &lt; 9$，也就是 $\sigma &lt; 3$。
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <!-- 選項 3 -->
+                    <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/40 space-y-3">
+                        <div class="flex gap-3 items-start">
+                            <span class="flex-shrink-0 px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold text-xs">正確 O</span>
+                            <strong class="text-slate-900 text-sm sm:text-base">(3) 一組數據扣掉一個最高分及一個最低分，則標準差會小於等於原本的標準差</strong>
+                        </div>
+                        <div class="text-sm sm:text-base text-slate-700 leading-relaxed space-y-2">
+                            <p><strong>💬 一句話：</strong>最高分和最低分是站得最外面的兩個人，把他們請走，剩下的人只會更擠在一起。</p>
+                            <div class="overflow-x-auto bg-white rounded-xl border border-emerald-100">
+                                <table class="w-full text-center text-xs sm:text-sm">
+                                    <thead class="bg-emerald-100/70 text-emerald-950 font-bold">
+                                        <tr><th class="py-2 px-2">情況</th><th class="py-2 px-2">原本</th><th class="py-2 px-2">扣掉最高、最低後</th><th class="py-2 px-2">結果</th></tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100 text-slate-700">
+                                        <tr><td class="py-1.5 font-bold">一般情況</td><td>$0, 40, 50, 60, 100$<br>標準差約 $32.2$</td><td>$40, 50, 60$<br>標準差約 $8.2$</td><td class="font-bold text-emerald-700">變小</td></tr>
+                                        <tr><td class="py-1.5 font-bold">大家都一樣</td><td>$70, 70, 70, 70$<br>標準差 $0$</td><td>$70, 70$<br>標準差 $0$</td><td class="font-bold text-indigo-700">相等</td></tr>
+                                        <tr><td class="py-1.5 font-bold">兩邊各有兩人</td><td>$0, 0, 10, 10$<br>標準差 $5$</td><td>$0, 10$<br>標準差 $5$</td><td class="font-bold text-indigo-700">相等</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p>後兩列說明為什麼題目寫的是「小於<strong>等於</strong>」：有時候拿掉頭尾後分散程度剛好沒變。但<strong>不會變大</strong>。</p>
+                            <p class="font-bold text-emerald-800">所以選項 (3) 正確。</p>
+                            <span class="block text-xs sm:text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-1.5">
+                                ⚠️ <strong>小心別搞混：</strong>如果「只扣掉一個最高分」，標準差是有可能變大的！（例如 $\{0, 10, 10, 10, 10\}$ 扣掉一個 $10$ 後變 $\{0, 10, 10, 10\}$，標準差從 $4$ 變成 $\sqrt{18.75} \approx 4.33$）
+                            </span>
+                        </div>
+                        <div>
+                            <button onclick="toggleProof()" class="text-xs sm:text-sm font-bold text-indigo-700 hover:text-indigo-900 flex items-center gap-1.5 cursor-pointer">
+                                <span id="proof-arrow">▶</span> 展開「選項 (3) 進階代數證明」（考試不需要，給想徹底搞懂的同學）
+                            </button>
+                            <div id="proof-box" class="hidden mt-2 p-4 bg-white rounded-xl border border-indigo-200 text-xs sm:text-sm text-slate-700 space-y-2 leading-relaxed">
+                                <p>設原 $n$ 筆資料（$n \ge 3$）為 $x_{\min} = x_1 \le x_2 \le \cdots \le x_n = x_{\max}$，平均數為 $\mu$，變異數為 $\sigma^2$。</p>
+                                <p><strong>步驟 1：</strong>對每個 $x_i$，皆有 $(x_{\max} - x_i)(x_i - x_{\min}) \ge 0$。將其改寫為 $(x_{\max}-\mu) - (x_i-\mu)$ 與 $(x_i-\mu) + (\mu - x_{\min})$ 相乘並對 $i=1 \sim n$ 加總，因 $\sum(x_i-\mu)=0$，可得：
+                                $$n(x_{\max}-\mu)(\mu-x_{\min}) - \sum_{i=1}^n (x_i-\mu)^2 \ge 0 \implies \sigma^2 \le (x_{\max}-\mu)(\mu-x_{\min})$$</p>
+                                <p><strong>步驟 2：</strong>由算幾不等式可知 $(x_{\max}-\mu)^2 + (\mu-x_{\min})^2 \ge 2(x_{\max}-\mu)(\mu-x_{\min}) \ge 2\sigma^2$。</p>
+                                <p><strong>步驟 3：</strong>設扣掉 $x_{\min}, x_{\max}$ 後的新平均為 $\mu'$、新變異數為 $\sigma'^2$。因新平均使離均差平方和最小，故：
+                                $$(n-2)\sigma'^2 = \sum_{i=2}^{n-1}(x_i-\mu')^2 \le \sum_{i=2}^{n-1}(x_i-\mu)^2 = n\sigma^2 - \left[(x_{\max}-\mu)^2 + (\mu-x_{\min})^2\right] \le n\sigma^2 - 2\sigma^2 = (n-2)\sigma^2$$
+                                兩邊同除以 $(n-2)$ 得 $\sigma'^2 \le \sigma^2 \implies \sigma' \le \sigma$，得證！</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 選項 4 -->
+                    <div class="p-4 rounded-xl border border-rose-200 bg-rose-50/40 space-y-3">
+                        <div class="flex gap-3 items-start">
+                            <span class="flex-shrink-0 px-2.5 py-1 rounded-lg bg-rose-500 text-white font-bold text-xs">錯誤 X</span>
+                            <strong class="text-slate-900 text-sm sm:text-base">(4) ⭐ 相關係數愈小，不適合用迴歸直線來表示</strong>
+                        </div>
+                        <div class="text-sm sm:text-base text-slate-700 leading-relaxed space-y-2">
+                            <p><strong>💬 一句話：</strong>相關係數最小是 $-1$，而 $r = -1$ 時所有點剛好排在一條直線上，是「最適合」用直線的情況。</p>
+                            <p>相關係數 $r$ 其實帶著兩個訊息，要分開看：</p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>正負號 → 方向。</strong>正的是往右上走，負的是往右下走。</li>
+                                <li><strong>去掉正負號後的大小 $|r|$ → 點貼不貼直線。</strong>愈接近 $1$ 愈貼，愈接近 $0$ 愈散。</li>
+                            </ul>
+                            <div class="bg-white rounded-xl p-3 border border-rose-100 overflow-x-auto">
+                                <svg viewBox="0 0 520 118" class="w-full min-w-[420px] h-auto">
+                                    <rect x="30" y="46" width="110" height="20" rx="10" fill="#a7f3d0"/>
+                                    <rect x="140" y="46" width="240" height="20" fill="#fecdd3"/>
+                                    <rect x="380" y="46" width="110" height="20" rx="10" fill="#a7f3d0"/>
+                                    <line x1="30" y1="40" x2="30" y2="72" stroke="#334155" stroke-width="2"/>
+                                    <line x1="260" y1="40" x2="260" y2="72" stroke="#334155" stroke-width="2"/>
+                                    <line x1="490" y1="40" x2="490" y2="72" stroke="#334155" stroke-width="2"/>
+                                    <text x="30" y="88" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">−1</text>
+                                    <text x="260" y="88" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">0</text>
+                                    <text x="490" y="88" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">+1</text>
+                                    <text x="85" y="30" text-anchor="middle" font-size="12" font-weight="bold" fill="#047857">很貼直線（往右下）</text>
+                                    <text x="260" y="30" text-anchor="middle" font-size="12" font-weight="bold" fill="#be123c">點很散，不適合用直線</text>
+                                    <text x="435" y="30" text-anchor="middle" font-size="12" font-weight="bold" fill="#047857">很貼直線（往右上）</text>
+                                    <text x="30" y="108" text-anchor="start" font-size="11" fill="#64748b">← r 愈小</text>
+                                    <text x="490" y="108" text-anchor="end" font-size="11" fill="#64748b">r 愈大 →</text>
+                                </svg>
+                            </div>
+                            <p>看圖就知道：$r$ 一路變小，走到最左邊反而回到「很貼直線」的綠色區。<strong>不適合的是中間（接近 $0$），不是左邊。</strong></p>
+                            <div class="overflow-x-auto bg-white rounded-xl border border-rose-100">
+                                <table class="w-full text-center text-xs sm:text-sm">
+                                    <thead class="bg-rose-100/70 text-rose-950 font-bold">
+                                        <tr><th class="py-2 px-2">比一比</th><th class="py-2 px-2">$r = -0.9$</th><th class="py-2 px-2">$r = 0.1$</th></tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100 text-slate-700">
+                                        <tr><td class="py-1.5 font-bold">誰比較小？</td><td class="font-bold text-rose-700">這個比較小</td><td>比較大</td></tr>
+                                        <tr><td class="py-1.5 font-bold">$|r|$</td><td>$0.9$</td><td>$0.1$</td></tr>
+                                        <tr><td class="py-1.5 font-bold">適合用迴歸直線嗎？</td><td class="font-bold text-emerald-700">很適合</td><td class="font-bold text-rose-700">不適合</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p class="font-bold text-rose-700">比較小的 $-0.9$ 反而更適合，和選項說的相反，所以選項 (4) 錯。正確說法是「相關係數的<u>絕對值</u>愈小，愈不適合」。</p>
+                        </div>
+                    </div>
+
+                    <!-- 選項 5 -->
+                    <div class="p-4 rounded-xl border border-rose-200 bg-rose-50/40 space-y-3">
+                        <div class="flex gap-3 items-start">
+                            <span class="flex-shrink-0 px-2.5 py-1 rounded-lg bg-rose-500 text-white font-bold text-xs">錯誤 X</span>
+                            <strong class="text-slate-900 text-sm sm:text-base">(5) ⭐ 甲、乙兩組數據若標準差分別為 $x$ 及 $y$，則合併後的標準差 $z$ 必介於 $x$、$y$ 之間</strong>
+                        </div>
+                        <div class="text-sm sm:text-base text-slate-700 leading-relaxed space-y-2">
+                            <p><strong>💬 一句話：</strong>兩組各自都很整齊，但只要兩組「隔得很遠」，合在一起就變得很分散。</p>
+                            <p><strong>先看一個故事：</strong></p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>甲班兩個人都考 $40$ 分。大家一樣，標準差 $x = 0$。</li>
+                                <li>乙班兩個人都考 $90$ 分。大家一樣，標準差 $y = 0$。</li>
+                                <li>兩班合起來是 $40, 40, 90, 90$，新的平均變成 $65$，<strong>每個人離 $65$ 都有 $25$ 分</strong>，所以標準差 $z = 25$。</li>
+                            </ul>
+                            <p>$z = 25$ 要「介於 $0$ 和 $0$ 之間」？不可能。<strong>關鍵在於合併後平均換了位置</strong>，原本貼著自己班平均的人，現在都離新平均很遠。</p>
+                            <p><strong>解答本用的例子也一樣：</strong></p>
+                            <div class="overflow-x-auto bg-white rounded-xl border border-rose-100">
+                                <table class="w-full text-center text-xs sm:text-sm">
+                                    <thead class="bg-rose-100/70 text-rose-950 font-bold">
+                                        <tr><th class="py-2 px-2">組別</th><th class="py-2 px-2">資料</th><th class="py-2 px-2">平均</th><th class="py-2 px-2">標準差</th></tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100 text-slate-700">
+                                        <tr><td class="py-1.5 font-bold">甲</td><td>$1,\ 3$</td><td>$2$</td><td>$x = 1$</td></tr>
+                                        <tr><td class="py-1.5 font-bold">乙</td><td>$8$</td><td>$8$</td><td>$y = 0$</td></tr>
+                                        <tr class="bg-amber-50"><td class="py-1.5 font-bold">合併</td><td>$1,\ 3,\ 8$</td><td>$4$</td><td class="font-bold">$z = \sqrt{\frac{26}{3}} \approx 2.94$</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p>$z \approx 2.94$ 比 $x = 1$ 和 $y = 0$ 都大，沒有夾在中間。</p>
+                            <p class="font-bold text-rose-700">題目說「必」介於，只要找到一個不符合的例子就錯了，所以選項 (5) 錯。</p>
+                            <p class="text-xs sm:text-sm text-slate-600 bg-white rounded-lg border border-slate-200 px-3 py-2">
+                                📌 補充：合併後的分散程度有兩個來源，一個是「各組自己內部有多散」，另一個是「兩組的平均隔多遠」。選項 (5) 只想到第一個。只有兩組平均剛好一樣時，$z$ 才會夾在 $x$、$y$ 之間。（上面的「合併標準差實驗室」把甲、乙拉近拉遠試試看。）
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-slate-900 text-white text-sm font-bold text-center">
+                        總結本題正確選項：(1)、(2)、(3)。
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="bg-slate-900 text-slate-400 py-6 mt-12">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center text-xs sm:text-sm">
+            學測數學模擬題｜數據分析互動式詳解網頁・專為 108 課綱高中生打造
+        </div>
+    </footer>
+
+    <!-- JavaScript 互動邏輯 -->
+    <script>
+        // ==========================================
+        // 0. 分頁切換與 KaTeX 渲染
+        // ==========================================
+        function switchTab(tabId) {
+            ['q1', 'q2', 'q3'].forEach(id => {
+                const panel = document.getElementById('panel-' + id);
+                const btn = document.getElementById('tab-btn-' + id);
+                if (!panel || !btn) return;
+                if (id === tabId) {
+                    panel.classList.remove('hidden');
+                    btn.classList.remove('tab-inactive');
+                    btn.classList.add('tab-active');
+                } else {
+                    panel.classList.add('hidden');
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('tab-inactive');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderAllMath() {
+            if (typeof renderMathInElement === 'function') {
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false }
+                    ],
+                    throwOnError: false
+                });
+            }
+        }
+
+        // ==========================================
+        // 1. 題目一：第 13 題 互動散佈圖與計算
+        // ==========================================
+        const q1Datasets = {
+            A: { points: [[1,2],[2,4],[3,1],[4,3],[5,5]], sum: 5, r: 0.5 },
+            B: { points: [[1,3],[2,1],[3,2],[4,5],[5,4]], sum: 6, r: 0.6 },
+            C: { points: [[1,4],[2,1],[3,3],[4,2],[5,5]], sum: 3, r: 0.3 },
+            D: { points: [[1,3],[2,2],[3,1],[4,5],[5,4]], sum: 5, r: 0.5 },
+            E: { points: [[1,1],[2,4],[3,5],[4,2],[5,3]], sum: 2, r: 0.2 }
+        };
+        let currentQ1Key = 'B';
+
+        function buildScatterSVG(key, showExtras) {
+            const data = q1Datasets[key];
+            const size = 150;
+            const pad = 24;
+            const step = (size - 2 * pad) / 5;
+
+            const toX = x => pad + x * step;
+            const toY = y => size - pad - y * step;
+
+            let svg = `<svg viewBox="0 0 ${size} ${size}" class="w-full h-auto">`;
+            for (let i = 1; i <= 5; i++) {
+                const gx = toX(i);
+                const gy = toY(i);
+                svg += `<line x1="${gx}" y1="${toY(5)}" x2="${gx}" y2="${toY(0)}" stroke="#e2e8f0" stroke-width="1"/>`;
+                svg += `<line x1="${toX(0)}" y1="${gy}" x2="${toX(5)}" y2="${gy}" stroke="#e2e8f0" stroke-width="1"/>`;
+                svg += `<text x="${gx}" y="${toY(0) + 13}" text-anchor="middle" font-size="9" fill="#64748b">${i}</text>`;
+                svg += `<text x="${toX(0) - 8}" y="${gy + 3}" text-anchor="end" font-size="9" fill="#64748b">${i}</text>`;
+            }
+            svg += `<line x1="${toX(0)}" y1="${toY(0)}" x2="${toX(5)+8}" y2="${toY(0)}" stroke="#334155" stroke-width="1.5"/>`;
+            svg += `<line x1="${toX(0)}" y1="${toY(0)}" x2="${toX(0)}" y2="${toY(5)-8}" stroke="#334155" stroke-width="1.5"/>`;
+            svg += `<text x="${toX(5)+10}" y="${toY(0)+3}" font-size="9" font-style="italic" fill="#334155">x</text>`;
+            svg += `<text x="${toX(0)-3}" y="${toY(5)-10}" font-size="9" font-style="italic" fill="#334155">y</text>`;
+
+            if (showExtras) {
+                const showCross = document.getElementById('q1-toggle-cross')?.checked ?? true;
+                const showQuad = document.getElementById('q1-toggle-quad')?.checked ?? true;
+                const showLine = document.getElementById('q1-toggle-line')?.checked ?? true;
+
+                if (showQuad) {
+                    svg += `<rect x="${toX(3)}" y="${toY(5)}" width="${toX(5)-toX(3)}" height="${toY(3)-toY(5)}" fill="#ecfdf5" opacity="0.65"/>`;
+                    svg += `<rect x="${toX(0)}" y="${toY(3)}" width="${toX(3)-toX(0)}" height="${toY(0)-toY(3)}" fill="#ecfdf5" opacity="0.65"/>`;
+                    svg += `<rect x="${toX(0)}" y="${toY(5)}" width="${toX(3)-toX(0)}" height="${toY(3)-toY(5)}" fill="#fff1f2" opacity="0.65"/>`;
+                    svg += `<rect x="${toX(3)}" y="${toY(3)}" width="${toX(5)-toX(3)}" height="${toY(0)-toY(3)}" fill="#fff1f2" opacity="0.65"/>`;
+                    svg += `<text x="${toX(4.4)}" y="${toY(4.4)}" text-anchor="middle" font-size="11" font-weight="bold" fill="#10b981" opacity="0.6">+</text>`;
+                    svg += `<text x="${toX(1.2)}" y="${toY(1.2)}" text-anchor="middle" font-size="11" font-weight="bold" fill="#10b981" opacity="0.6">+</text>`;
+                    svg += `<text x="${toX(1.2)}" y="${toY(4.4)}" text-anchor="middle" font-size="11" font-weight="bold" fill="#f43f5e" opacity="0.6">−</text>`;
+                    svg += `<text x="${toX(4.4)}" y="${toY(1.2)}" text-anchor="middle" font-size="11" font-weight="bold" fill="#f43f5e" opacity="0.6">−</text>`;
+                }
+                if (showCross) {
+                    svg += `<line x1="${toX(3)}" y1="${toY(5)}" x2="${toX(3)}" y2="${toY(0)}" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,2"/>`;
+                    svg += `<line x1="${toX(0)}" y1="${toY(3)}" x2="${toX(5)}" y2="${toY(3)}" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,2"/>`;
+                    svg += `<circle cx="${toX(3)}" cy="${toY(3)}" r="2.5" fill="#f59e0b"/>`;
+                }
+                if (showLine) {
+                    const y1 = 3 + data.r * (0.6 - 3);
+                    const y2 = 3 + data.r * (5.4 - 3);
+                    svg += `<line x1="${toX(0.6)}" y1="${toY(y1)}" x2="${toX(5.4)}" y2="${toY(y2)}" stroke="#e11d48" stroke-width="2" stroke-linecap="round" opacity="0.88"/>`;
+                }
+            }
+
+            data.points.forEach(([x, y]) => {
+                svg += `<circle cx="${toX(x)}" cy="${toY(y)}" r="3.6" fill="#1e293b"/>`;
+            });
+            svg += `</svg>`;
+            return svg;
+        }
+
+        function initQ1() {
+            const origContainer = document.getElementById('q1-orig-plots');
+            const interContainer = document.getElementById('q1-interactive-plots');
+            if (!origContainer || !interContainer) return;
+            origContainer.innerHTML = '';
+            interContainer.innerHTML = '';
+
+            Object.keys(q1Datasets).forEach(key => {
+                const origCard = document.createElement('div');
+                origCard.className = 'bg-white rounded-xl p-2 border border-slate-200 text-center';
+                origCard.innerHTML = `${buildScatterSVG(key, false)}<div class="font-bold text-slate-800 text-sm italic mt-1">${key}</div>`;
+                origContainer.appendChild(origCard);
+
+                const interCard = document.createElement('button');
+                interCard.id = `q1-card-${key}`;
+                interCard.onclick = () => selectQ1Group(key);
+                interCard.className = 'bg-white rounded-xl p-2 border-2 border-slate-200 text-center transition-all duration-200 cursor-pointer hover:border-indigo-400';
+                interCard.innerHTML = `
+                    ${buildScatterSVG(key, true)}
+                    <div class="flex items-center justify-between px-1 mt-1">
+                        <span class="font-extrabold text-slate-800 text-sm">組別 ${key}</span>
+                        <span class="text-xs font-bold text-indigo-600">r = ${q1Datasets[key].r.toFixed(1)}</span>
+                    </div>
+                `;
+                interContainer.appendChild(interCard);
+            });
+
+            selectQ1Group(currentQ1Key);
+        }
+
+        function selectQ1Group(key) {
+            currentQ1Key = key;
+            const data = q1Datasets[key];
+
+            Object.keys(q1Datasets).forEach(k => {
+                const el = document.getElementById(`q1-card-${k}`);
+                if (!el) return;
+                if (k === key) el.classList.add('card-plot-active');
+                else el.classList.remove('card-plot-active');
+            });
+
+            const titleEl = document.getElementById('q1-table-title');
+            const badgeEl = document.getElementById('q1-r-badge');
+            const tbody = document.getElementById('q1-table-body');
+            const summaryEl = document.getElementById('q1-formula-summary');
+            const barContainer = document.getElementById('q1-bar-chart');
+            if (!titleEl || !badgeEl || !tbody || !summaryEl || !barContainer) return;
+
+            titleEl.textContent = `數據組 ${key} 的詳細計算`;
+            badgeEl.textContent = `r = ${data.r.toFixed(1)}`;
+
+            tbody.innerHTML = '';
+            data.points.forEach(([x, y]) => {
+                const dx = x - 3;
+                const dy = y - 3;
+                const prod = dx * dy;
+                const prodClass = prod > 0 ? 'text-emerald-600 font-bold' : (prod < 0 ? 'text-rose-600 font-bold' : 'text-slate-400');
+                const sign = prod > 0 ? '+' : '';
+                tbody.innerHTML += `
+                    <tr class="hover:bg-slate-50">
+                        <td class="py-1.5 font-medium text-slate-800">(${x}, ${y})</td>
+                        <td class="py-1.5 text-slate-600">${dx > 0 ? '+'+dx : dx}</td>
+                        <td class="py-1.5 text-slate-600">${dy > 0 ? '+'+dy : dy}</td>
+                        <td class="py-1.5 ${prodClass}">${sign}${prod}</td>
+                    </tr>
+                `;
+            });
+
+            summaryEl.innerHTML =
+                `乘積總和 = <strong>${data.sum}</strong> &nbsp;⇒&nbsp; 相關係數 r = ${data.sum} ÷ 10 = <strong class="text-indigo-700">${data.r.toFixed(1)}</strong>（迴歸直線：y − 3 = ${data.r.toFixed(1)}(x − 3)）`;
+
+            barContainer.innerHTML = '';
+            Object.keys(q1Datasets).forEach(k => {
+                const rVal = q1Datasets[k].r;
+                const pct = Math.round((rVal / 0.7) * 100);
+                const isSelected = k === key;
+                const barColor = isSelected ? 'bg-indigo-600' : (k === 'B' ? 'bg-emerald-500' : 'bg-slate-300');
+                barContainer.innerHTML += `
+                    <div onclick="selectQ1Group('${k}')" class="cursor-pointer group">
+                        <div class="flex justify-between text-xs font-bold mb-1 ${isSelected ? 'text-indigo-700' : 'text-slate-600'}">
+                            <span>組別 ${k} ${k === 'B' ? '👑 最大' : ''}</span>
+                            <span>r = ${rVal.toFixed(1)}</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                            <div class="${barColor} h-3 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // ==========================================
+        // 2. 題目二：第 9 題 級距 L 模擬器
+        // ==========================================
+        function updateQ2Simulator() {
+            const slider = document.getElementById('q2-l-slider');
+            const valEl = document.getElementById('q2-l-val');
+            const resBox = document.getElementById('q2-score-result');
+            const vizEl = document.getElementById('q2-intervals-viz');
+            if (!slider || !valEl || !resBox || !vizEl) return;
+
+            const L = parseFloat(slider.value);
+            if (Number.isNaN(L) || L <= 0) return;
+            valEl.textContent = L.toFixed(2);
+
+            let grade = Math.ceil(55 / L);
+            if (grade > 15) grade = 15;
+            const lowBound = ((grade - 1) * L).toFixed(2);
+            const highBound = (grade * L).toFixed(2);
+
+            const isAboveAvg = grade >= 11;
+            if (isAboveAvg) {
+                resBox.className = 'sm:w-64 p-3.5 rounded-xl border-2 border-emerald-300 bg-emerald-50 text-center transition-colors';
+                resBox.innerHTML = `
+                    <div class="text-xs text-emerald-700 font-bold">原始分數 55 分落在 (${lowBound}, ${highBound}]</div>
+                    <div class="text-2xl font-black text-emerald-700 my-0.5">${grade} 級分</div>
+                    <div class="text-xs font-bold text-emerald-800">✅ 達到均標（11 級分）</div>
+                `;
+            } else {
+                resBox.className = 'sm:w-64 p-3.5 rounded-xl border-2 border-rose-300 bg-rose-50 text-center transition-colors';
+                resBox.innerHTML = `
+                    <div class="text-xs text-rose-700 font-bold">原始分數 55 分落在 (${lowBound}, ${highBound}]</div>
+                    <div class="text-2xl font-black text-rose-600 my-0.5">${grade} 級分</div>
+                    <div class="text-xs font-bold text-rose-800">❌ 低於均標（11 級分）！</div>
+                `;
+            }
+
+            const maxScore = 108;
+            const svgW = 680;
+            const padX = 20;
+            const barW = svgW - 2 * padX;
+            const toX = s => padX + (Math.min(s, maxScore) / maxScore) * barW;
+
+            let svg = `<svg viewBox="0 0 ${svgW} 95" class="w-full h-auto">`;
+            for (let n = 1; n <= 15; n++) {
+                const s1 = (n - 1) * L;
+                const s2 = n < 15 ? Math.min(n * L, maxScore) : maxScore;
+                if (s1 >= maxScore) break;
+                const x1 = toX(s1);
+                const w = Math.max(toX(s2) - x1, 0);
+                const isTarget = n === grade;
+                const fill = isTarget ? (isAboveAvg ? '#10b981' : '#f43f5e') : (n >= 11 ? '#e0e7ff' : '#f1f5f9');
+                const stroke = isTarget ? '#1e293b' : '#cbd5e1';
+                const textColor = isTarget ? '#ffffff' : '#475569';
+
+                svg += `<rect x="${x1}" y="38" width="${w}" height="32" fill="${fill}" stroke="${stroke}" stroke-width="${isTarget ? 1.5 : 1}"/>`;
+                if (w > 18) {
+                    svg += `<text x="${x1 + w/2}" y="58" text-anchor="middle" font-size="11" font-weight="bold" fill="${textColor}">${n}</text>`;
+                }
+            }
+            const x55 = toX(55);
+            svg += `<line x1="${x55}" y1="22" x2="${x55}" y2="78" stroke="#e11d48" stroke-width="2.5"/>`;
+            svg += `<rect x="${x55 - 32}" y="2" width="64" height="20" rx="5" fill="#e11d48"/>`;
+            svg += `<text x="${x55}" y="16" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">55 分</text>`;
+            svg += `<text x="${padX}" y="88" font-size="10" fill="#64748b">0 分</text>`;
+            svg += `<text x="${toX(108)}" y="88" text-anchor="end" font-size="10" fill="#64748b">108 分（滿分）</text>`;
+            svg += `</svg>`;
+
+            vizEl.innerHTML = svg;
+        }
+
+        function setQ2L(val) {
+            const slider = document.getElementById('q2-l-slider');
+            if (!slider) return;
+            slider.value = val;
+            updateQ2Simulator();
+        }
+
+        // ==========================================
+        // 3. 題目三：第 8 題 三大互動實驗室
+        // ==========================================
+        function updateQ3Parabola() {
+            const slider = document.getElementById('q3-a-slider');
+            const svgEl = document.getElementById('q3-parabola-svg');
+            if (!slider || !svgEl) return;
+
+            const a = parseFloat(slider.value);
+            const b = 7 - a;
+            const variance = (2 * a * a - 14 * a + 26) / 3;
+            const sd = Math.sqrt(variance);
+
+            document.getElementById('q3-a-val').textContent = a.toFixed(2);
+            document.getElementById('q3-nums-val').textContent = `${a.toFixed(2)}, ${b.toFixed(2)}, 5`;
+            document.getElementById('q3-var-val').textContent = variance.toFixed(2);
+            document.getElementById('q3-sd-val').textContent = sd.toFixed(2);
+
+            const w = 260, h = 140, padL = 28, padR = 14, padT = 16, padB = 22;
+            const toX = val => padL + (val / 7) * (w - padL - padR);
+            const toY = val => h - padB - (val / 10) * (h - padT - padB);
+
+            let pathD = '';
+            for (let x = 0; x <= 7.01; x += 0.2) {
+                const y = (2 * x * x - 14 * x + 26) / 3;
+                pathD += (x === 0 ? 'M' : 'L') + `${toX(x).toFixed(1)},${toY(y).toFixed(1)} `;
+            }
+
+            const y9 = toY(9);
+            const px = toX(a);
+            const py = toY(variance);
+
+            svgEl.innerHTML = `
+                <line x1="${padL}" y1="${toY(0)}" x2="${w-padR}" y2="${toY(0)}" stroke="#94a3b8" stroke-width="1"/>
+                <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${toY(0)}" stroke="#94a3b8" stroke-width="1"/>
+                <line x1="${padL}" y1="${y9}" x2="${w-padR}" y2="${y9}" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <text x="${w-padR}" y="${y9 - 4}" text-anchor="end" font-size="9" font-weight="bold" fill="#e11d48">上限 σ² = 9 (σ = 3)</text>
+                <path d="${pathD}" fill="none" stroke="#4f46e5" stroke-width="2.5"/>
+                <circle cx="${toX(0)}" cy="${toY(26/3)}" r="3" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5"/>
+                <circle cx="${toX(7)}" cy="${toY(26/3)}" r="3" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5"/>
+                <line x1="${px}" y1="${py}" x2="${px}" y2="${toY(0)}" stroke="#10b981" stroke-width="1" stroke-dasharray="2,2"/>
+                <circle cx="${px}" cy="${py}" r="5" fill="#10b981" stroke="#ffffff" stroke-width="1.5"/>
+                <text x="${toX(0)}" y="${h-6}" text-anchor="middle" font-size="9" fill="#64748b">0</text>
+                <text x="${toX(3.5)}" y="${h-6}" text-anchor="middle" font-size="9" fill="#64748b">a=3.5</text>
+                <text x="${toX(7)}" y="${h-6}" text-anchor="middle" font-size="9" fill="#64748b">7</text>
+                <text x="${padL-4}" y="${toY(9)+3}" text-anchor="end" font-size="9" fill="#e11d48">9</text>
+                <text x="${padL-4}" y="${toY(0)+3}" text-anchor="end" font-size="9" fill="#64748b">0</text>
+            `;
+        }
+
+        const seedX = [-1.5, -1.2, -0.9, -0.6, -0.3, 0, 0.3, 0.6, 0.9, 1.2, 1.5, -1.0, 0.2, 1.1, -0.4];
+        const seedE = [ 0.8, -0.9,  0.5, -0.6,  1.1, -0.2, -1.0, 0.7, -0.5, 0.9, -0.8, 0.3, 1.0, -0.4, -0.7];
+
+        function updateQ3RPlot() {
+            const slider = document.getElementById('q3-r-slider');
+            const svgEl = document.getElementById('q3-r-svg');
+            if (!slider || !svgEl) return;
+
+            const r = parseFloat(slider.value);
+            document.getElementById('q3-r-val').textContent = r > 0 ? `+${r.toFixed(2)}` : r.toFixed(2);
+
+            const absR = Math.abs(r);
+            const descEl = document.getElementById('q3-r-desc');
+            if (absR >= 0.7) {
+                descEl.textContent = r > 0 ? '高度正相關（極適合！）' : '高度負相關（極適合！）';
+                descEl.className = 'text-emerald-700 font-bold';
+            } else if (absR >= 0.3) {
+                descEl.textContent = r > 0 ? '中度正相關' : '中度負相關';
+                descEl.className = 'text-amber-700 font-bold';
+            } else {
+                descEl.textContent = '低度／無線性相關（不適合）';
+                descEl.className = 'text-rose-600 font-bold';
+            }
+
+            const w = 260, h = 140, cx = 130, cy = 70, sx = 55, sy = 30;
+            const noiseScale = Math.sqrt(Math.max(0, 1 - r * r));
+
+            let svg = `
+                <line x1="20" y1="${cy}" x2="${w-20}" y2="${cy}" stroke="#e2e8f0" stroke-width="1"/>
+                <line x1="${cx}" y1="12" x2="${cx}" y2="${h-12}" stroke="#e2e8f0" stroke-width="1"/>
+            `;
+            const x1 = -1.7, x2 = 1.7;
+            svg += `<line x1="${cx + x1*sx}" y1="${cy - (r*x1)*sy}" x2="${cx + x2*sx}" y2="${cy - (r*x2)*sy}" stroke="#e11d48" stroke-width="2" opacity="0.8"/>`;
+
+            for (let i = 0; i < seedX.length; i++) {
+                const x = seedX[i];
+                const y = r * x + noiseScale * seedE[i];
+                svg += `<circle cx="${(cx + x * sx).toFixed(1)}" cy="${(cy - y * sy).toFixed(1)}" r="3.5" fill="#4f46e5" opacity="0.85"/>`;
+            }
+
+            svgEl.innerHTML = svg;
+        }
+
+        function setQ3R(val) {
+            const slider = document.getElementById('q3-r-slider');
+            if (!slider) return;
+            slider.value = val;
+            updateQ3RPlot();
+        }
+
+        let isMerged = false;
+        function renderMergeDemo() {
+            const svgEl = document.getElementById('q3-merge-svg');
+            const statusEl = document.getElementById('q3-merge-status');
+            const btnEl = document.getElementById('q3-merge-btn');
+            const m1Slider = document.getElementById('q3-m1-slider');
+            const m2Slider = document.getElementById('q3-m2-slider');
+            if (!svgEl || !statusEl || !btnEl || !m1Slider || !m2Slider) return;
+
+            const m1 = parseFloat(m1Slider.value);
+            const m2 = parseFloat(m2Slider.value);
+            document.getElementById('q3-m1-val').textContent = m1;
+            document.getElementById('q3-m2-val').textContent = m2;
+
+            const toX = v => 35 + (v / 10) * 190;
+            const x1 = toX(m1);
+            const x2 = toX(m2);
+            const mu = (m1 + m2) / 2;
+            const xMu = toX(mu);
+            const z = Math.abs(m2 - m1) / 2;
+
+            if (!isMerged) {
+                svgEl.innerHTML = `
+                    <line x1="25" y1="105" x2="235" y2="105" stroke="#94a3b8" stroke-width="2"/>
+                    <text x="35" y="122" text-anchor="middle" font-size="10" fill="#64748b">0</text>
+                    <text x="130" y="122" text-anchor="middle" font-size="10" fill="#94a3b8">5</text>
+                    <text x="225" y="122" text-anchor="middle" font-size="10" fill="#64748b">10</text>
+                    <rect x="${x1-24}" y="18" width="48" height="20" rx="5" fill="#dbeafe"/>
+                    <text x="${x1}" y="32" text-anchor="middle" font-size="10" font-weight="bold" fill="#1d4ed8">甲: σ=0</text>
+                    <circle cx="${x1}" cy="88" r="6.5" fill="#3b82f6"/>
+                    <circle cx="${x1}" cy="71" r="6.5" fill="#3b82f6"/>
+                    <rect x="${x2-24}" y="42" width="48" height="20" rx="5" fill="#d1fae5"/>
+                    <text x="${x2}" y="56" text-anchor="middle" font-size="10" font-weight="bold" fill="#047857">乙: σ=0</text>
+                    <circle cx="${x2}" cy="88" r="6.5" fill="#10b981" opacity="0.85"/>
+                    <circle cx="${x2}" cy="71" r="6.5" fill="#10b981" opacity="0.85"/>
+                `;
+                statusEl.className = 'bg-slate-100 rounded-lg p-2 text-xs text-slate-700 font-semibold text-center';
+                statusEl.textContent = `分開計算：甲 {${m1},${m1}} σ=0，乙 {${m2},${m2}} σ=0`;
+                btnEl.textContent = '🔗 點擊合併兩組數據';
+                btnEl.className = 'w-full py-2 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm transition-colors shadow-sm cursor-pointer';
+            } else {
+                svgEl.innerHTML = `
+                    <line x1="25" y1="105" x2="235" y2="105" stroke="#94a3b8" stroke-width="2"/>
+                    <text x="35" y="122" text-anchor="middle" font-size="10" fill="#64748b">0</text>
+                    <text x="225" y="122" text-anchor="middle" font-size="10" fill="#64748b">10</text>
+                    <text x="${xMu}" y="122" text-anchor="middle" font-size="10" font-weight="bold" fill="#e11d48">新平均 μ=${mu}</text>
+                    <line x1="${xMu}" y1="36" x2="${xMu}" y2="105" stroke="#e11d48" stroke-width="2" stroke-dasharray="4,2"/>
+                    <rect x="65" y="10" width="130" height="22" rx="6" fill="#ffe4e6"/>
+                    <text x="130" y="25" text-anchor="middle" font-size="11" font-weight="bold" fill="#be123c">合併後 z = ${z.toFixed(1)} ${z > 0 ? '‼️' : ''}</text>
+                    <circle cx="${x1}" cy="88" r="6.5" fill="#6366f1"/>
+                    <circle cx="${x1}" cy="71" r="6.5" fill="#6366f1"/>
+                    <circle cx="${x2}" cy="88" r="6.5" fill="#6366f1" opacity="0.85"/>
+                    <circle cx="${x2}" cy="71" r="6.5" fill="#6366f1" opacity="0.85"/>
+                `;
+                statusEl.className = 'bg-rose-50 border border-rose-200 rounded-lg p-2 text-xs text-rose-800 font-bold text-center';
+                statusEl.textContent = `合併成 {${m1},${m1},${m2},${m2}}：新標準差 z = ${z.toFixed(1)}`;
+                btnEl.textContent = '↩️ 還原為分開兩組';
+                btnEl.className = 'w-full py-2 px-4 rounded-xl bg-slate-600 hover:bg-slate-700 text-white font-bold text-xs sm:text-sm transition-colors shadow-sm cursor-pointer';
+            }
+        }
+
+        function toggleMergeDemo() {
+            isMerged = !isMerged;
+            renderMergeDemo();
+        }
+
+        function toggleProof() {
+            const box = document.getElementById('proof-box');
+            const arrow = document.getElementById('proof-arrow');
+            if (!box || !arrow) return;
+            if (box.classList.contains('hidden')) {
+                box.classList.remove('hidden');
+                arrow.textContent = '▼';
+            } else {
+                box.classList.add('hidden');
+                arrow.textContent = '▶';
+            }
+        }
+
+        // ==========================================
+        // 初始化（含防呆與錯誤保護）
+        // ==========================================
+        function bindEvent(id, eventName, handler) {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener(eventName, handler);
+        }
+
+        function initApp() {
+            try {
+                initQ1();
+                updateQ2Simulator();
+                updateQ3Parabola();
+                updateQ3RPlot();
+                renderMergeDemo();
+
+                bindEvent('q2-l-slider', 'input', updateQ2Simulator);
+                bindEvent('q3-a-slider', 'input', updateQ3Parabola);
+                bindEvent('q3-r-slider', 'input', updateQ3RPlot);
+                bindEvent('q3-m1-slider', 'input', renderMergeDemo);
+                bindEvent('q3-m2-slider', 'input', renderMergeDemo);
+                ['q1-toggle-cross', 'q1-toggle-quad', 'q1-toggle-line'].forEach(id => {
+                    bindEvent(id, 'change', initQ1);
+                });
+
+                setTimeout(renderAllMath, 300);
+            } catch (err) {
+                console.error('初始化互動元件時發生錯誤：', err);
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            window.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+        window.addEventListener('load', renderAllMath);
+    </script>
+</body>
+</html>
